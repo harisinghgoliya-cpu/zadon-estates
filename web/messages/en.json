@@ -68,6 +68,24 @@
     "resend_in": "Resend in {seconds}s",
     "change_number": "← Change number",
     "consent": "By continuing, you agree to our Privacy Policy and Terms of Use.",
-    "or_signin": "or"
+    "or_signin": "or",
+    "profile_setup_title": "Complete your profile",
+    "profile_setup_subtitle": "Just a few details to get started",
+    "name_label": "Full Name",
+    "name_placeholder": "Enter your full name",
+    "language_label": "Preferred Language",
+    "language_hindi": "हिंदी (Hindi)",
+    "language_english": "English",
+    "role_label": "I am a",
+    "role_buyer": "Buyer",
+    "role_buyer_desc": "Looking to buy or rent",
+    "role_owner": "Owner",
+    "role_owner_desc": "I own a property",
+    "role_agent": "Agent",
+    "role_agent_desc": "Real estate agent",
+    "role_builder": "Builder",
+    "role_builder_desc": "Developer or builder",
+    "save_profile": "Save & Continue",
+    "saving": "Saving..."
   }
 }

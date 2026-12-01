@@ -3,6 +3,7 @@ using System.Text;
 using Microsoft.Extensions.Logging;
 using ZadonEstates.Modules.Identity.Application.Abstractions;
 using ZadonEstates.Modules.Identity.Domain.Entities;
+using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.CQRS;
 using ZadonEstates.Shared.Application.Exceptions;
 using DomainRefreshToken = ZadonEstates.Modules.Identity.Domain.Entities.RefreshToken;
@@ -15,6 +16,8 @@ internal sealed partial class VerifyOtpCommandHandler(
     IOtpRepository otpRepo,
     IUserRepository userRepo,
     IJwtTokenService jwt,
+    IIdentityUnitOfWork uow,
+    IAuditWriter auditWriter,
     TimeProvider time,
     ILogger<VerifyOtpCommandHandler> logger)
     : ICommandHandler<VerifyOtpCommand, VerifyOtpResult>
@@ -117,6 +120,21 @@ internal sealed partial class VerifyOtpCommandHandler(
         var (refreshTokenRaw, refreshTokenHash) = jwt.GenerateRefreshToken();
         var rt = DomainRefreshToken.Create(user.Id, refreshTokenHash, request.DeviceId, request.DeviceName, now);
         await userRepo.AddRefreshTokenAsync(rt, ct);
+
+        // AUD-01: write audit event in same transaction as the data change
+        var eventName = isNewUser ? "USER_REGISTERED" : "USER_SIGNED_IN";
+        await auditWriter.WriteAsync(new AuditEvent(
+            EventName: eventName,
+            Module: "Identity",
+            EntityId: user.Id,
+            EntityType: "User",
+            ActorId: user.Id,
+            CityId: user.HomeCityId == Guid.Empty ? null : user.HomeCityId,
+            Reason: null
+        ), ct);
+
+        // Flush audit row (identity rows were already saved inside repo calls above)
+        await uow.SaveChangesAsync(ct);
 
         var outcome = isNewUser ? "USER_REGISTERED" : "USER_SIGNED_IN";
         LogSignInComplete(logger, outcome, user.Id, isNewUser);

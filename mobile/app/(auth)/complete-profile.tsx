@@ -20,10 +20,11 @@ export default function CompleteProfileScreen() {
       setNameError(t('errors.required'));
       return;
     }
-    // Update language preference immediately
     await i18n.changeLanguage(language);
-    // Profile update API call will be added in Sprint 1 Slice 2
-    router.replace('/(tabs)');
+    router.push({
+      pathname: '/(auth)/select-role',
+      params: { name: trimmed, language },
+    });
   };
 
   return (

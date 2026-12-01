@@ -28,7 +28,22 @@
     "language_label": "पसंदीदा भाषा",
     "language_hindi": "हिंदी",
     "language_english": "English",
-    "continue": "जारी रखें"
+    "continue": "जारी रखें",
+    "role_title": "आप खुद को कैसे परिभाषित करते हैं?",
+    "role_subtitle": "यह हमें आपके लिए सबसे उपयुक्त लिस्टिंग दिखाने में मदद करता है",
+    "role_buyer": "खरीदार",
+    "role_buyer_desc": "संपत्ति खरीदना या किराए पर लेना चाहता हूं",
+    "role_owner": "मालिक",
+    "role_owner_desc": "मेरे पास संपत्ति है और मैं उसे लिस्ट करना चाहता हूं",
+    "role_agent": "एजेंट",
+    "role_agent_desc": "रियल एस्टेट एजेंट या ब्रोकर",
+    "role_builder": "बिल्डर",
+    "role_builder_desc": "डेवलपर या निर्माण कंपनी",
+    "city_title": "आपका शहर",
+    "city_subtitle": "हम आपके क्षेत्र की लिस्टिंग दिखाएंगे",
+    "city_sikar": "सीकर",
+    "profile_saved": "प्रोफ़ाइल सहेजी!",
+    "saving": "सहेज रहे हैं..."
   },
   "errors": {
     "required": "यह फ़ील्ड आवश्यक है",

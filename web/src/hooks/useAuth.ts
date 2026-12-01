@@ -15,3 +15,15 @@ export function useVerifyOtp() {
       apiClient.post('/identity/otp/verify', data).then(r => r.data),
   });
 }
+
+export function useUpdateProfile() {
+  return useMutation({
+    mutationFn: (data: {
+      name: string;
+      preferredLanguage: string;
+      homeCityId: string;
+      role: string;
+      rowVersion: number;
+    }) => apiClient.patch('/identity/profile', data).then(r => r.data),
+  });
+}

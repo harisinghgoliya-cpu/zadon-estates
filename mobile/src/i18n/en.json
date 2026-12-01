@@ -28,7 +28,22 @@
     "language_label": "Preferred Language",
     "language_hindi": "हिंदी (Hindi)",
     "language_english": "English",
-    "continue": "Continue"
+    "continue": "Continue",
+    "role_title": "What describes you best?",
+    "role_subtitle": "This helps us show you the most relevant listings",
+    "role_buyer": "Buyer",
+    "role_buyer_desc": "Looking to buy or rent a property",
+    "role_owner": "Owner",
+    "role_owner_desc": "I own a property and want to list it",
+    "role_agent": "Agent",
+    "role_agent_desc": "Real estate agent or broker",
+    "role_builder": "Builder",
+    "role_builder_desc": "Developer or construction company",
+    "city_title": "Your city",
+    "city_subtitle": "We'll show you listings in your area",
+    "city_sikar": "Sikar",
+    "profile_saved": "Profile saved!",
+    "saving": "Saving..."
   },
   "errors": {
     "required": "This field is required",

@@ -4,6 +4,18 @@
         <name>ZadonEstates.UnitTests</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Commands.UpdateProfileCommandHandlerTests">
+            <summary>
+            Unit tests for UpdateProfileCommandHandler.
+            Rules: IDN-R05, IDN-T23
+            Scenarios: IDN-T23 (concurrent update), IDN-R05 (name validation)
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Commands.UpdateProfileCommandValidatorTests">
+            <summary>
+            Validator tests for UpdateProfileCommand (IDN-R05).
+            </summary>
+        </member>
         <member name="T:ZadonEstates.UnitTests.Modules.Identity.Handlers.RequestOtpHandlerTests">
             <summary>
             Unit tests for RequestOtpCommandHandler.
@@ -43,6 +55,12 @@
             <summary>
             State machine tests for Listing entity (LST-T23, LST-T24, GEN-STATE-01)
             TST-06: Every allowed transition tested; every disallowed pair tested.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Shared.AuditWriterTests">
+            <summary>
+            Unit tests for AuditWriter.
+            Rules: AUD-01, AUD-02, AUD-05
             </summary>
         </member>
     </members>

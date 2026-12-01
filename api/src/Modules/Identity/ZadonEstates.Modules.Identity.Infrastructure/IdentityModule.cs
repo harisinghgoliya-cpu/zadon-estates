@@ -8,7 +8,9 @@ using ZadonEstates.Modules.Identity.Application.Commands.RequestOtp;
 using ZadonEstates.Modules.Identity.Infrastructure.Persistence;
 using ZadonEstates.Modules.Identity.Infrastructure.Persistence.Repositories;
 using ZadonEstates.Modules.Identity.Infrastructure.Services;
+using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.Behaviours;
+using ZadonEstates.Shared.Infrastructure.Audit;
 
 namespace ZadonEstates.Modules.Identity.Infrastructure;
 
@@ -22,9 +24,19 @@ public static class IdentityModule
                 config.GetConnectionString("DefaultConnection"),
                 npg => npg.MigrationsHistoryTable("__efmigrations_identity", "identity")));
 
+        // EF Core — audit schema (AUD-01, AUD-06)
+        services.AddDbContext<AuditDbContext>(opt =>
+            opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
+
         // Repositories
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IOtpRepository, OtpRepository>();
+
+        // Unit of work — coordinates IdentityDbContext + AuditDbContext in one transaction (AUD-06)
+        services.AddScoped<IIdentityUnitOfWork, IdentityUnitOfWork>();
+
+        // Audit writer (AUD-01, AUD-05: hash-chained, same-transaction)
+        services.AddScoped<IAuditWriter, AuditWriter>();
 
         // Services
         services.AddScoped<ISmsService, MockSmsService>();

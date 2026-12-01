@@ -5,6 +5,7 @@ using NSubstitute;
 using ZadonEstates.Modules.Identity.Application.Abstractions;
 using ZadonEstates.Modules.Identity.Application.Commands.VerifyOtp;
 using ZadonEstates.Modules.Identity.Domain.Entities;
+using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.Exceptions;
 
 namespace ZadonEstates.UnitTests.Modules.Identity.Handlers;
@@ -20,6 +21,8 @@ public class VerifyOtpHandlerTests
     private readonly IOtpRepository _otpRepo = Substitute.For<IOtpRepository>();
     private readonly IUserRepository _userRepo = Substitute.For<IUserRepository>();
     private readonly IJwtTokenService _jwt = Substitute.For<IJwtTokenService>();
+    private readonly IIdentityUnitOfWork _uow = Substitute.For<IIdentityUnitOfWork>();
+    private readonly IAuditWriter _auditWriter = Substitute.For<IAuditWriter>();
     private readonly FakeTimeProvider _time = new();
 
     private const string Phone = "+919829012345";
@@ -30,7 +33,9 @@ public class VerifyOtpHandlerTests
 
     private VerifyOtpCommandHandler CreateHandler()
     {
-        return new VerifyOtpCommandHandler(_phoneCrypto, _otpRepo, _userRepo, _jwt, _time, NullLogger<VerifyOtpCommandHandler>.Instance);
+        return new VerifyOtpCommandHandler(
+            _phoneCrypto, _otpRepo, _userRepo, _jwt, _uow, _auditWriter, _time,
+            NullLogger<VerifyOtpCommandHandler>.Instance);
     }
 
     private static string ComputeOtpHash(string otp)

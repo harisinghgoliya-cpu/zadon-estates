@@ -68,6 +68,24 @@
     "resend_in": "{seconds} सेकंड में दोबारा भेजें",
     "change_number": "← नंबर बदलें",
     "consent": "जारी रखने पर आप हमारी गोपनीयता नीति और उपयोग की शर्तों से सहमत हैं।",
-    "or_signin": "या"
+    "or_signin": "या",
+    "profile_setup_title": "अपनी प्रोफ़ाइल पूरी करें",
+    "profile_setup_subtitle": "शुरू करने के लिए बस कुछ जानकारी",
+    "name_label": "पूरा नाम",
+    "name_placeholder": "अपना पूरा नाम दर्ज करें",
+    "language_label": "पसंदीदा भाषा",
+    "language_hindi": "हिंदी",
+    "language_english": "English",
+    "role_label": "मैं हूं",
+    "role_buyer": "खरीदार",
+    "role_buyer_desc": "संपत्ति खरीदना/किराए पर लेना",
+    "role_owner": "मालिक",
+    "role_owner_desc": "मेरे पास संपत्ति है",
+    "role_agent": "एजेंट",
+    "role_agent_desc": "रियल एस्टेट एजेंट",
+    "role_builder": "बिल्डर",
+    "role_builder_desc": "डेवलपर या निर्माणकर्ता",
+    "save_profile": "सहेजें और जारी रखें",
+    "saving": "सहेज रहे हैं..."
   }
 }

@@ -15,6 +15,7 @@ export default function AuthLayout() {
       <Stack.Screen name="sign-in" options={{ title: '', headerShown: false }} />
       <Stack.Screen name="verify-otp" options={{ title: '', headerShown: false }} />
       <Stack.Screen name="complete-profile" options={{ title: '', headerShown: false }} />
+      <Stack.Screen name="select-role" options={{ title: '', headerShown: false }} />
     </Stack>
   );
 }

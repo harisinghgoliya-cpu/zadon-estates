@@ -47,6 +47,12 @@ internal sealed class UserRepository(IdentityDbContext db) : IUserRepository
             .FirstOrDefaultAsync(ct);
     }
 
+    // IDN-T23: set the expected row version on the EF tracking entry for optimistic concurrency check
+    public void SetRowVersion(User user, uint rowVersion)
+    {
+        db.Entry(user).Property(x => x.RowVersion).OriginalValue = rowVersion;
+    }
+
     // GEN-SEC-03 / IDN-T08: revoke all tokens for a device when token reuse is detected
     public async Task RevokeAllTokensForDeviceAsync(Guid userId, string deviceId, CancellationToken ct)
     {

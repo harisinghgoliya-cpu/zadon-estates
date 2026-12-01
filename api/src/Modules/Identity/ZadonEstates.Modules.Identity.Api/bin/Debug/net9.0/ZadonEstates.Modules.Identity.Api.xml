@@ -38,5 +38,23 @@
             Reusing a revoked refresh token revokes ALL sessions for that device (IDN-T08).
             </remarks>
         </member>
+        <member name="T:ZadonEstates.Modules.Identity.Api.Controllers.ProfileController">
+            <summary>
+            Profile read and update endpoints.
+            Rules: IDN-R05, IDN-T23
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Api.Controllers.ProfileController.#ctor(MediatR.IMediator)">
+            <summary>
+            Profile read and update endpoints.
+            Rules: IDN-R05, IDN-T23
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Api.Controllers.ProfileController.GetProfileAsync(System.Threading.CancellationToken)">
+            <summary>Get current user's profile (IDN-R05)</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Api.Controllers.ProfileController.UpdateProfileAsync(ZadonEstates.Modules.Identity.Api.Controllers.UpdateProfileRequest,System.Threading.CancellationToken)">
+            <summary>Update profile (IDN-R05, IDN-T23)</summary>
+        </member>
     </members>
 </doc>
