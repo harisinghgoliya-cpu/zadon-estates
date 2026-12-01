@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Shared.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData">
+            <summary>
+            Sikar district master data seed — Sprint 0.
+            Per GEN-ARC-10: limits, conversions, city data come from master data, never hard-coded constants.
+            Per GEN-VAL-04: bigha/biswa factors are district-specific and must be in DB, not code.
+            </summary>
+        </member>
+        <member name="F:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData.SikarUnitFactors">
+            <summary>
+            Bigha/biswa conversion factors for Sikar district (Rajasthan).
+            Per GEN-VAL-04: these must be stored in admin.unit_conversion_factors, not as constants.
+            Values here are the SEED data for initial DB population only.
+            1 Bigha (Rajasthan, pakka) = 2529.28 sq m (varies — confirm with district records)
+            1 Biswa = 1/20th of Bigha
+            </summary>
+        </member>
+        <member name="F:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData.SikarLocalities">
+            <summary>
+            Sikar urban localities and colonies (name_en + name_hi + search synonyms).
+            Source: municipal ward list + common usage. Seed data only — editable in admin.
+            </summary>
+        </member>
+        <member name="F:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData.SikarLandmarks">
+            <summary>
+            Key landmarks in Sikar for search and "nearby" feature.
+            </summary>
+        </member>
+        <member name="F:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData.SikarTehsils">
+            <summary>
+            Sikar tehsils (for agricultural land listings — LST-R05).
+            </summary>
+        </member>
+        <member name="F:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData.PlotApprovalAuthorities">
+            <summary>
+            Approval authorities for plot listings (LST-R03).
+            These are master data values — not to be hard-coded in business logic.
+            </summary>
+        </member>
+        <member name="F:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData.TitleDocumentTypes">
+            <summary>
+            Title document types accepted for Sikar listings (LST-R05, VER module).
+            </summary>
+        </member>
+    </members>
+</doc>

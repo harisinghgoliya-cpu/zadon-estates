@@ -1,0 +1,11 @@
+bin/
+obj/
+.git/
+.vs/
+*.user
+*.suo
+.env
+.env.local
+**/node_modules/
+coverage/
+TestResults/

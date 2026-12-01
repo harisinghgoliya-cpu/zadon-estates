@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Payments.Domain</name>
+    </assembly>
+    <members>
+        <member name="P:ZadonEstates.Modules.Payments.Domain.Entities.Order.AmountPaise">
+            <summary>Amount in paise.</summary>
+        </member>
+    </members>
+</doc>

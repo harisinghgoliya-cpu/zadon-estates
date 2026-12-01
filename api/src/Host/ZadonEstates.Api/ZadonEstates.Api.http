@@ -1,0 +1,6 @@
+@ZadonEstates.Api_HostAddress = http://localhost:5144
+
+GET {{ZadonEstates.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

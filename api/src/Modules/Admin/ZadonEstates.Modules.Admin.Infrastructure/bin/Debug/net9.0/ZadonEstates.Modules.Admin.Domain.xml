@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Admin.Domain</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Admin.Domain.Entities.MasterDataItem">
+            <summary>Base class for all configurable master-data entities (cities, area units, templates, etc.).</summary>
+        </member>
+    </members>
+</doc>

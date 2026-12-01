@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.UnitTests</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.OtpTests">
+            <summary>
+            Test stubs for OTP business rules (IDN-R02, IDN-R03)
+            These will be implemented fully in Sprint 1 when the OTP service is built.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.UserEntityTests">
+            <summary>
+            Tests for User domain entity — covers IDN-R01 to IDN-R05 basics
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Listings.ListingStateMachineTests">
+            <summary>
+            State machine tests for Listing entity (LST-T23, LST-T24, GEN-STATE-01)
+            TST-06: Every allowed transition tested; every disallowed pair tested.
+            </summary>
+        </member>
+    </members>
+</doc>

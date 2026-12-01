@@ -1,0 +1,16 @@
+{
+  "name": "@zadon-estates/api-types",
+  "version": "0.1.0",
+  "description": "Shared TypeScript types for Zadon Estates API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "files": ["dist/**/*"],
+  "keywords": ["zadon-estates", "types"],
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
