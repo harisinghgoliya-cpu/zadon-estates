@@ -4,5 +4,17 @@
         <name>ZadonEstates.Shared.Domain</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Shared.Domain.Exceptions.DomainValidationException">
+            <summary>
+            Thrown by domain entities and value objects when a business rule is violated.
+            Maps to HTTP 422 Unprocessable Entity in the API layer.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Shared.Domain.Exceptions.DomainValidationException.#ctor(System.String,System.String)">
+            <summary>
+            Thrown by domain entities and value objects when a business rule is violated.
+            Maps to HTTP 422 Unprocessable Entity in the API layer.
+            </summary>
+        </member>
     </members>
 </doc>

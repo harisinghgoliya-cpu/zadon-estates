@@ -1,0 +1,58 @@
+using FluentValidation;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using ZadonEstates.Modules.Listings.Application.Abstractions;
+using ZadonEstates.Modules.Listings.Application.Commands.CreateListing;
+using ZadonEstates.Modules.Listings.Infrastructure.Persistence;
+using ZadonEstates.Modules.Listings.Infrastructure.Persistence.Repositories;
+using ZadonEstates.Modules.Listings.Infrastructure.Services;
+using ZadonEstates.Shared.Application.Audit;
+using ZadonEstates.Shared.Application.Behaviours;
+using ZadonEstates.Shared.Infrastructure.Audit;
+
+namespace ZadonEstates.Modules.Listings.Infrastructure;
+
+public static class ListingsModule
+{
+    public static IServiceCollection AddListingsModule(this IServiceCollection services, IConfiguration config)
+    {
+        // EF Core — listings schema (GEN-ARC-03)
+        services.AddDbContext<ListingsDbContext>(opt =>
+            opt.UseNpgsql(
+                config.GetConnectionString("DefaultConnection"),
+                npg => npg.MigrationsHistoryTable("__efmigrations_listings", "listings")));
+
+        // EF Core — audit schema (AUD-01, AUD-06)
+        // Note: AuditDbContext may already be registered by IdentityModule;
+        // adding again is idempotent in EF Core's service container.
+        services.AddDbContext<AuditDbContext>(opt =>
+            opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
+
+        // Repositories
+        services.AddScoped<IListingRepository, ListingRepository>();
+        services.AddScoped<IPhotoRepository, PhotoRepository>();
+
+        // Unit of work — coordinates ListingsDbContext + AuditDbContext in one transaction (AUD-06)
+        services.AddScoped<IListingsUnitOfWork, ListingsUnitOfWork>();
+
+        // Audit writer (AUD-01, AUD-05)
+        services.AddScoped<IAuditWriter, AuditWriter>();
+
+        // Photo storage — mock for dev; replace with Azure Blob implementation in production
+        services.AddScoped<IPhotoStorageService, MockPhotoStorageService>();
+
+        // MediatR handlers from the Application layer assembly
+        services.AddMediatR(cfg =>
+            cfg.RegisterServicesFromAssembly(typeof(CreateListingCommand).Assembly));
+
+        // FluentValidation validators from the Application layer
+        services.AddValidatorsFromAssembly(typeof(CreateListingCommandValidator).Assembly);
+
+        // Validation pipeline behaviour (runs validators before every handler)
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationPipelineBehaviour<,>));
+
+        return services;
+    }
+}

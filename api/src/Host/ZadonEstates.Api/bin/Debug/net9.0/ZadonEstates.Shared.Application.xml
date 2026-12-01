@@ -4,5 +4,15 @@
         <name>ZadonEstates.Shared.Application</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Shared.Application.CQRS.CursorPage`1">
+            <summary>
+            Cursor-based pagination result. GEN-API-05: default 20, max 50.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Shared.Application.CQRS.CursorPage`1.#ctor(System.Collections.Generic.IReadOnlyList{`0},System.Nullable{System.Guid},System.Int32)">
+            <summary>
+            Cursor-based pagination result. GEN-API-05: default 20, max 50.
+            </summary>
+        </member>
     </members>
 </doc>

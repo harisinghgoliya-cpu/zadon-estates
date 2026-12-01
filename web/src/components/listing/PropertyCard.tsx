@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin, CheckCircle } from 'lucide-react';
+import { formatPrice } from '@/lib/price';
 
 interface PropertyCardProps {
   id: string;
@@ -13,13 +14,6 @@ interface PropertyCardProps {
   verificationLevel: number;
   coverPhotoUrl?: string;
   locale: string;
-}
-
-export function formatPrice(paise: number): string {
-  const r = paise / 100;
-  if (r >= 10_000_000) return `₹${(r / 10_000_000).toFixed(1)} Cr`;
-  if (r >= 100_000) return `₹${(r / 100_000).toFixed(0)} L`;
-  return `₹${r.toLocaleString('en-IN')}`;
 }
 
 export function PropertyCard({

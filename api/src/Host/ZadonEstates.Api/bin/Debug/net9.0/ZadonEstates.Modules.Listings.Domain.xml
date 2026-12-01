@@ -4,5 +4,34 @@
         <name>ZadonEstates.Modules.Listings.Domain</name>
     </assembly>
     <members>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.SubmitForReview(System.DateTimeOffset)">
+            <summary>Draft → PendingReview. Requires at least 3 photos (LST-R14, LST-T05, LST-T06, LST-T07).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.Approve(System.DateTimeOffset)">
+            <summary>PendingReview → Active. Admin only — permission enforced in handler (LST-R12).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.Reject(System.String,System.DateTimeOffset)">
+            <summary>PendingReview → Draft. Admin only — permission enforced in handler (LST-R13).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.Deactivate(System.DateTimeOffset)">
+            <summary>Active → Inactive. Owner only — permission enforced in handler (LST-T10).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.Reactivate(System.DateTimeOffset)">
+            <summary>Inactive → Active. Owner only — permission enforced in handler (LST-T11).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.Delete(System.Guid,System.DateTimeOffset)">
+            <summary>Any non-Deleted → Deleted (soft delete via BaseEntity).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.UpdateAllFields(System.String,System.String,System.Int64,System.Decimal,System.Decimal,ZadonEstates.Modules.Listings.Domain.Entities.AreaUnit,System.String,System.DateTimeOffset)">
+            <summary>
+            Full field update — allowed for Draft and PendingReview (LST-R10).
+            For Active listings use UpdateMinorFields.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Domain.Entities.Listing.UpdateMinorFields(System.String,System.Int64,System.DateTimeOffset)">
+            <summary>
+            Minor edits allowed on Active listings: description, price (LST-R10).
+            </summary>
+        </member>
     </members>
 </doc>

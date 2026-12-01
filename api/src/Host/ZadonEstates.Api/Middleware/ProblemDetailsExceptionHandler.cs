@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using ZadonEstates.Shared.Application.Exceptions;
+using ZadonEstates.Shared.Domain.Exceptions;
 
 namespace ZadonEstates.Api.Middleware;
 

@@ -1817,6 +1817,7 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
         "dependencies": {
+          "MediatR": "12.4.1",
           "ZadonEstates.Modules.Listings.Application": "1.0.0"
         },
         "compile": {
@@ -1824,12 +1825,18 @@
         },
         "runtime": {
           "bin/placeholder/ZadonEstates.Modules.Listings.Api.dll": {}
-        }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       },
       "ZadonEstates.Modules.Listings.Application/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
         "dependencies": {
+          "Microsoft.Extensions.Configuration.Abstractions": "9.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "9.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "9.0.0",
           "ZadonEstates.Modules.Listings.Domain": "1.0.0",
           "ZadonEstates.Shared.Application": "1.0.0"
         },
@@ -1851,6 +1858,22 @@
         },
         "runtime": {
           "bin/placeholder/ZadonEstates.Modules.Listings.Domain.dll": {}
+        }
+      },
+      "ZadonEstates.Modules.Listings.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "9.0.1",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "9.0.4",
+          "ZadonEstates.Modules.Listings.Application": "1.0.0",
+          "ZadonEstates.Shared.Infrastructure": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/ZadonEstates.Modules.Listings.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ZadonEstates.Modules.Listings.Infrastructure.dll": {}
         }
       },
       "ZadonEstates.Modules.Notifications.Api/1.0.0": {
@@ -5280,6 +5303,11 @@
       "path": "../../Modules/Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj",
       "msbuildProject": "../../Modules/Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj"
     },
+    "ZadonEstates.Modules.Listings.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../../Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj",
+      "msbuildProject": "../../Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj"
+    },
     "ZadonEstates.Modules.Notifications.Api/1.0.0": {
       "type": "project",
       "path": "../../Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj",
@@ -5369,6 +5397,7 @@
       "ZadonEstates.Modules.Identity.Infrastructure >= 1.0.0",
       "ZadonEstates.Modules.Leads.Api >= 1.0.0",
       "ZadonEstates.Modules.Listings.Api >= 1.0.0",
+      "ZadonEstates.Modules.Listings.Infrastructure >= 1.0.0",
       "ZadonEstates.Modules.Notifications.Api >= 1.0.0",
       "ZadonEstates.Modules.Payments.Api >= 1.0.0",
       "ZadonEstates.Modules.Search.Api >= 1.0.0",
@@ -5415,6 +5444,9 @@
             },
             "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/ZadonEstates.Modules.Listings.Api.csproj": {
               "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/ZadonEstates.Modules.Listings.Api.csproj"
+            },
+            "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj": {
+              "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj"
             },
             "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj": {
               "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj"

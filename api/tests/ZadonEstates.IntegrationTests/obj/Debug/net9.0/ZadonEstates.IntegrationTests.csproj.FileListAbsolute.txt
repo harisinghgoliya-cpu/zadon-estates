@@ -551,6 +551,7 @@
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Api.dll
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Application.dll
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Infrastructure.dll
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Api.dll
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.dll
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Domain.dll
@@ -594,6 +595,8 @@
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Application.xml
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Domain.xml
+/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Infrastructure.pdb
+/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Api.pdb
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Api.xml
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.pdb

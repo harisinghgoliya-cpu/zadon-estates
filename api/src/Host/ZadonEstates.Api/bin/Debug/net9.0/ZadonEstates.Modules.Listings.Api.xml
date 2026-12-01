@@ -4,5 +4,92 @@
         <name>ZadonEstates.Modules.Listings.Api</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Modules.Listings.Api.Controllers.AdminListingsController">
+            <summary>
+            Admin endpoints for listing moderation.
+            Rules: LST-R12, LST-R13, LST-T08, LST-T09.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.AdminListingsController.#ctor(MediatR.IMediator)">
+            <summary>
+            Admin endpoints for listing moderation.
+            Rules: LST-R12, LST-R13, LST-T08, LST-T09.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.AdminListingsController.GetPendingReviewAsync">
+            <summary>
+            Get listings pending review (admin queue). (LST-R12)
+            Full implementation requires GetPendingReviewQuery — Sprint 2.5.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.AdminListingsController.ApproveListingAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Approve a PendingReview listing → Active. (LST-R12, LST-T08)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.AdminListingsController.RejectListingAsync(System.Guid,ZadonEstates.Modules.Listings.Api.Controllers.AdminListingsController.RejectRequest,System.Threading.CancellationToken)">
+            <summary>
+            Reject a PendingReview listing → Draft with reason. (LST-R13, LST-T09)
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController">
+            <summary>
+            Listing CRUD and state machine endpoints.
+            Rules: LST-R01 to LST-R14, GEN-API-05, GEN-API-07, GEN-SEC-04.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.#ctor(MediatR.IMediator)">
+            <summary>
+            Listing CRUD and state machine endpoints.
+            Rules: LST-R01 to LST-R14, GEN-API-05, GEN-API-07, GEN-SEC-04.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.CreateListingAsync(ZadonEstates.Modules.Listings.Application.Commands.CreateListing.CreateListingCommand,System.Threading.CancellationToken)">
+            <summary>
+            Create a new listing in Draft state. (LST-T01)
+            </summary>
+            <returns>Listing ID (UUID)</returns>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.GetMyListingsAsync(System.Nullable{System.Guid},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Get paginated list of your own listings. (GEN-API-05)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.GetListingAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Get listing detail with signed photo URLs. (GEN-SEC-04)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.UpdateListingAsync(System.Guid,ZadonEstates.Modules.Listings.Application.Commands.UpdateListing.UpdateListingCommand,System.Threading.CancellationToken)">
+            <summary>
+            Update listing fields. (LST-R10)
+            Draft/PendingReview: full update. Active: description + price only.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.SubmitForReviewAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Submit Draft listing for admin review. (LST-T07)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.UploadPhotoAsync(System.Guid)">
+            <summary>
+            Upload a photo for a listing. (LST-R14) — full implementation in Sprint 2.5.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.DeletePhotoAsync(System.Guid,System.Guid)">
+            <summary>
+            Delete a photo from a listing. — full implementation in Sprint 2.5.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.DeactivateListingAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Deactivate an Active listing → Inactive. (LST-T10)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Api.Controllers.ListingsController.ReactivateListingAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Reactivate an Inactive listing → Active. (LST-T11)
+            </summary>
+        </member>
     </members>
 </doc>

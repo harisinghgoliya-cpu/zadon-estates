@@ -1,6 +1,5 @@
 using FluentValidation;
 using MediatR;
-using ZadonEstates.Shared.Application.Exceptions;
 
 namespace ZadonEstates.Shared.Application.Behaviours;
 

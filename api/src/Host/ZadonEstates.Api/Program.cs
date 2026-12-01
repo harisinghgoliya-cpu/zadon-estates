@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using ZadonEstates.Api.Middleware;
 using ZadonEstates.Modules.Identity.Infrastructure;
+using ZadonEstates.Modules.Listings.Infrastructure;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console(formatProvider: System.Globalization.CultureInfo.InvariantCulture)
@@ -25,6 +26,9 @@ try
 
     // Identity module (OTP, JWT, User, devices)
     builder.Services.AddIdentityModule(builder.Configuration);
+
+    // Listings module (Sprint 2: LST-R01 to LST-R14)
+    builder.Services.AddListingsModule(builder.Configuration);
 
     // JWT Bearer authentication (GEN-SEC-03)
     var jwtSecret = builder.Configuration["Jwt:Secret"]

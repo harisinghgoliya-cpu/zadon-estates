@@ -4,5 +4,137 @@
         <name>ZadonEstates.Modules.Listings.Application</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Abstractions.IListingsUnitOfWork">
+            <summary>
+            Unit of work that commits both Listings and Audit writes in one DB transaction.
+            AUD-06: audit row and data change must share the same transaction.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Abstractions.IListingsUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves changes on listings and audit contexts.
+            Implementations must translate DbUpdateConcurrencyException
+            into ConflictException("COMMON_CONFLICT_VERSION", ...).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Abstractions.IPhotoStorageService.UploadPhotoAsync(System.IO.Stream,System.String,System.Guid,System.Threading.CancellationToken)">
+            <summary>Returns the blob path (not URL) after upload.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Abstractions.IPhotoStorageService.GetSignedUrlAsync(System.String,System.Threading.CancellationToken)">
+            <summary>Signed URL valid for 5 minutes (GEN-SEC-04).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.ApproveListing.ApproveListingCommand">
+            <summary>Admin approves a PendingReview listing → Active. LST-R12, LST-T08.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.ApproveListing.ApproveListingCommand.#ctor(System.Guid,System.Guid)">
+            <summary>Admin approves a PendingReview listing → Active. LST-R12, LST-T08.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.ApproveListing.ApproveListingCommandHandler">
+            <summary>LST-R12, LST-T08. Admin role check is enforced by the controller's [Authorize] attribute.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.ApproveListing.ApproveListingCommandHandler.#ctor(ZadonEstates.Modules.Listings.Application.Abstractions.IListingRepository,ZadonEstates.Modules.Listings.Application.Abstractions.IListingsUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Listings.Application.Commands.ApproveListing.ApproveListingCommandHandler})">
+            <summary>LST-R12, LST-T08. Admin role check is enforced by the controller's [Authorize] attribute.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.CreateListing.CreateListingCommand">
+            <summary>Create a listing in Draft state. LST-T01.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.CreateListing.CreateListingCommand.#ctor(System.Guid,System.Guid,System.Guid,System.Nullable{System.Guid},ZadonEstates.Modules.Listings.Domain.Entities.ListingType,System.String,System.String,System.Int64,System.Decimal,ZadonEstates.Modules.Listings.Domain.Entities.AreaUnit,System.Decimal,System.String,System.String)">
+            <summary>Create a listing in Draft state. LST-T01.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.CreateListing.CreateListingCommandValidator">
+            <summary>Validates CreateListingCommand. LST-T02, LST-T03, LST-T04, LST-R08.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.DeactivateListing.DeactivateListingCommand">
+            <summary>Owner deactivates an Active listing → Inactive. LST-T10.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.DeactivateListing.DeactivateListingCommand.#ctor(System.Guid,System.Guid)">
+            <summary>Owner deactivates an Active listing → Inactive. LST-T10.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.ReactivateListing.ReactivateListingCommand">
+            <summary>Owner reactivates an Inactive listing → Active. LST-T11.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.ReactivateListing.ReactivateListingCommand.#ctor(System.Guid,System.Guid)">
+            <summary>Owner reactivates an Inactive listing → Active. LST-T11.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.RejectListing.RejectListingCommand">
+            <summary>Admin rejects a PendingReview listing → Draft. LST-R13, LST-T09.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.RejectListing.RejectListingCommand.#ctor(System.Guid,System.Guid,System.String)">
+            <summary>Admin rejects a PendingReview listing → Draft. LST-R13, LST-T09.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.RejectListing.RejectListingCommandHandler">
+            <summary>LST-R13, LST-T09. Admin role check enforced by controller.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.RejectListing.RejectListingCommandHandler.#ctor(ZadonEstates.Modules.Listings.Application.Abstractions.IListingRepository,ZadonEstates.Modules.Listings.Application.Abstractions.IListingsUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Listings.Application.Commands.RejectListing.RejectListingCommandHandler})">
+            <summary>LST-R13, LST-T09. Admin role check enforced by controller.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.SubmitForReview.SubmitForReviewCommand">
+            <summary>Submit a Draft listing for admin review. LST-T07, LST-R14.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.SubmitForReview.SubmitForReviewCommand.#ctor(System.Guid,System.Guid)">
+            <summary>Submit a Draft listing for admin review. LST-T07, LST-R14.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.SubmitForReview.SubmitForReviewCommandHandler">
+            <summary>LST-T05, LST-T06, LST-T07, LST-R14. Domain throws LST_INSUFFICIENT_PHOTOS if fewer than 3 photos.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.SubmitForReview.SubmitForReviewCommandHandler.#ctor(ZadonEstates.Modules.Listings.Application.Abstractions.IListingRepository,ZadonEstates.Modules.Listings.Application.Abstractions.IListingsUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Listings.Application.Commands.SubmitForReview.SubmitForReviewCommandHandler})">
+            <summary>LST-T05, LST-T06, LST-T07, LST-R14. Domain throws LST_INSUFFICIENT_PHOTOS if fewer than 3 photos.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.UpdateListing.UpdateListingCommand">
+            <summary>
+            Update listing fields.
+            LST-R10: Draft/PendingReview → full update; Active → minor update (description + price only).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.UpdateListing.UpdateListingCommand.#ctor(System.Guid,System.Guid,System.String,System.String,System.Int64,System.Decimal,ZadonEstates.Modules.Listings.Domain.Entities.AreaUnit,System.Decimal,System.String,System.UInt32)">
+            <summary>
+            Update listing fields.
+            LST-R10: Draft/PendingReview → full update; Active → minor update (description + price only).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Commands.UpdateListing.UpdateListingCommandHandler">
+            <summary>
+            LST-R10: Draft/PendingReview → full update; Active → minor update only.
+            Returns 404 if not found or not owned by calling user (GEN-API-07).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Commands.UpdateListing.UpdateListingCommandHandler.#ctor(ZadonEstates.Modules.Listings.Application.Abstractions.IListingRepository,ZadonEstates.Modules.Listings.Application.Abstractions.IListingsUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Listings.Application.Commands.UpdateListing.UpdateListingCommandHandler})">
+            <summary>
+            LST-R10: Draft/PendingReview → full update; Active → minor update only.
+            Returns 404 if not found or not owned by calling user (GEN-API-07).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.DTOs.ListingDetailDto">
+            <summary>Full listing detail including signed photo URLs (5 min expiry; GEN-SEC-04).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.DTOs.ListingDetailDto.#ctor(System.Guid,System.Guid,System.Guid,System.Guid,System.Nullable{System.Guid},ZadonEstates.Modules.Listings.Domain.Entities.ListingType,ZadonEstates.Modules.Listings.Domain.Entities.ListingStatus,System.String,System.String,System.Int64,System.Decimal,System.Decimal,ZadonEstates.Modules.Listings.Domain.Entities.AreaUnit,System.String,System.String,System.Int32,System.Collections.Generic.IReadOnlyList{ZadonEstates.Modules.Listings.Application.DTOs.PhotoDto},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.Nullable{System.DateTimeOffset},System.String,System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>Full listing detail including signed photo URLs (5 min expiry; GEN-SEC-04).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.DTOs.ListingSummaryDto">
+            <summary>Lightweight summary for list views. LST-R02: price in paise.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.DTOs.ListingSummaryDto.#ctor(System.Guid,System.String,ZadonEstates.Modules.Listings.Domain.Entities.ListingType,ZadonEstates.Modules.Listings.Domain.Entities.ListingStatus,System.Int64,System.Decimal,ZadonEstates.Modules.Listings.Domain.Entities.AreaUnit,System.Decimal,System.Guid,System.Guid,System.Int32,System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>Lightweight summary for list views. LST-R02: price in paise.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Queries.GetListing.GetListingQuery">
+            <summary>
+            Get listing detail with signed photo URLs.
+            For non-owners: only Active listings are visible.
+            For deleted: only admins can see (enforced in handler via RequestingUserRole).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Queries.GetListing.GetListingQuery.#ctor(System.Guid,System.Nullable{System.Guid},System.Boolean)">
+            <summary>
+            Get listing detail with signed photo URLs.
+            For non-owners: only Active listings are visible.
+            For deleted: only admins can see (enforced in handler via RequestingUserRole).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Application.Queries.GetMyListings.GetMyListingsQuery">
+            <summary>Paginated list of listings owned by the calling user. GEN-API-05: default 20, max 50.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Application.Queries.GetMyListings.GetMyListingsQuery.#ctor(System.Guid,System.Nullable{System.Guid},System.Int32)">
+            <summary>Paginated list of listings owned by the calling user. GEN-API-05: default 20, max 50.</summary>
+        </member>
     </members>
 </doc>

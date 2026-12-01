@@ -22,10 +22,10 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.AssemblyInfoInputs.cache
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.AssemblyInfo.cs
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.csproj.CoreCompileInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.sourcelink.json
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEst.739E9A71.Up2Date
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/refint/ZadonEstates.Modules.Admin.Infrastructure.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ref/ZadonEstates.Modules.Admin.Infrastructure.dll
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.sourcelink.json

@@ -7,6 +7,7 @@ using ZadonEstates.Modules.Identity.Application.Commands.VerifyOtp;
 using ZadonEstates.Modules.Identity.Domain.Entities;
 using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.Exceptions;
+using DomainValidationException = ZadonEstates.Shared.Domain.Exceptions.DomainValidationException;
 
 namespace ZadonEstates.UnitTests.Modules.Identity.Handlers;
 

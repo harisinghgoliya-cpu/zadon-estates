@@ -16,7 +16,13 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" options={{ title: t('nav.home') }} />
       <Tabs.Screen name="search" options={{ title: t('nav.search') }} />
-      <Tabs.Screen name="post" options={{ title: t('nav.post') }} />
+      <Tabs.Screen
+        name="post"
+        options={{
+          title: t('nav.post'),
+          tabBarAccessibilityLabel: t('nav.post'),
+        }}
+      />
       <Tabs.Screen name="leads" options={{ title: t('nav.leads') }} />
       <Tabs.Screen name="profile" options={{ title: t('nav.profile') }} />
     </Tabs>

@@ -19,6 +19,7 @@
           "ZadonEstates.Modules.Identity.Infrastructure": "1.0.0",
           "ZadonEstates.Modules.Leads.Api": "1.0.0",
           "ZadonEstates.Modules.Listings.Api": "1.0.0",
+          "ZadonEstates.Modules.Listings.Infrastructure": "1.0.0",
           "ZadonEstates.Modules.Notifications.Api": "1.0.0",
           "ZadonEstates.Modules.Payments.Api": "1.0.0",
           "ZadonEstates.Modules.Search.Api": "1.0.0",
@@ -1219,6 +1220,7 @@
       },
       "ZadonEstates.Modules.Listings.Api/1.0.0": {
         "dependencies": {
+          "MediatR": "12.4.1",
           "ZadonEstates.Modules.Listings.Application": "1.0.0"
         },
         "runtime": {
@@ -1230,6 +1232,9 @@
       },
       "ZadonEstates.Modules.Listings.Application/1.0.0": {
         "dependencies": {
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "11.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
           "ZadonEstates.Modules.Listings.Domain": "1.0.0",
           "ZadonEstates.Shared.Application": "1.0.0"
         },
@@ -1246,6 +1251,20 @@
         },
         "runtime": {
           "ZadonEstates.Modules.Listings.Domain.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "ZadonEstates.Modules.Listings.Infrastructure/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "9.0.1",
+          "Npgsql.EntityFrameworkCore.PostgreSQL": "9.0.4",
+          "ZadonEstates.Modules.Listings.Application": "1.0.0",
+          "ZadonEstates.Shared.Infrastructure": "1.0.0"
+        },
+        "runtime": {
+          "ZadonEstates.Modules.Listings.Infrastructure.dll": {
             "assemblyVersion": "1.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -2092,6 +2111,11 @@
       "sha512": ""
     },
     "ZadonEstates.Modules.Listings.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ZadonEstates.Modules.Listings.Infrastructure/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

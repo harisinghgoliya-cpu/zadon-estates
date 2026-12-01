@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ZadonEstates.Modules.Payments.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b8c86321154b1d878e1d7a02fc261d9faa7023ee")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78d7fda1b95f6db6022f172891e820c7dad33190")]
 [assembly: System.Reflection.AssemblyProductAttribute("ZadonEstates.Modules.Payments.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ZadonEstates.Modules.Payments.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

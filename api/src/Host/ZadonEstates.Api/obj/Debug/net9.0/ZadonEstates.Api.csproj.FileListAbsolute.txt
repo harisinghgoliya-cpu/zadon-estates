@@ -1,3 +1,11 @@
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.csproj.AssemblyReference.cache
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.GeneratedMSBuildEditorConfig.editorconfig
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.AssemblyInfoInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.AssemblyInfo.cs
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.csproj.CoreCompileInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.MvcApplicationPartsAssemblyInfo.cs
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.MvcApplicationPartsAssemblyInfo.cache
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.sourcelink.json
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/appsettings.Development.json
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/appsettings.json
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Api.staticwebassets.endpoints.json
@@ -157,6 +165,7 @@
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Api.dll
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Application.dll
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Infrastructure.dll
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Api.dll
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.dll
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Notifications.Domain.dll
@@ -178,6 +187,8 @@
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Identity.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Api.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Api.xml
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Infrastructure.pdb
+/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Listings.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Search.Api.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Search.Api.xml
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Modules.Leads.Api.pdb
@@ -228,14 +239,6 @@
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Shared.Domain.xml
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Shared.Infrastructure.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/bin/Debug/net9.0/ZadonEstates.Shared.Infrastructure.xml
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.csproj.AssemblyReference.cache
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.GeneratedMSBuildEditorConfig.editorconfig
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.AssemblyInfoInputs.cache
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.AssemblyInfo.cs
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.csproj.CoreCompileInputs.cache
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.MvcApplicationPartsAssemblyInfo.cs
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.MvcApplicationPartsAssemblyInfo.cache
-/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/ZadonEstates.Api.sourcelink.json
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/scopedcss/bundle/ZadonEstates.Api.styles.css
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/staticwebassets.build.json
 /Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/Debug/net9.0/staticwebassets.development.json

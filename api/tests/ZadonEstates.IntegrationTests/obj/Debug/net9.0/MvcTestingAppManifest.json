@@ -13,6 +13,7 @@
   "ZadonEstates.Modules.Listings.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/hsgoliya\/ZadonEstates\/api\/src\/Modules\/Listings\/ZadonEstates.Modules.Listings.Api",
   "ZadonEstates.Modules.Listings.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/hsgoliya\/ZadonEstates\/api\/src\/Modules\/Listings\/ZadonEstates.Modules.Listings.Application",
   "ZadonEstates.Modules.Listings.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/hsgoliya\/ZadonEstates\/api\/src\/Modules\/Listings\/ZadonEstates.Modules.Listings.Domain",
+  "ZadonEstates.Modules.Listings.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/hsgoliya\/ZadonEstates\/api\/src\/Modules\/Listings\/ZadonEstates.Modules.Listings.Infrastructure",
   "ZadonEstates.Modules.Notifications.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/hsgoliya\/ZadonEstates\/api\/src\/Modules\/Notifications\/ZadonEstates.Modules.Notifications.Api",
   "ZadonEstates.Modules.Notifications.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/hsgoliya\/ZadonEstates\/api\/src\/Modules\/Notifications\/ZadonEstates.Modules.Notifications.Application",
   "ZadonEstates.Modules.Notifications.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "\/Users\/hsgoliya\/ZadonEstates\/api\/src\/Modules\/Notifications\/ZadonEstates.Modules.Notifications.Domain",

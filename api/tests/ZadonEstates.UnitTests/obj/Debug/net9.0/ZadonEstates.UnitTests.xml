@@ -51,10 +51,28 @@
             Scenarios: IDN-T01, IDN-T02
             </summary>
         </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Listings.Handlers.CreateListingHandlerTests">
+            <summary>
+            Handler tests for CreateListingCommandHandler.
+            LST-T01: valid create → Draft, LISTING_CREATED audit written.
+            LST-R09: owner exceeds max active count → exception.
+            </summary>
+        </member>
         <member name="T:ZadonEstates.UnitTests.Modules.Listings.ListingStateMachineTests">
             <summary>
-            State machine tests for Listing entity (LST-T23, LST-T24, GEN-STATE-01)
-            TST-06: Every allowed transition tested; every disallowed pair tested.
+            State machine tests for Listing entity.
+            GEN-STATE-01: transitions in domain methods; unlisted transitions throw.
+            LST-T23: all allowed transitions succeed.
+            LST-T24: all disallowed transitions throw LST_INVALID_STATE_TRANSITION.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Listings.Validators.CreateListingValidatorTests">
+            <summary>
+            Validator tests for CreateListingCommand.
+            LST-T02: price 0 → validation fail
+            LST-T03: title 9 chars → validation fail
+            LST-T04: title 101 chars → validation fail
+            LST-R08: description 49 chars → validation fail
             </summary>
         </member>
         <member name="T:ZadonEstates.UnitTests.Shared.AuditWriterTests">
