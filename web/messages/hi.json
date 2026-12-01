@@ -131,5 +131,30 @@
     "role_builder_desc": "डेवलपर या निर्माणकर्ता",
     "save_profile": "सहेजें और जारी रखें",
     "saving": "सहेज रहे हैं..."
+  },
+  "verification": {
+    "title": "पहचान सत्यापन",
+    "subtitle": "सभी सुविधाओं को अनलॉक करने के लिए अपनी पहचान सत्यापित करें",
+    "status_unverified": "सत्यापित नहीं",
+    "status_pending": "समीक्षाधीन",
+    "status_verified": "सत्यापित ✓",
+    "status_rejected": "अस्वीकृत",
+    "aadhaar_section": "आधार (DigiLocker के माध्यम से)",
+    "aadhaar_ref": "DigiLocker संदर्भ आईडी",
+    "aadhaar_last4": "आधार के अंतिम 4 अंक",
+    "aadhaar_doc": "आधार दस्तावेज़ अपलोड करें",
+    "pan_section": "PAN कार्ड",
+    "pan_number": "PAN नंबर",
+    "pan_doc": "PAN दस्तावेज़ अपलोड करें",
+    "rera_section": "RERA पंजीकरण (एजेंट और बिल्डर)",
+    "rera_number": "RERA पंजीकरण नंबर",
+    "submit": "सत्यापन के लिए जमा करें",
+    "submitting": "जमा कर रहे हैं...",
+    "submitted_success": "दस्तावेज़ जमा किए गए! हम 24-48 घंटों में समीक्षा करेंगे।",
+    "review_note": "समीक्षा नोट: {note}",
+    "privacy_note": "आपके दस्तावेज़ एन्क्रिप्टेड हैं और सुरक्षित रूप से संग्रहीत हैं। हम DPDP अधिनियम 2023 का पालन करते हैं।",
+    "aadhaar_privacy_note": "हम केवल आपका DigiLocker संदर्भ दर्ज करते हैं, आपका पूरा आधार नंबर नहीं",
+    "rera_note": "एजेंट/बिल्डर के रूप में प्रॉपर्टी लिस्ट करने के लिए आवश्यक",
+    "verify_identity": "पहचान सत्यापित करें"
   }
 }

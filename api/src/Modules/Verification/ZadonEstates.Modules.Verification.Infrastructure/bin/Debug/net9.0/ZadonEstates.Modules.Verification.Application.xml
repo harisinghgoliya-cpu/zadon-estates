@@ -4,5 +4,135 @@
         <name>ZadonEstates.Modules.Verification.Application</name>
     </assembly>
     <members>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Abstractions.IDocumentStorageService.UploadAsync(System.IO.Stream,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Uploads content and returns a blob key (not a URL). — VER-R07
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Abstractions.IDocumentStorageService.GetSignedUrlAsync(System.String,System.TimeSpan,System.Threading.CancellationToken)">
+            <summary>
+            Returns a signed URL valid for the given duration (5 min max per VER-R07/GEN-SEC-04).
+            Never log the returned URL (LOG-04).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationFacade.IsKycVerifiedAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>VER-R05: returns true when the user's KYC status is KycVerified.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationFacade.HasValidReraAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>VER-R04: returns true when the user has a RERA number on a verified KYC record.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationUnitOfWork">
+            <summary>
+            Unit of work that commits Verification, Audit, and Outbox writes in one DB transaction.
+            AUD-06: data change and audit row are committed atomically.
+            GEN-ARC-07: outbox message committed in same transaction as domain change.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves all contexts; translates DbUpdateConcurrencyException
+            into ConflictException("COMMON_CONFLICT_VERSION", ...).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Commands.ApproveKyc.ApproveKycCommand">
+            <summary>VER-R09, AUD-05: admin approves KYC with mandatory note.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Commands.ApproveKyc.ApproveKycCommand.#ctor(System.Guid,System.Guid,System.String)">
+            <summary>VER-R09, AUD-05: admin approves KYC with mandatory note.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Commands.ApproveKyc.ApproveKycCommandHandler">
+            <summary>VER-R06, VER-R09, AUD-05</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Commands.ApproveKyc.ApproveKycCommandHandler.#ctor(ZadonEstates.Modules.Verification.Application.Abstractions.IKycRepository,ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,ZadonEstates.Shared.Application.Outbox.IOutboxWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Verification.Application.Commands.ApproveKyc.ApproveKycCommandHandler})">
+            <summary>VER-R06, VER-R09, AUD-05</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Commands.RejectKyc.RejectKycCommand">
+            <summary>VER-R06, VER-R09, AUD-05: admin rejects KYC with mandatory reason.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Commands.RejectKyc.RejectKycCommand.#ctor(System.Guid,System.Guid,System.String)">
+            <summary>VER-R06, VER-R09, AUD-05: admin rejects KYC with mandatory reason.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Commands.RejectKyc.RejectKycCommandHandler">
+            <summary>VER-R06, VER-R09, AUD-05</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Commands.RejectKyc.RejectKycCommandHandler.#ctor(ZadonEstates.Modules.Verification.Application.Abstractions.IKycRepository,ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,ZadonEstates.Shared.Application.Outbox.IOutboxWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Verification.Application.Commands.RejectKyc.RejectKycCommandHandler})">
+            <summary>VER-R06, VER-R09, AUD-05</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Commands.SubmitKyc.SubmitKycCommand">
+            <summary>
+            VER-R02, VER-R03, VER-R06: submit KYC documents for review.
+            DigiLockerReference and Pan are raw; handler encrypts before persisting.
+            Never log DigiLockerReference, Pan, or AadhaarLastFour (LOG-04).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Commands.SubmitKyc.SubmitKycCommand.#ctor(System.Guid,System.String,System.String,System.String,System.String,System.IO.Stream,System.String,System.IO.Stream,System.String)">
+            <summary>
+            VER-R02, VER-R03, VER-R06: submit KYC documents for review.
+            DigiLockerReference and Pan are raw; handler encrypts before persisting.
+            Never log DigiLockerReference, Pan, or AadhaarLastFour (LOG-04).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Commands.SubmitKyc.SubmitKycCommandHandler">
+            <summary>
+            VER-R02, VER-R03, VER-R06, VER-R07, VER-R10, AUD-01, GEN-ARC-07
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Commands.SubmitKyc.SubmitKycCommandHandler.#ctor(ZadonEstates.Modules.Verification.Application.Abstractions.IKycRepository,ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationUnitOfWork,ZadonEstates.Modules.Verification.Application.Abstractions.IDocumentCryptoService,ZadonEstates.Modules.Verification.Application.Abstractions.IDocumentStorageService,ZadonEstates.Shared.Application.Audit.IAuditWriter,ZadonEstates.Shared.Application.Outbox.IOutboxWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Verification.Application.Commands.SubmitKyc.SubmitKycCommandHandler})">
+            <summary>
+            VER-R02, VER-R03, VER-R06, VER-R07, VER-R10, AUD-01, GEN-ARC-07
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Commands.SubmitKyc.SubmitKycCommandValidator">
+            <summary>
+            VER-R02, VER-R03: validates KYC submission inputs before the handler runs.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Queries.GetKycDocumentUrl.GetKycDocumentUrlQuery">
+            <summary>VER-R07, VER-R08: returns a 5-min signed URL and writes an audit event.</summary>
+            <param name="ActorId">The requesting user (or admin).</param>
+            <param name="RecordId">KycRecord ID.</param>
+            <param name="DocType">"aadhaar" or "pan".</param>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Queries.GetKycDocumentUrl.GetKycDocumentUrlQuery.#ctor(System.Guid,System.Guid,System.String)">
+            <summary>VER-R07, VER-R08: returns a 5-min signed URL and writes an audit event.</summary>
+            <param name="ActorId">The requesting user (or admin).</param>
+            <param name="RecordId">KycRecord ID.</param>
+            <param name="DocType">"aadhaar" or "pan".</param>
+        </member>
+        <member name="P:ZadonEstates.Modules.Verification.Application.Queries.GetKycDocumentUrl.GetKycDocumentUrlQuery.ActorId">
+            <summary>The requesting user (or admin).</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Verification.Application.Queries.GetKycDocumentUrl.GetKycDocumentUrlQuery.RecordId">
+            <summary>KycRecord ID.</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Verification.Application.Queries.GetKycDocumentUrl.GetKycDocumentUrlQuery.DocType">
+            <summary>"aadhaar" or "pan".</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Queries.GetKycDocumentUrl.GetKycDocumentUrlQueryHandler">
+            <summary>
+            VER-R07: returns a 5-min signed URL.
+            VER-R08: every document view is audited.
+            LOG-04: never log the returned URL.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Queries.GetKycDocumentUrl.GetKycDocumentUrlQueryHandler.#ctor(ZadonEstates.Modules.Verification.Application.Abstractions.IKycRepository,ZadonEstates.Modules.Verification.Application.Abstractions.IDocumentStorageService,ZadonEstates.Shared.Application.Audit.IAuditWriter,ZadonEstates.Modules.Verification.Application.Abstractions.IVerificationUnitOfWork)">
+            <summary>
+            VER-R07: returns a 5-min signed URL.
+            VER-R08: every document view is audited.
+            LOG-04: never log the returned URL.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Queries.GetMyKycStatus.GetMyKycStatusQuery">
+            <summary>VER-R10: returns KYC status without exposing PAN or Aadhaar values.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Queries.GetMyKycStatus.GetMyKycStatusQuery.#ctor(System.Guid)">
+            <summary>VER-R10: returns KYC status without exposing PAN or Aadhaar values.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Application.Queries.GetMyKycStatus.GetMyKycStatusQueryHandler">
+            <summary>VER-R10: never expose PAN or Aadhaar data.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Application.Queries.GetMyKycStatus.GetMyKycStatusQueryHandler.#ctor(ZadonEstates.Modules.Verification.Application.Abstractions.IKycRepository)">
+            <summary>VER-R10: never expose PAN or Aadhaar data.</summary>
+        </member>
     </members>
 </doc>

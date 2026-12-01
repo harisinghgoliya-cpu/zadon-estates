@@ -14,6 +14,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Suppress errors from EF Core generated migration files (CA1707, IDE0005, IDE0161) -->
+    <NoWarn>$(NoWarn);CA1707;IDE0005;IDE0161</NoWarn>
   </PropertyGroup>
 
 </Project>

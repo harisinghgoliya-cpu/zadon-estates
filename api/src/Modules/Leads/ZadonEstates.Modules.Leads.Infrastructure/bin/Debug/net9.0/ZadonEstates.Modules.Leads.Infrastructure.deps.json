@@ -521,6 +521,10 @@
       "System.Runtime.CompilerServices.Unsafe/6.1.2": {},
       "ZadonEstates.Modules.Leads.Application/1.0.0": {
         "dependencies": {
+          "FluentValidation": "11.11.0",
+          "Microsoft.Extensions.Configuration.Abstractions": "11.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "11.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
           "ZadonEstates.Modules.Leads.Domain": "1.0.0",
           "ZadonEstates.Shared.Application": "1.0.0"
         },

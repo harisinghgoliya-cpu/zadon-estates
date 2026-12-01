@@ -1,9 +1,3 @@
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.GeneratedMSBuildEditorConfig.editorconfig
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.AssemblyInfoInputs.cache
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.AssemblyInfo.cs
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.csproj.CoreCompileInputs.cache
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.csproj.AssemblyReference.cache
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/bin/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.deps.json
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/bin/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/bin/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.pdb
@@ -11,9 +5,15 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.xml
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.csproj.AssemblyReference.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.AssemblyInfoInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.AssemblyInfo.cs
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.csproj.CoreCompileInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.sourcelink.json
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEst.D75EF625.Up2Date
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/refint/ZadonEstates.Modules.Leads.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ref/ZadonEstates.Modules.Leads.Domain.dll
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Domain.sourcelink.json

@@ -4,5 +4,95 @@
         <name>ZadonEstates.Modules.Admin.Api</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Modules.Admin.Api.Controllers.AdminDashboardController">
+            <summary>
+            Admin dashboard statistics endpoint. ADM-R01, ADM-R07.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.AdminDashboardController.#ctor(MediatR.IMediator)">
+            <summary>
+            Admin dashboard statistics endpoint. ADM-R01, ADM-R07.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.AdminDashboardController.GetStatsAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get pending listing count, pending KYC count, active listings, total users. (ADM-R07)
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController">
+            <summary>
+            Admin endpoints for listing moderation.
+            ADM-R01: AdminOnly policy. ADM-R02: reason required. ADM-R03: approve/reject via MediatR.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.#ctor(MediatR.IMediator)">
+            <summary>
+            Admin endpoints for listing moderation.
+            ADM-R01: AdminOnly policy. ADM-R02: reason required. ADM-R03: approve/reject via MediatR.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.GetPendingListingsAsync(System.Nullable{System.Guid},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Get listings pending admin review. (ADM-R03, ADM-R07)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.ApproveListingAsync(System.Guid,ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.AdminActionRequest,System.Threading.CancellationToken)">
+            <summary>
+            Approve a PendingReview listing → Active. (ADM-R01, ADM-R02, ADM-R03)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.RejectListingAsync(System.Guid,ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.AdminActionRequest,System.Threading.CancellationToken)">
+            <summary>
+            Reject a PendingReview listing → Draft with reason. (ADM-R01, ADM-R02, ADM-R03)
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.AdminActionRequest">
+            <summary>Reason is mandatory for all admin actions (ADM-R02).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.AdminListingsController.AdminActionRequest.#ctor(System.String)">
+            <summary>Reason is mandatory for all admin actions (ADM-R02).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController">
+            <summary>
+            Public read endpoints for master data (cities, localities).
+            Admin-only write endpoints for creating cities and localities.
+            ADM-R05: master data managed by Admin only.
+            ADM-R06: ILocalityFacade resolves SRC-R09.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.#ctor(MediatR.IMediator)">
+            <summary>
+            Public read endpoints for master data (cities, localities).
+            Admin-only write endpoints for creating cities and localities.
+            ADM-R05: master data managed by Admin only.
+            ADM-R06: ILocalityFacade resolves SRC-R09.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.GetCitiesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get all active cities. [AllowAnonymous] — needed for listing creation and search filters.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.GetLocalitiesAsync(System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Get localities for a city. [AllowAnonymous] — needed for listing creation and search filters.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.SuggestLocalitiesAsync(System.Guid,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Suggest localities by search text. [AllowAnonymous] — used for typeahead in listing creation.
+            ADM-R06: implements ILocalityFacade.SearchLocalitiesAsync via MediatR for search module.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.CreateCityAsync(ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.CreateCityRequest,System.Threading.CancellationToken)">
+            <summary>
+            Create a city. [AdminOnly] (ADM-R01, ADM-R05)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.CreateLocalityAsync(ZadonEstates.Modules.Admin.Api.Controllers.MasterDataController.CreateLocalityRequest,System.Threading.CancellationToken)">
+            <summary>
+            Create a locality. [AdminOnly] (ADM-R01, ADM-R05)
+            </summary>
+        </member>
     </members>
 </doc>

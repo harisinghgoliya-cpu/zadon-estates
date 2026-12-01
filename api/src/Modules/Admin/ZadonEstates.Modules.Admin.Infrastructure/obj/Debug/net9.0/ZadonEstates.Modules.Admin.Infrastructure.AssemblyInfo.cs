@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ZadonEstates.Modules.Admin.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+78d7fda1b95f6db6022f172891e820c7dad33190")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+99a9ac5cd44972048d051caab7019fc9fe370a3c")]
 [assembly: System.Reflection.AssemblyProductAttribute("ZadonEstates.Modules.Admin.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ZadonEstates.Modules.Admin.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

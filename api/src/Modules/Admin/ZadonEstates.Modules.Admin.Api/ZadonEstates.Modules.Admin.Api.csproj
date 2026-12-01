@@ -1,7 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <!-- Api layer references Application (for commands/queries) and Infrastructure (for AddAdminModule()) -->
     <ProjectReference Include="..\ZadonEstates.Modules.Admin.Application\ZadonEstates.Modules.Admin.Application.csproj" />
+    <ProjectReference Include="..\ZadonEstates.Modules.Admin.Infrastructure\ZadonEstates.Modules.Admin.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.4.1" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -1,9 +1,3 @@
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.GeneratedMSBuildEditorConfig.editorconfig
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.AssemblyInfoInputs.cache
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.AssemblyInfo.cs
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.csproj.CoreCompileInputs.cache
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.csproj.AssemblyReference.cache
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/bin/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.deps.json
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/bin/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/bin/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.pdb
@@ -11,9 +5,15 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.xml
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.csproj.AssemblyReference.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.AssemblyInfoInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.AssemblyInfo.cs
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.csproj.CoreCompileInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.sourcelink.json
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEst.059CF72C.Up2Date
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/refint/ZadonEstates.Modules.Verification.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ref/ZadonEstates.Modules.Verification.Domain.dll
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Verification.Domain.sourcelink.json

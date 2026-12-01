@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
     <ProjectReference Include="..\ZadonEstates.Modules.Admin.Application\ZadonEstates.Modules.Admin.Application.csproj" />

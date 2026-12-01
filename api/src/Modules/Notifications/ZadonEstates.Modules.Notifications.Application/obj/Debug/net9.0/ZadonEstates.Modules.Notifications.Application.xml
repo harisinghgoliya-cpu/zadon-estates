@@ -4,5 +4,59 @@
         <name>ZadonEstates.Modules.Notifications.Application</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Modules.Notifications.Application.Abstractions.INotificationsRepository">
+            <summary>
+            Repository abstraction for in-app notifications.
+            NTF-R07: GetUnreadCountAsync is the source of truth; Redis cache layer wraps this.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.Abstractions.INotificationsRepository.MarkAllReadAsync(System.Guid,System.DateTimeOffset,System.Threading.CancellationToken)">
+            <summary>Mark all unread notifications for a user as read. Returns count updated.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.Abstractions.INotificationsRepository.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>Persist tracked changes (e.g. after MarkRead on a loaded entity).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Application.Commands.MarkAllRead.MarkAllReadCommand">
+            <summary>Mark all unread notifications for a user as read. NTF-R07: invalidates Redis cache.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.Commands.MarkAllRead.MarkAllReadCommand.#ctor(System.Guid)">
+            <summary>Mark all unread notifications for a user as read. NTF-R07: invalidates Redis cache.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Application.Commands.MarkNotificationRead.MarkNotificationReadCommand">
+            <summary>Mark a single notification as read. Handler returns 404 if not found or not owned by ActorId.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.Commands.MarkNotificationRead.MarkNotificationReadCommand.#ctor(System.Guid,System.Guid)">
+            <summary>Mark a single notification as read. Handler returns 404 if not found or not owned by ActorId.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Application.Commands.MarkNotificationRead.MarkNotificationReadCommandHandler">
+            <summary>NTF-R07: invalidate Redis unread count cache on mark-read.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.Commands.MarkNotificationRead.MarkNotificationReadCommandHandler.#ctor(ZadonEstates.Modules.Notifications.Application.Abstractions.INotificationsRepository,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Notifications.Application.Commands.MarkNotificationRead.MarkNotificationReadCommandHandler})">
+            <summary>NTF-R07: invalidate Redis unread count cache on mark-read.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Application.DTOs.NotificationDto">
+            <summary>Wire DTO — no PII (NTF-R08, LOG-04).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.DTOs.NotificationDto.#ctor(System.Guid,System.String,System.String,System.String,System.Boolean,System.Nullable{System.DateTimeOffset},System.DateTimeOffset)">
+            <summary>Wire DTO — no PII (NTF-R08, LOG-04).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Application.Queries.GetMyNotifications.GetMyNotificationsQuery">
+            <summary>NTF-R04: cursor-paged list of in-app notifications. GEN-API-05: default 20.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.Queries.GetMyNotifications.GetMyNotificationsQuery.#ctor(System.Guid,System.Nullable{System.Guid},System.Int32)">
+            <summary>NTF-R04: cursor-paged list of in-app notifications. GEN-API-05: default 20.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Application.Queries.GetUnreadCount.GetUnreadCountQuery">
+            <summary>
+            Returns the unread notification count for a user.
+            NTF-R07: implementation layer uses Redis cache; falls back to DB on cache miss.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Application.Queries.GetUnreadCount.GetUnreadCountQuery.#ctor(System.Guid)">
+            <summary>
+            Returns the unread notification count for a user.
+            NTF-R07: implementation layer uses Redis cache; falls back to DB on cache miss.
+            </summary>
+        </member>
     </members>
 </doc>

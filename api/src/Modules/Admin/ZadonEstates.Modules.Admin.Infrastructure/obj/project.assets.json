@@ -817,7 +817,11 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
         "dependencies": {
+          "FluentValidation": "11.11.0",
+          "MediatR": "12.4.1",
+          "Microsoft.EntityFrameworkCore": "9.0.1",
           "ZadonEstates.Modules.Admin.Domain": "1.0.0",
+          "ZadonEstates.Modules.Listings.Application": "1.0.0",
           "ZadonEstates.Shared.Application": "1.0.0"
         },
         "compile": {
@@ -838,6 +842,36 @@
         },
         "runtime": {
           "bin/placeholder/ZadonEstates.Modules.Admin.Domain.dll": {}
+        }
+      },
+      "ZadonEstates.Modules.Listings.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Microsoft.Extensions.Configuration.Abstractions": "9.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "9.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "9.0.0",
+          "ZadonEstates.Modules.Listings.Domain": "1.0.0",
+          "ZadonEstates.Shared.Application": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/ZadonEstates.Modules.Listings.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ZadonEstates.Modules.Listings.Application.dll": {}
+        }
+      },
+      "ZadonEstates.Modules.Listings.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "ZadonEstates.Shared.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/ZadonEstates.Modules.Listings.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/ZadonEstates.Modules.Listings.Domain.dll": {}
         }
       },
       "ZadonEstates.Shared.Application/1.0.0": {
@@ -2130,6 +2164,16 @@
       "type": "project",
       "path": "../ZadonEstates.Modules.Admin.Domain/ZadonEstates.Modules.Admin.Domain.csproj",
       "msbuildProject": "../ZadonEstates.Modules.Admin.Domain/ZadonEstates.Modules.Admin.Domain.csproj"
+    },
+    "ZadonEstates.Modules.Listings.Application/1.0.0": {
+      "type": "project",
+      "path": "../../Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj",
+      "msbuildProject": "../../Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj"
+    },
+    "ZadonEstates.Modules.Listings.Domain/1.0.0": {
+      "type": "project",
+      "path": "../../Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj",
+      "msbuildProject": "../../Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj"
     },
     "ZadonEstates.Shared.Application/1.0.0": {
       "type": "project",

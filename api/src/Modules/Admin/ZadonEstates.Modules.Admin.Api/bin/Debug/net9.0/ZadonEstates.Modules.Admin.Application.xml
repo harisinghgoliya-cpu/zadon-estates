@@ -4,5 +4,159 @@
         <name>ZadonEstates.Modules.Admin.Application</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Abstractions.IAdminDbContext">
+            <summary>
+            Read/write interface for the Admin module's EF context.
+            Keeps Application independent of EF Core's concrete DbContext (GEN-ARC-02).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Abstractions.IAdminReadStore">
+            <summary>
+            Read-only store for cross-schema aggregate queries (dashboard stats, pending listings).
+            GEN-ARC-03 exception: admin dashboard/review-queue may issue read-only cross-schema queries.
+            Implementation lives in Infrastructure and uses raw SQL.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Abstractions.ILocalityFacade">
+            <summary>
+            Facade consumed by the Search module for outbox payload LocalityName resolution.
+            ADM-R06, SRC-R09: resolves locality names from admin master data without cross-module DB access.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.AdminApproveListing.AdminApproveListingCommand">
+            <summary>
+            Admin approves a listing. ADM-R01, ADM-R02, ADM-R03.
+            Handler delegates to ApproveListingCommand in Listings module via MediatR.
+            Reason is mandatory for all admin actions (ADM-R02, AUD-05).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.AdminApproveListing.AdminApproveListingCommand.#ctor(System.Guid,System.Guid,System.String)">
+            <summary>
+            Admin approves a listing. ADM-R01, ADM-R02, ADM-R03.
+            Handler delegates to ApproveListingCommand in Listings module via MediatR.
+            Reason is mandatory for all admin actions (ADM-R02, AUD-05).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.AdminApproveListing.AdminApproveListingCommandHandler">
+            <summary>
+            ADM-R03: Admin approves listing — delegates to Listings module via MediatR.
+            The Admin module must NOT reference Listings.Infrastructure directly (GEN-ARC-03).
+            MediatR dispatch crosses the module boundary safely via the in-process bus.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.AdminApproveListing.AdminApproveListingCommandHandler.#ctor(MediatR.IMediator,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Admin.Application.Commands.AdminApproveListing.AdminApproveListingCommandHandler})">
+            <summary>
+            ADM-R03: Admin approves listing — delegates to Listings module via MediatR.
+            The Admin module must NOT reference Listings.Infrastructure directly (GEN-ARC-03).
+            MediatR dispatch crosses the module boundary safely via the in-process bus.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.AdminRejectListing.AdminRejectListingCommand">
+            <summary>
+            Admin rejects a listing. ADM-R01, ADM-R02, ADM-R03.
+            Handler delegates to RejectListingCommand in Listings module via MediatR.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.AdminRejectListing.AdminRejectListingCommand.#ctor(System.Guid,System.Guid,System.String)">
+            <summary>
+            Admin rejects a listing. ADM-R01, ADM-R02, ADM-R03.
+            Handler delegates to RejectListingCommand in Listings module via MediatR.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.AdminRejectListing.AdminRejectListingCommandHandler">
+            <summary>ADM-R03: Admin rejects listing — delegates to Listings module via MediatR.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.AdminRejectListing.AdminRejectListingCommandHandler.#ctor(MediatR.IMediator,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Admin.Application.Commands.AdminRejectListing.AdminRejectListingCommandHandler})">
+            <summary>ADM-R03: Admin rejects listing — delegates to Listings module via MediatR.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.CreateCity.CreateCityCommand">
+            <summary>Admin creates a city master-data record. ADM-R01, ADM-R05.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.CreateCity.CreateCityCommand.#ctor(System.Guid,System.String,System.String,System.Double,System.Double,System.String)">
+            <summary>Admin creates a city master-data record. ADM-R01, ADM-R05.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.CreateCity.CreateCityCommandHandler">
+            <summary>ADM-R01, ADM-R05: Admin creates a city.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.CreateCity.CreateCityCommandHandler.#ctor(ZadonEstates.Modules.Admin.Application.Abstractions.IAdminDbContext,ZadonEstates.Shared.Application.Audit.IAuditWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Admin.Application.Commands.CreateCity.CreateCityCommandHandler})">
+            <summary>ADM-R01, ADM-R05: Admin creates a city.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.CreateLocality.CreateLocalityCommand">
+            <summary>Admin creates a locality master-data record. ADM-R01, ADM-R05.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.CreateLocality.CreateLocalityCommand.#ctor(System.Guid,System.Guid,System.String,System.String,System.Double,System.Double)">
+            <summary>Admin creates a locality master-data record. ADM-R01, ADM-R05.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.CreateLocality.CreateLocalityCommandHandler">
+            <summary>ADM-R01, ADM-R05: Admin creates a locality.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Commands.CreateLocality.CreateLocalityCommandHandler.#ctor(ZadonEstates.Modules.Admin.Application.Abstractions.IAdminDbContext,ZadonEstates.Shared.Application.Audit.IAuditWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Admin.Application.Commands.CreateLocality.CreateLocalityCommandHandler})">
+            <summary>ADM-R01, ADM-R05: Admin creates a locality.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Commands.CreateLocality.CreateLocalityCommandValidator">
+            <summary>
+            ADM_CreateLocality_Valid_Passes
+            ADM_CreateLocality_EmptyName_Fails
+            ADM_CreateLocality_EmptyCityId_Fails
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Queries.GetCities.GetCitiesQuery">
+            <summary>Returns all active cities. ADM-R05, public endpoint (no auth required for GET).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Queries.GetDashboardStats.GetDashboardStatsQuery">
+            <summary>Admin dashboard counters. ADM-R07.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Queries.GetDashboardStats.GetDashboardStatsQueryHandler">
+            <summary>
+            ADM-R07: Dashboard stats — pending listing count, pending KYC count, active listings, total users.
+            Cross-schema raw SQL is delegated to IAdminReadStore (implemented in Infrastructure).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Queries.GetDashboardStats.GetDashboardStatsQueryHandler.#ctor(ZadonEstates.Modules.Admin.Application.Abstractions.IAdminReadStore)">
+            <summary>
+            ADM-R07: Dashboard stats — pending listing count, pending KYC count, active listings, total users.
+            Cross-schema raw SQL is delegated to IAdminReadStore (implemented in Infrastructure).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Queries.GetLocalities.GetLocalitiesQuery">
+            <summary>Returns active localities for a city, optionally filtered by search text. ADM-R05, ADM-R06, SRC-R09.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Queries.GetLocalities.GetLocalitiesQuery.#ctor(System.Guid,System.String)">
+            <summary>Returns active localities for a city, optionally filtered by search text. ADM-R05, ADM-R06, SRC-R09.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Queries.GetLocalities.GetLocalitiesQueryHandler">
+            <summary>ADM_GetLocalities_ReturnsLocalitiesForCity, ADM_GetLocalities_FiltersActiveOnly.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Queries.GetLocalities.GetLocalitiesQueryHandler.#ctor(ZadonEstates.Modules.Admin.Application.Abstractions.IAdminDbContext)">
+            <summary>ADM_GetLocalities_ReturnsLocalitiesForCity, ADM_GetLocalities_FiltersActiveOnly.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Queries.GetPendingListings.GetPendingListingsQuery">
+            <summary>
+            Returns listings with status PendingReview via raw SQL cross-schema read.
+            ADM-R01, ADM-R03. Admin only endpoint.
+            GEN-API-05: cursor-based pagination, default 20.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Queries.GetPendingListings.GetPendingListingsQuery.#ctor(System.Nullable{System.Guid},System.Int32)">
+            <summary>
+            Returns listings with status PendingReview via raw SQL cross-schema read.
+            ADM-R01, ADM-R03. Admin only endpoint.
+            GEN-API-05: cursor-based pagination, default 20.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Application.Queries.GetPendingListings.GetPendingListingsQueryHandler">
+            <summary>
+            ADM-R03: Admin views pending listings queue.
+            Cross-schema raw SQL is delegated to IAdminReadStore (implemented in Infrastructure).
+            GEN-API-05: cursor-based pagination, max 50.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Application.Queries.GetPendingListings.GetPendingListingsQueryHandler.#ctor(ZadonEstates.Modules.Admin.Application.Abstractions.IAdminReadStore)">
+            <summary>
+            ADM-R03: Admin views pending listings queue.
+            Cross-schema raw SQL is delegated to IAdminReadStore (implemented in Infrastructure).
+            GEN-API-05: cursor-based pagination, max 50.
+            </summary>
+        </member>
     </members>
 </doc>

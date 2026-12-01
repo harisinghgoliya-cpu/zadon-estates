@@ -3,9 +3,13 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using ZadonEstates.Api.Middleware;
+using ZadonEstates.Modules.Admin.Infrastructure;
 using ZadonEstates.Modules.Identity.Infrastructure;
+using ZadonEstates.Modules.Leads.Infrastructure;
 using ZadonEstates.Modules.Listings.Infrastructure;
+using ZadonEstates.Modules.Notifications.Infrastructure;
 using ZadonEstates.Modules.Search.Infrastructure;
+using ZadonEstates.Modules.Verification.Infrastructure;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console(formatProvider: System.Globalization.CultureInfo.InvariantCulture)
@@ -33,6 +37,18 @@ try
 
     // Search module (Sprint 3: SRC-R01..R08, outbox + Meilisearch)
     builder.Services.AddSearchModule(builder.Configuration);
+
+    // Leads module (Sprint 4: LDS-R01..R09)
+    builder.Services.AddLeadsModule(builder.Configuration);
+
+    // Verification module (Sprint 5: VER-R01..R10, KYC + RERA)
+    builder.Services.AddVerificationModule(builder.Configuration);
+
+    // Notifications module (Sprint 7: NTF-R01..R08, outbox worker + InApp)
+    builder.Services.AddNotificationsModule(builder.Configuration);
+
+    // Admin module (Sprint 8: ADM-R01..R07, master data, ILocalityFacade)
+    builder.Services.AddAdminModule(builder.Configuration);
 
     // JWT Bearer authentication (GEN-SEC-03)
     var jwtSecret = builder.Configuration["Jwt:Secret"]

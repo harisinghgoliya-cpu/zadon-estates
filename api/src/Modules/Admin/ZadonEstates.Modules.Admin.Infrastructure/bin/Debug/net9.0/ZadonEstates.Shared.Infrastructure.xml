@@ -4,6 +4,30 @@
         <name>ZadonEstates.Shared.Infrastructure</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Shared.Infrastructure.Outbox.Migrations.Sprint3_Outbox">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Shared.Infrastructure.Outbox.Migrations.Sprint3_Outbox.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Shared.Infrastructure.Outbox.Migrations.Sprint3_Outbox.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Shared.Infrastructure.Outbox.Migrations.Sprint3_Outbox.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:ZadonEstates.Shared.Infrastructure.Outbox.OutboxWriter">
+            <summary>
+            Stages outbox messages via EF tracker — caller commits in same transaction.
+            GEN-ARC-07: side effects go through outbox, not synchronous calls.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Shared.Infrastructure.Outbox.OutboxWriter.#ctor(ZadonEstates.Shared.Infrastructure.Outbox.OutboxDbContext,System.TimeProvider)">
+            <summary>
+            Stages outbox messages via EF tracker — caller commits in same transaction.
+            GEN-ARC-07: side effects go through outbox, not synchronous calls.
+            </summary>
+        </member>
         <member name="T:ZadonEstates.Shared.Infrastructure.Persistence.Seed.SikarMasterData">
             <summary>
             Sikar district master data seed — Sprint 0.

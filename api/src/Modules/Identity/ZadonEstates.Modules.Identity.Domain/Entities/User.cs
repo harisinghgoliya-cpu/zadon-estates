@@ -1,8 +1,9 @@
 using ZadonEstates.Shared.Domain.Entities;
+using ZadonEstates.Shared.Domain.Exceptions;
 
 namespace ZadonEstates.Modules.Identity.Domain.Entities;
 
-// IDN-R01, IDN-R04, IDN-R05, IDN-R10, IDN-R11, IDN-R12
+// IDN-R01, IDN-R04, IDN-R05, IDN-R10, IDN-R11, IDN-R12, IDN-R13
 public sealed class User : BaseEntity
 {
     // GEN-SEC-05: phone encrypted at column level — stored as encrypted value
@@ -58,7 +59,7 @@ public sealed class User : BaseEntity
         };
     }
 
-    // IDN-R12: suspended users cannot sign in
+    // IDN-R12: only Active users can sign in; IDN-R13: Suspended users are also blocked
     public bool CanSignIn()
     {
         return Status == UserStatus.Active;
@@ -76,6 +77,18 @@ public sealed class User : BaseEntity
         Name = name;
         PreferredLanguage = preferredLanguage;
         HomeCityId = homeCityId;
+        UpdatedAt = now;
+    }
+
+    // IDN-R13: admin suspend action
+    public void Suspend(DateTimeOffset now)
+    {
+        if (Status == UserStatus.Deleted)
+        {
+            throw new DomainValidationException("IDN_CANNOT_SUSPEND_DELETED", "Cannot suspend a deleted user.");
+        }
+
+        Status = UserStatus.Suspended;
         UpdatedAt = now;
     }
 }

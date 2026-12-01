@@ -19,10 +19,10 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.AssemblyInfoInputs.cache
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.AssemblyInfo.cs
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.csproj.CoreCompileInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.sourcelink.json
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEst.5B5F35AB.Up2Date
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/refint/ZadonEstates.Modules.Leads.Api.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ref/ZadonEstates.Modules.Leads.Api.dll
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/Debug/net9.0/ZadonEstates.Modules.Leads.Api.sourcelink.json

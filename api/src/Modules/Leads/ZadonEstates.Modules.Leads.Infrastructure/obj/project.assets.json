@@ -817,6 +817,10 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
         "dependencies": {
+          "FluentValidation": "11.11.0",
+          "Microsoft.Extensions.Configuration.Abstractions": "9.0.0",
+          "Microsoft.Extensions.Configuration.Binder": "9.0.0",
+          "Microsoft.Extensions.Logging.Abstractions": "9.0.0",
           "ZadonEstates.Modules.Leads.Domain": "1.0.0",
           "ZadonEstates.Shared.Application": "1.0.0"
         },

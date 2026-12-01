@@ -16,10 +16,10 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.AssemblyInfoInputs.cache
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.AssemblyInfo.cs
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.csproj.CoreCompileInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.sourcelink.json
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEst.DB3E0CFF.Up2Date
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/refint/ZadonEstates.Modules.Notifications.Application.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ref/ZadonEstates.Modules.Notifications.Application.dll
-/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Application.sourcelink.json

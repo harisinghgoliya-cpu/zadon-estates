@@ -23,10 +23,13 @@
     <ProjectReference Include="..\..\Modules\Search\ZadonEstates.Modules.Search.Api\ZadonEstates.Modules.Search.Api.csproj" />
     <ProjectReference Include="..\..\Modules\Search\ZadonEstates.Modules.Search.Infrastructure\ZadonEstates.Modules.Search.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Leads\ZadonEstates.Modules.Leads.Api\ZadonEstates.Modules.Leads.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Leads\ZadonEstates.Modules.Leads.Infrastructure\ZadonEstates.Modules.Leads.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Verification\ZadonEstates.Modules.Verification.Api\ZadonEstates.Modules.Verification.Api.csproj" />
-    <ProjectReference Include="..\..\Modules\Payments\ZadonEstates.Modules.Payments.Api\ZadonEstates.Modules.Payments.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Verification\ZadonEstates.Modules.Verification.Infrastructure\ZadonEstates.Modules.Verification.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Notifications\ZadonEstates.Modules.Notifications.Api\ZadonEstates.Modules.Notifications.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Notifications\ZadonEstates.Modules.Notifications.Infrastructure\ZadonEstates.Modules.Notifications.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Admin\ZadonEstates.Modules.Admin.Api\ZadonEstates.Modules.Admin.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Admin\ZadonEstates.Modules.Admin.Infrastructure\ZadonEstates.Modules.Admin.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

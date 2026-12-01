@@ -8,6 +8,8 @@
     ".NETCoreApp,Version=v9.0": {
       "ZadonEstates.Modules.Notifications.Infrastructure/1.0.0": {
         "dependencies": {
+          "FluentValidation.DependencyInjectionExtensions": "11.11.0",
+          "MediatR": "12.4.1",
           "Microsoft.EntityFrameworkCore": "9.0.1",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "9.0.4",
           "ZadonEstates.Modules.Notifications.Application": "1.0.0",
@@ -521,6 +523,8 @@
       "System.Runtime.CompilerServices.Unsafe/6.1.2": {},
       "ZadonEstates.Modules.Notifications.Application/1.0.0": {
         "dependencies": {
+          "MediatR": "12.4.1",
+          "Microsoft.Extensions.Logging.Abstractions": "11.0.0",
           "ZadonEstates.Modules.Notifications.Domain": "1.0.0",
           "ZadonEstates.Shared.Application": "1.0.0"
         },

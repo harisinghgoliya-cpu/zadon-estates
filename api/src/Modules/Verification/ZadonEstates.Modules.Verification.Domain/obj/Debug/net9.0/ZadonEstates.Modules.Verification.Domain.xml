@@ -4,5 +4,10 @@
         <name>ZadonEstates.Modules.Verification.Domain</name>
     </assembly>
     <members>
+        <member name="M:ZadonEstates.Modules.Verification.Domain.Entities.KycRecord.Create(System.Guid,System.Guid,System.DateTimeOffset)">
+            <summary>
+            Factory — called when a user first initiates KYC or resubmits after rejection.
+            </summary>
+        </member>
     </members>
 </doc>
