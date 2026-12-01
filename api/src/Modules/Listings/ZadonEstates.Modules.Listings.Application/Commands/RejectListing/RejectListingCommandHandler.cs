@@ -3,6 +3,7 @@ using ZadonEstates.Modules.Listings.Application.Abstractions;
 using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.CQRS;
 using ZadonEstates.Shared.Application.Exceptions;
+using ZadonEstates.Shared.Application.Outbox;
 
 namespace ZadonEstates.Modules.Listings.Application.Commands.RejectListing;
 
@@ -11,6 +12,7 @@ internal sealed partial class RejectListingCommandHandler(
     IListingRepository listingRepo,
     IListingsUnitOfWork uow,
     IAuditWriter auditWriter,
+    IOutboxWriter outboxWriter,
     TimeProvider time,
     ILogger<RejectListingCommandHandler> logger)
     : ICommandHandler<RejectListingCommand>
@@ -39,6 +41,10 @@ internal sealed partial class RejectListingCommandHandler(
             CityId: listing.CityId,
             Reason: request.Reason
         ), ct);
+
+        // GEN-ARC-07: Reject → back to Draft, so ensure it's removed from search index if it was ever active.
+        // (Reject is from PendingReview, never from Active, so this is a safety stage — worker is idempotent.)
+        outboxWriter.Stage("listing.deactivated", new { listingId = listing.Id.ToString() });
 
         await uow.SaveChangesAsync(ct);
 

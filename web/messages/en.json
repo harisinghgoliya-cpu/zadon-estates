@@ -28,9 +28,23 @@
     "share": "Share"
   },
   "search": {
-    "title": "Search Results",
-    "no_results": "No properties found",
+    "title": "Search Properties",
+    "placeholder": "Search plots, flats, houses in Sikar...",
     "filters": "Filters",
+    "clear": "Clear all",
+    "results": "{count} properties found",
+    "no_results": "No properties found",
+    "no_results_hint": "Try different filters or search terms",
+    "sort_label": "Sort by",
+    "sort_relevance": "Most Relevant",
+    "sort_price_asc": "Price: Low to High",
+    "sort_price_desc": "Price: High to Low",
+    "sort_newest": "Newest First",
+    "type_filter": "Property Type",
+    "price_filter": "Price Range (₹)",
+    "price_min": "Min",
+    "price_max": "Max",
+    "searching": "Searching...",
     "sort": "Sort by"
   },
   "post": {

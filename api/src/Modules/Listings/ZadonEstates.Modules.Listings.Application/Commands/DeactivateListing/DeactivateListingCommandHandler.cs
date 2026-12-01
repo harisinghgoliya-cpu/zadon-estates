@@ -3,6 +3,7 @@ using ZadonEstates.Modules.Listings.Application.Abstractions;
 using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.CQRS;
 using ZadonEstates.Shared.Application.Exceptions;
+using ZadonEstates.Shared.Application.Outbox;
 
 namespace ZadonEstates.Modules.Listings.Application.Commands.DeactivateListing;
 
@@ -10,6 +11,7 @@ internal sealed partial class DeactivateListingCommandHandler(
     IListingRepository listingRepo,
     IListingsUnitOfWork uow,
     IAuditWriter auditWriter,
+    IOutboxWriter outboxWriter,
     TimeProvider time,
     ILogger<DeactivateListingCommandHandler> logger)
     : ICommandHandler<DeactivateListingCommand>
@@ -40,6 +42,9 @@ internal sealed partial class DeactivateListingCommandHandler(
             CityId: listing.CityId,
             Reason: null
         ), ct);
+
+        // GEN-ARC-07: stage search de-index event in outbox — committed in same transaction.
+        outboxWriter.Stage("listing.deactivated", new { listingId = listing.Id.ToString() });
 
         await uow.SaveChangesAsync(ct);
 

@@ -5,6 +5,7 @@ using Serilog;
 using ZadonEstates.Api.Middleware;
 using ZadonEstates.Modules.Identity.Infrastructure;
 using ZadonEstates.Modules.Listings.Infrastructure;
+using ZadonEstates.Modules.Search.Infrastructure;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console(formatProvider: System.Globalization.CultureInfo.InvariantCulture)
@@ -29,6 +30,9 @@ try
 
     // Listings module (Sprint 2: LST-R01 to LST-R14)
     builder.Services.AddListingsModule(builder.Configuration);
+
+    // Search module (Sprint 3: SRC-R01..R08, outbox + Meilisearch)
+    builder.Services.AddSearchModule(builder.Configuration);
 
     // JWT Bearer authentication (GEN-SEC-03)
     var jwtSecret = builder.Configuration["Jwt:Secret"]

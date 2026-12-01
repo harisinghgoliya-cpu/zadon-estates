@@ -3,6 +3,7 @@ using ZadonEstates.Modules.Listings.Application.Abstractions;
 using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.CQRS;
 using ZadonEstates.Shared.Application.Exceptions;
+using ZadonEstates.Shared.Application.Outbox;
 
 namespace ZadonEstates.Modules.Listings.Application.Commands.ApproveListing;
 
@@ -11,6 +12,7 @@ internal sealed partial class ApproveListingCommandHandler(
     IListingRepository listingRepo,
     IListingsUnitOfWork uow,
     IAuditWriter auditWriter,
+    IOutboxWriter outboxWriter,
     TimeProvider time,
     ILogger<ApproveListingCommandHandler> logger)
     : ICommandHandler<ApproveListingCommand>
@@ -38,6 +40,26 @@ internal sealed partial class ApproveListingCommandHandler(
             CityId: listing.CityId,
             Reason: null
         ), ct);
+
+        // GEN-ARC-07: stage search index event in outbox — committed in same transaction as domain change.
+        // SRC-R06: worker picks this up within 30s and indexes into Meilisearch.
+        // LocalityName is LocalityId string as placeholder until master-data facade is available (Sprint 4).
+        outboxWriter.Stage("listing.activated", new
+        {
+            id = listing.Id.ToString(),
+            title = listing.Title,
+            description = listing.Description,
+            type = listing.Type.ToString(),
+            priceInPaise = listing.PriceInPaise,
+            areaInSqMetres = listing.AreaInSqMetres,
+            originalAreaUnit = listing.OriginalAreaUnit.ToString(),
+            originalAreaValue = listing.OriginalAreaValue,
+            cityId = listing.CityId.ToString(),
+            localityId = listing.LocalityId.ToString(),
+            localityName = listing.LocalityId.ToString(), // TODO Sprint 4: resolve from master data facade
+            status = "Active",
+            approvedAt = now,
+        });
 
         await uow.SaveChangesAsync(ct);
 

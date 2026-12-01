@@ -82,6 +82,27 @@
     "no_listings": "No listings yet",
     "no_listings_sub": "Post your first property listing"
   },
+  "search": {
+    "placeholder": "Search properties in Sikar...",
+    "filters": "Filters",
+    "clear_filters": "Clear Filters",
+    "results": "{{count}} properties found",
+    "no_results": "No properties found",
+    "no_results_hint": "Try different filters or a broader search",
+    "sort_relevance": "Most Relevant",
+    "sort_price_asc": "Price: Low to High",
+    "sort_price_desc": "Price: High to Low",
+    "sort_newest": "Newest First",
+    "type_filter": "Property Type",
+    "price_filter": "Price Range",
+    "area_filter": "Area",
+    "price_min": "Min Price (₹)",
+    "price_max": "Max Price (₹)",
+    "area_min": "Min Area",
+    "area_max": "Max Area",
+    "apply": "Apply Filters",
+    "searching": "Searching..."
+  },
   "errors": {
     "required": "This field is required",
     "invalid_phone": "Enter a valid Indian mobile number",

@@ -15,6 +15,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Suppress errors from EF Core generated migration files (CA1707 underscore in auto-generated name, CA1861 const array, IDE0005 unused using, IDE0161 namespace style, IDE0300 collection init) -->
+    <NoWarn>$(NoWarn);CA1707;CA1861;IDE0005;IDE0161;IDE0300</NoWarn>
   </PropertyGroup>
 
 </Project>

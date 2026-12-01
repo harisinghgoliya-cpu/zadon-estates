@@ -21,6 +21,7 @@
     <ProjectReference Include="..\..\Modules\Listings\ZadonEstates.Modules.Listings.Api\ZadonEstates.Modules.Listings.Api.csproj" />
     <ProjectReference Include="..\..\Modules\Listings\ZadonEstates.Modules.Listings.Infrastructure\ZadonEstates.Modules.Listings.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Search\ZadonEstates.Modules.Search.Api\ZadonEstates.Modules.Search.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Search\ZadonEstates.Modules.Search.Infrastructure\ZadonEstates.Modules.Search.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Leads\ZadonEstates.Modules.Leads.Api\ZadonEstates.Modules.Leads.Api.csproj" />
     <ProjectReference Include="..\..\Modules\Verification\ZadonEstates.Modules.Verification.Api\ZadonEstates.Modules.Verification.Api.csproj" />
     <ProjectReference Include="..\..\Modules\Payments\ZadonEstates.Modules.Payments.Api\ZadonEstates.Modules.Payments.Api.csproj" />

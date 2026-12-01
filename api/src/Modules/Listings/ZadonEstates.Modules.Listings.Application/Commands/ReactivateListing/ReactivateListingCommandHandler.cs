@@ -3,6 +3,7 @@ using ZadonEstates.Modules.Listings.Application.Abstractions;
 using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.CQRS;
 using ZadonEstates.Shared.Application.Exceptions;
+using ZadonEstates.Shared.Application.Outbox;
 
 namespace ZadonEstates.Modules.Listings.Application.Commands.ReactivateListing;
 
@@ -10,6 +11,7 @@ internal sealed partial class ReactivateListingCommandHandler(
     IListingRepository listingRepo,
     IListingsUnitOfWork uow,
     IAuditWriter auditWriter,
+    IOutboxWriter outboxWriter,
     TimeProvider time,
     ILogger<ReactivateListingCommandHandler> logger)
     : ICommandHandler<ReactivateListingCommand>
@@ -40,6 +42,24 @@ internal sealed partial class ReactivateListingCommandHandler(
             CityId: listing.CityId,
             Reason: null
         ), ct);
+
+        // GEN-ARC-07: Reactivate → Active, re-index in search (SRC-R06).
+        outboxWriter.Stage("listing.activated", new
+        {
+            id = listing.Id.ToString(),
+            title = listing.Title,
+            description = listing.Description,
+            type = listing.Type.ToString(),
+            priceInPaise = listing.PriceInPaise,
+            areaInSqMetres = listing.AreaInSqMetres,
+            originalAreaUnit = listing.OriginalAreaUnit.ToString(),
+            originalAreaValue = listing.OriginalAreaValue,
+            cityId = listing.CityId.ToString(),
+            localityId = listing.LocalityId.ToString(),
+            localityName = listing.LocalityId.ToString(), // TODO Sprint 4: resolve from master data facade
+            status = "Active",
+            approvedAt = listing.ApprovedAt ?? now,
+        });
 
         await uow.SaveChangesAsync(ct);
 

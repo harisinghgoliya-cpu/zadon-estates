@@ -10,7 +10,9 @@ using ZadonEstates.Modules.Listings.Infrastructure.Persistence.Repositories;
 using ZadonEstates.Modules.Listings.Infrastructure.Services;
 using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.Behaviours;
+using ZadonEstates.Shared.Application.Outbox;
 using ZadonEstates.Shared.Infrastructure.Audit;
+using ZadonEstates.Shared.Infrastructure.Outbox;
 
 namespace ZadonEstates.Modules.Listings.Infrastructure;
 
@@ -30,15 +32,25 @@ public static class ListingsModule
         services.AddDbContext<AuditDbContext>(opt =>
             opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
 
+        // EF Core — shared outbox schema (GEN-ARC-07)
+        // SearchModule also registers OutboxDbContext; EF DI handles duplicate registrations.
+        services.AddDbContext<OutboxDbContext>(opt =>
+            opt.UseNpgsql(
+                config.GetConnectionString("DefaultConnection"),
+                npg => npg.MigrationsHistoryTable("__efmigrations_outbox", "outbox")));
+
         // Repositories
         services.AddScoped<IListingRepository, ListingRepository>();
         services.AddScoped<IPhotoRepository, PhotoRepository>();
 
-        // Unit of work — coordinates ListingsDbContext + AuditDbContext in one transaction (AUD-06)
+        // Unit of work — coordinates ListingsDbContext + AuditDbContext + OutboxDbContext (AUD-06, GEN-ARC-07)
         services.AddScoped<IListingsUnitOfWork, ListingsUnitOfWork>();
 
         // Audit writer (AUD-01, AUD-05)
         services.AddScoped<IAuditWriter, AuditWriter>();
+
+        // Outbox writer — stages events into shared outbox within same transaction (GEN-ARC-07)
+        services.AddScoped<IOutboxWriter, OutboxWriter>();
 
         // Photo storage — mock for dev; replace with Azure Blob implementation in production
         services.AddScoped<IPhotoStorageService, MockPhotoStorageService>();

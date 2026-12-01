@@ -14,6 +14,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="9.0.0" />
@@ -34,6 +35,7 @@
     <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Application\ZadonEstates.Modules.Identity.Application.csproj" />
     <ProjectReference Include="..\..\src\Modules\Listings\ZadonEstates.Modules.Listings.Domain\ZadonEstates.Modules.Listings.Domain.csproj" />
     <ProjectReference Include="..\..\src\Modules\Listings\ZadonEstates.Modules.Listings.Application\ZadonEstates.Modules.Listings.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Search\ZadonEstates.Modules.Search.Application\ZadonEstates.Modules.Search.Application.csproj" />
     <ProjectReference Include="..\..\src\Shared\ZadonEstates.Shared.Infrastructure\ZadonEstates.Shared.Infrastructure.csproj" />
   </ItemGroup>
 

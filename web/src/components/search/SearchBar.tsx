@@ -16,9 +16,10 @@ export function SearchBar({ placeholder, buttonText }: SearchBarProps) {
   const locale = useLocale();
 
   const handleSearch = () => {
-    if (query.trim()) {
-      router.push(`/${locale}/search?q=${encodeURIComponent(query.trim())}`);
-    }
+    const destination = query.trim()
+      ? `/${locale}/search?q=${encodeURIComponent(query.trim())}`
+      : `/${locale}/search`;
+    router.push(destination);
   };
 
   return (
