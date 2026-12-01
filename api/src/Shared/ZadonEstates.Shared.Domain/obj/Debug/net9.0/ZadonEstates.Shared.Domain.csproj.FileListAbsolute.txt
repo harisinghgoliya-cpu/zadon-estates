@@ -12,3 +12,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/refint/ZadonEstates.Shared.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ref/ZadonEstates.Shared.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.sourcelink.json

@@ -25,3 +25,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Api.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Api.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/obj/Debug/net9.0/ref/ZadonEstates.Modules.Identity.Api.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Api.sourcelink.json

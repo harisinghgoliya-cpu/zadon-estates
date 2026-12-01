@@ -28,3 +28,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ref/ZadonEstates.Modules.Admin.Infrastructure.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Admin.Infrastructure.sourcelink.json

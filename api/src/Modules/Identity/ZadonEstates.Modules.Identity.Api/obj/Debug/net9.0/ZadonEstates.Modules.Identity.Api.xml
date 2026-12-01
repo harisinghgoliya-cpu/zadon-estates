@@ -4,5 +4,39 @@
         <name>ZadonEstates.Modules.Identity.Api</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.Modules.Identity.Api.Controllers.OtpController">
+            <summary>
+            Phone OTP sign-in and JWT token lifecycle endpoints.
+            Rules: IDN-R01 to IDN-R04, IDN-R10 to IDN-R12, GEN-SEC-03
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Api.Controllers.OtpController.#ctor(MediatR.IMediator)">
+            <summary>
+            Phone OTP sign-in and JWT token lifecycle endpoints.
+            Rules: IDN-R01 to IDN-R04, IDN-R10 to IDN-R12, GEN-SEC-03
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Api.Controllers.OtpController.RequestOtpAsync(ZadonEstates.Modules.Identity.Application.Commands.RequestOtp.RequestOtpCommand,System.Threading.CancellationToken)">
+            <summary>
+            Request a 6-digit OTP for the given Indian mobile number. (IDN-R01, IDN-R03)
+            </summary>
+            <remarks>
+            Rate limits: 3 sends per 15 min, 10 per day (IDN-R03).
+            Phone must be an E.164 Indian mobile: +91 followed by digit 6–9 and 9 more digits (GEN-VAL-02).
+            </remarks>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Api.Controllers.OtpController.VerifyOtpAsync(ZadonEstates.Modules.Identity.Application.Commands.VerifyOtp.VerifyOtpCommand,System.Threading.CancellationToken)">
+            <summary>
+            Verify OTP and issue JWT access + refresh tokens. (IDN-R01, IDN-R02, IDN-R10, IDN-R11, IDN-R12)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Api.Controllers.OtpController.RefreshTokenAsync(ZadonEstates.Modules.Identity.Application.Commands.RefreshToken.RefreshTokenCommand,System.Threading.CancellationToken)">
+            <summary>
+            Rotate JWT refresh token and issue new access + refresh token pair. (GEN-SEC-03)
+            </summary>
+            <remarks>
+            Reusing a revoked refresh token revokes ALL sessions for that device (IDN-T08).
+            </remarks>
+        </member>
     </members>
 </doc>

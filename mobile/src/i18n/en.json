@@ -1,0 +1,43 @@
+{
+  "app": { "name": "Zadon Estates", "tagline": "Verified Property in Sikar" },
+  "nav": { "home": "Home", "search": "Search", "post": "Post Property", "leads": "Leads", "profile": "Profile" },
+  "home": { "search_placeholder": "Search colony, area...", "verified_near_you": "Verified Near You", "new_projects": "New Projects", "recently_viewed": "Recently Viewed" },
+  "listing": { "plot": "Plot", "flat": "Flat", "house": "House", "land": "Land", "sale": "For Sale", "rent": "For Rent", "verified": "Verified", "sqm": "sq m", "gaj": "Gaj", "bigha": "Bigha", "sqft": "sq ft" },
+  "contact": { "call": "Call", "whatsapp": "WhatsApp", "chat": "Chat", "visit": "Request Visit" },
+  "auth": {
+    "signin": "Sign In",
+    "title": "Sign in to Zadon Estates",
+    "subtitle": "Enter your mobile number to continue",
+    "phone_label": "Mobile Number",
+    "phone_placeholder": "+91 98XXX XXXXX",
+    "send_otp": "Send OTP",
+    "otp_sent": "OTP sent to {{phone}}",
+    "otp_sent_title": "Enter OTP",
+    "otp_sent_subtitle": "We sent a 6-digit code to {{phone}}",
+    "enter_otp": "Enter OTP",
+    "otp_placeholder": "Enter 6-digit OTP",
+    "verify": "Verify",
+    "resend_otp": "Resend OTP",
+    "resend_in": "Resend in {{seconds}}s",
+    "change_number": "Change number",
+    "consent_text": "By continuing, you agree to our Privacy Policy and Terms of Use.",
+    "new_user_title": "Complete your profile",
+    "new_user_subtitle": "Tell us a bit about yourself",
+    "name_label": "Full Name",
+    "name_placeholder": "Enter your name",
+    "language_label": "Preferred Language",
+    "language_hindi": "हिंदी (Hindi)",
+    "language_english": "English",
+    "continue": "Continue"
+  },
+  "errors": {
+    "required": "This field is required",
+    "invalid_phone": "Enter a valid Indian mobile number",
+    "invalid_otp": "Enter a valid 6-digit OTP",
+    "otp_expired": "OTP has expired. Request a new one.",
+    "otp_invalid": "Incorrect OTP. Try again.",
+    "otp_locked": "Too many wrong attempts. Try again in 30 minutes.",
+    "rate_limited": "Too many OTP requests. Try again after 15 minutes.",
+    "generic": "Something went wrong. Please try again."
+  }
+}

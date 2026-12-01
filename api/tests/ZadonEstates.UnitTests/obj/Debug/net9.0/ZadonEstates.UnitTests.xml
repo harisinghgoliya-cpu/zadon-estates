@@ -4,15 +4,39 @@
         <name>ZadonEstates.UnitTests</name>
     </assembly>
     <members>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Handlers.RequestOtpHandlerTests">
+            <summary>
+            Unit tests for RequestOtpCommandHandler.
+            Rules: IDN-R01, IDN-R02, IDN-R03, GEN-VAL-02
+            Scenarios: IDN-T01, IDN-T03
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Handlers.VerifyOtpHandlerTests">
+            <summary>
+            Unit tests for VerifyOtpCommandHandler.
+            Rules: IDN-R01, IDN-R02, IDN-R03, IDN-R04, IDN-R10, IDN-R11, IDN-R12, GEN-SEC-03
+            Scenarios: IDN-T04, IDN-T05, IDN-T06, IDN-T07, IDN-T09
+            </summary>
+        </member>
         <member name="T:ZadonEstates.UnitTests.Modules.Identity.OtpTests">
             <summary>
-            Test stubs for OTP business rules (IDN-R02, IDN-R03)
-            These will be implemented fully in Sprint 1 when the OTP service is built.
+            Unit tests for OTP domain logic.
+            Rules covered: IDN-R02, IDN-R03
+            Scenarios covered: IDN-T05, IDN-T06, IDN-T07
             </summary>
         </member>
         <member name="T:ZadonEstates.UnitTests.Modules.Identity.UserEntityTests">
             <summary>
-            Tests for User domain entity — covers IDN-R01 to IDN-R05 basics
+            Unit tests for User domain entity.
+            Rules: IDN-R01, IDN-R04, IDN-R05, IDN-R10, IDN-R11, IDN-R12
+            Scenarios: IDN-T10, IDN-T18
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Validators.RequestOtpValidatorTests">
+            <summary>
+            Unit tests for RequestOtpCommandValidator.
+            Rules: GEN-VAL-02
+            Scenarios: IDN-T01, IDN-T02
             </summary>
         </member>
         <member name="T:ZadonEstates.UnitTests.Modules.Listings.ListingStateMachineTests">

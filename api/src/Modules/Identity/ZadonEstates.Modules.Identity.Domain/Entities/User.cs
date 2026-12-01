@@ -2,28 +2,81 @@ using ZadonEstates.Shared.Domain.Entities;
 
 namespace ZadonEstates.Modules.Identity.Domain.Entities;
 
-public class User : BaseEntity
+// IDN-R01, IDN-R04, IDN-R05, IDN-R10, IDN-R11, IDN-R12
+public sealed class User : BaseEntity
 {
-    public string Phone { get; private set; } = default!;
+    // GEN-SEC-05: phone encrypted at column level — stored as encrypted value
+    public string PhoneEncrypted { get; private set; } = default!;
+
+    // SHA-256 of phone for deterministic lookup (never logged — LOG-04)
+    public string PhoneHash { get; private set; } = default!;
+
     public string? Email { get; private set; }
+    public bool IsEmailVerified { get; private set; }
+
+    // IDN-R05: name 2–60 chars, letters/spaces/./'  (validation in command validator)
     public string Name { get; private set; } = default!;
+
+    // IDN-R05: hi or en
     public string PreferredLanguage { get; private set; } = "hi";
+
     public Guid HomeCityId { get; private set; }
+
+    // GEN-VAL-07: stored as string
     public UserStatus Status { get; private set; } = UserStatus.Active;
+
+    public DateTimeOffset? LastSignedInAt { get; private set; }
+
+    // IDN-R11: consent recorded at sign-up
+    public string? ConsentVersion { get; private set; }
+    public DateTimeOffset? ConsentGivenAt { get; private set; }
 
     private User() { }
 
-    public static User Register(string phone, string name, string preferredLanguage, Guid homeCityId)
+    // Factory — called after first successful OTP verify
+    public static User Register(
+        string phoneEncrypted,
+        string phoneHash,
+        string name,
+        string preferredLanguage,
+        Guid homeCityId,
+        string consentVersion,
+        DateTimeOffset now)
     {
         return new User
         {
-            Phone = phone,
+            PhoneEncrypted = phoneEncrypted,
+            PhoneHash = phoneHash,
             Name = name,
             PreferredLanguage = preferredLanguage,
             HomeCityId = homeCityId,
-            CreatedAt = DateTimeOffset.UtcNow,
-            UpdatedAt = DateTimeOffset.UtcNow
+            Status = UserStatus.Active,
+            ConsentVersion = consentVersion,
+            ConsentGivenAt = now,
+            CreatedAt = now,
+            UpdatedAt = now,
         };
+    }
+
+    // IDN-R12: suspended users cannot sign in
+    public bool CanSignIn()
+    {
+        return Status == UserStatus.Active;
+    }
+
+    public void RecordSignIn(DateTimeOffset now)
+    {
+        LastSignedInAt = now;
+        UpdatedAt = now;
+    }
+
+    // IDN-R05: profile update
+    public void UpdateProfile(string name, string preferredLanguage, Guid homeCityId, DateTimeOffset now)
+    {
+        Name = name;
+        PreferredLanguage = preferredLanguage;
+        HomeCityId = homeCityId;
+        UpdatedAt = now;
     }
 }
 

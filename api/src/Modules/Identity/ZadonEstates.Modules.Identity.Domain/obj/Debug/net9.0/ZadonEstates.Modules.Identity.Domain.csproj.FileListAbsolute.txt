@@ -16,3 +16,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Domain.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/obj/Debug/net9.0/ref/ZadonEstates.Modules.Identity.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Domain.sourcelink.json

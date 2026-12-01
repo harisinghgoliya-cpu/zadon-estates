@@ -33,6 +33,9 @@
               "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/ZadonEstates.Modules.Identity.Api.csproj": {
                 "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/ZadonEstates.Modules.Identity.Api.csproj"
               },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj"
+              },
               "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/ZadonEstates.Modules.Leads.Api.csproj": {
                 "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/ZadonEstates.Modules.Leads.Api.csproj"
               },
@@ -362,6 +365,12 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -374,6 +383,9 @@
           "assetTargetFallback": true,
           "warn": true,
           "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
             "Microsoft.NETCore.App": {
               "privateAssets": "all"
             }
@@ -430,6 +442,12 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -495,6 +513,92 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj",
+        "projectName": "ZadonEstates.Modules.Identity.Infrastructure",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.1, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "target": "Package",
+              "version": "[9.0.1, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -1831,6 +1935,89 @@
             "MediatR": {
               "target": "Package",
               "version": "[12.4.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj",
+        "projectName": "ZadonEstates.Shared.Infrastructure",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.1, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "OpenTelemetry.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[1.21.0, )"
+            },
+            "Serilog.AspNetCore": {
+              "target": "Package",
+              "version": "[9.0.0, )"
             }
           },
           "imports": [

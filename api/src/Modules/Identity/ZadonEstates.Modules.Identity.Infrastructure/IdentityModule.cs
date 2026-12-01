@@ -1,0 +1,46 @@
+using FluentValidation;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using ZadonEstates.Modules.Identity.Application.Abstractions;
+using ZadonEstates.Modules.Identity.Application.Commands.RequestOtp;
+using ZadonEstates.Modules.Identity.Infrastructure.Persistence;
+using ZadonEstates.Modules.Identity.Infrastructure.Persistence.Repositories;
+using ZadonEstates.Modules.Identity.Infrastructure.Services;
+using ZadonEstates.Shared.Application.Behaviours;
+
+namespace ZadonEstates.Modules.Identity.Infrastructure;
+
+public static class IdentityModule
+{
+    public static IServiceCollection AddIdentityModule(this IServiceCollection services, IConfiguration config)
+    {
+        // EF Core — identity schema (GEN-ARC-03)
+        services.AddDbContext<IdentityDbContext>(opt =>
+            opt.UseNpgsql(
+                config.GetConnectionString("DefaultConnection"),
+                npg => npg.MigrationsHistoryTable("__efmigrations_identity", "identity")));
+
+        // Repositories
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IOtpRepository, OtpRepository>();
+
+        // Services
+        services.AddScoped<ISmsService, MockSmsService>();
+        services.AddScoped<IJwtTokenService, JwtTokenService>();
+        services.AddScoped<IPhoneCryptoService, PhoneCryptoService>();
+
+        // MediatR handlers from the Application layer assembly
+        services.AddMediatR(cfg =>
+            cfg.RegisterServicesFromAssembly(typeof(RequestOtpCommand).Assembly));
+
+        // FluentValidation validators from the Application layer
+        services.AddValidatorsFromAssembly(typeof(RequestOtpCommandValidator).Assembly);
+
+        // Validation pipeline behaviour (runs validators before every handler)
+        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationPipelineBehaviour<,>));
+
+        return services;
+    }
+}

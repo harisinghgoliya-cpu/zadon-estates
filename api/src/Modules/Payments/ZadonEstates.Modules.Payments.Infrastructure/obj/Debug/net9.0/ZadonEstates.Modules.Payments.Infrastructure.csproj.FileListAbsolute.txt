@@ -28,3 +28,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Payments.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Payments.Infrastructure.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Infrastructure/obj/Debug/net9.0/ref/ZadonEstates.Modules.Payments.Infrastructure.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Payments.Infrastructure.sourcelink.json

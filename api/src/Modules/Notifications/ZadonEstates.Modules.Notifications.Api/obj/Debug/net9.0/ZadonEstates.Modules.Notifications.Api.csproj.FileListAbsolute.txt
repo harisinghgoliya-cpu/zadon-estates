@@ -25,3 +25,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Api.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Api.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/obj/Debug/net9.0/ref/ZadonEstates.Modules.Notifications.Api.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/obj/Debug/net9.0/ZadonEstates.Modules.Notifications.Api.sourcelink.json

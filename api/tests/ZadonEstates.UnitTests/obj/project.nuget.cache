@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "+sFT9VCs7cg=",
+  "dgSpecHash": "nLsDpITJUDQ=",
   "success": true,
   "projectFilePath": "/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.UnitTests/ZadonEstates.UnitTests.csproj",
   "expectedPackageFiles": [
@@ -8,10 +8,13 @@
     "/Users/hsgoliya/.nuget/packages/coverlet.collector/6.0.2/coverlet.collector.6.0.2.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/fluentassertions/6.12.1/fluentassertions.6.12.1.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/fluentvalidation/11.11.0/fluentvalidation.11.11.0.nupkg.sha512",
+    "/Users/hsgoliya/.nuget/packages/fluentvalidation.dependencyinjectionextensions/11.11.0/fluentvalidation.dependencyinjectionextensions.11.11.0.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/mediatr/12.4.1/mediatr.12.4.1.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/mediatr.contracts/2.0.1/mediatr.contracts.2.0.1.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/microsoft.codecoverage/17.11.1/microsoft.codecoverage.17.11.1.nupkg.sha512",
-    "/Users/hsgoliya/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/8.0.0/microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "/Users/hsgoliya/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/9.0.0/microsoft.extensions.dependencyinjection.abstractions.9.0.0.nupkg.sha512",
+    "/Users/hsgoliya/.nuget/packages/microsoft.extensions.logging.abstractions/9.0.0/microsoft.extensions.logging.abstractions.9.0.0.nupkg.sha512",
+    "/Users/hsgoliya/.nuget/packages/microsoft.extensions.timeprovider.testing/9.0.0/microsoft.extensions.timeprovider.testing.9.0.0.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/microsoft.net.test.sdk/17.11.1/microsoft.net.test.sdk.17.11.1.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/microsoft.testplatform.objectmodel/17.11.1/microsoft.testplatform.objectmodel.17.11.1.nupkg.sha512",
     "/Users/hsgoliya/.nuget/packages/microsoft.testplatform.testhost/17.11.1/microsoft.testplatform.testhost.17.11.1.nupkg.sha512",

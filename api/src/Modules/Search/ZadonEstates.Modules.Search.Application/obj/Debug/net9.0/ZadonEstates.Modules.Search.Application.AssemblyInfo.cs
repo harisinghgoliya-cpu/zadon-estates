@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ZadonEstates.Modules.Search.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8cbd74d073c0bd32b6baa1a130a9ff94b0dd863b")]
 [assembly: System.Reflection.AssemblyProductAttribute("ZadonEstates.Modules.Search.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ZadonEstates.Modules.Search.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,6 +1,6 @@
 # ==== .NET ====
-api/bin/
-api/obj/
+**/[Bb]in/
+**/[Oo]bj/
 api/**/*.user
 api/**/*.suo
 api/.vs/

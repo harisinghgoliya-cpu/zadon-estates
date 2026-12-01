@@ -1,0 +1,43 @@
+{
+  "app": { "name": "ज़दोन एस्टेट्स", "tagline": "सीकर में सत्यापित संपत्ति" },
+  "nav": { "home": "होम", "search": "खोजें", "post": "प्रॉपर्टी पोस्ट करें", "leads": "लीड्स", "profile": "प्रोफाइल" },
+  "home": { "search_placeholder": "कॉलोनी, क्षेत्र खोजें...", "verified_near_you": "आपके पास सत्यापित", "new_projects": "नए प्रोजेक्ट", "recently_viewed": "हाल ही में देखा" },
+  "listing": { "plot": "प्लॉट", "flat": "फ्लैट", "house": "मकान", "land": "भूमि", "sale": "बिक्री के लिए", "rent": "किराए के लिए", "verified": "सत्यापित", "sqm": "वर्ग मी", "gaj": "गज", "bigha": "बीघा", "sqft": "वर्ग फुट" },
+  "contact": { "call": "कॉल करें", "whatsapp": "व्हाट्सएप", "chat": "चैट", "visit": "विजिट अनुरोध" },
+  "auth": {
+    "signin": "साइन इन करें",
+    "title": "ज़दोन एस्टेट्स में साइन इन करें",
+    "subtitle": "जारी रखने के लिए अपना मोबाइल नंबर दर्ज करें",
+    "phone_label": "मोबाइल नंबर",
+    "phone_placeholder": "+91 98XXX XXXXX",
+    "send_otp": "OTP भेजें",
+    "otp_sent": "{{phone}} पर OTP भेजा गया",
+    "otp_sent_title": "OTP दर्ज करें",
+    "otp_sent_subtitle": "हमने {{phone}} पर 6 अंकों का कोड भेजा है",
+    "enter_otp": "OTP दर्ज करें",
+    "otp_placeholder": "6 अंकों का OTP दर्ज करें",
+    "verify": "सत्यापित करें",
+    "resend_otp": "OTP पुनः भेजें",
+    "resend_in": "{{seconds}}s में पुनः भेजें",
+    "change_number": "नंबर बदलें",
+    "consent_text": "जारी रखने पर, आप हमारी गोपनीयता नीति और उपयोग की शर्तों से सहमत हैं।",
+    "new_user_title": "अपनी प्रोफाइल पूरी करें",
+    "new_user_subtitle": "अपने बारे में कुछ बताएं",
+    "name_label": "पूरा नाम",
+    "name_placeholder": "अपना नाम दर्ज करें",
+    "language_label": "पसंदीदा भाषा",
+    "language_hindi": "हिंदी",
+    "language_english": "English",
+    "continue": "जारी रखें"
+  },
+  "errors": {
+    "required": "यह फ़ील्ड आवश्यक है",
+    "invalid_phone": "वैध भारतीय मोबाइल नंबर दर्ज करें",
+    "invalid_otp": "वैध 6 अंकों का OTP दर्ज करें",
+    "otp_expired": "OTP समाप्त हो गया। नया अनुरोध करें।",
+    "otp_invalid": "गलत OTP। पुनः प्रयास करें।",
+    "otp_locked": "बहुत अधिक गलत प्रयास। 30 मिनट बाद पुनः प्रयास करें।",
+    "rate_limited": "बहुत अधिक OTP अनुरोध। 15 मिनट बाद पुनः प्रयास करें।",
+    "generic": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।"
+  }
+}

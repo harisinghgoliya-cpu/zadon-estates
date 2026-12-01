@@ -5,12 +5,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <!-- CA1707: test method names use underscores for scenario IDs — intentional per CLAUDE.md §10 -->
+    <!-- CS1591: XML doc comments not required on test methods -->
+    <NoWarn>$(NoWarn);CA1707;CS1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.2" />
     <PackageReference Include="FluentAssertions" Version="7.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="9.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
     <PackageReference Include="SSH.NET" Version="2026.0.1" />
     <PackageReference Include="Testcontainers.PostgreSql" Version="4.3.0" />
@@ -20,6 +24,12 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Host\ZadonEstates.Api\ZadonEstates.Api.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Application\ZadonEstates.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Infrastructure\ZadonEstates.Modules.Identity.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,9 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 using Serilog;
+using ZadonEstates.Api.Middleware;
+using ZadonEstates.Modules.Identity.Infrastructure;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console(formatProvider: System.Globalization.CultureInfo.InvariantCulture)
@@ -11,16 +16,60 @@ try
         .ReadFrom.Configuration(ctx.Configuration)
         .Enrich.FromLogContext());
 
+    // RFC 7807 Problem Details + exception handler (GEN-API-06)
+    builder.Services.AddProblemDetails();
+    builder.Services.AddExceptionHandler<ProblemDetailsExceptionHandler>();
+
+    // TimeProvider — injected throughout; tests swap in FakeTimeProvider
+    builder.Services.AddSingleton(TimeProvider.System);
+
+    // Identity module (OTP, JWT, User, devices)
+    builder.Services.AddIdentityModule(builder.Configuration);
+
+    // JWT Bearer authentication (GEN-SEC-03)
+    var jwtSecret = builder.Configuration["Jwt:Secret"]
+        ?? throw new InvalidOperationException("Jwt:Secret is not configured.");
+    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(opt =>
+        {
+            opt.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
+                ValidateIssuer = true,
+                ValidIssuer = builder.Configuration["Jwt:Issuer"] ?? "zadon-estates",
+                ValidateAudience = true,
+                ValidAudience = builder.Configuration["Jwt:Audience"] ?? "zadon-estates-clients",
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero,
+            };
+        });
+
+    builder.Services.AddAuthorization();
     builder.Services.AddControllers();
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen(c =>
     {
         c.SwaggerDoc("v1", new() { Title = "Zadon Estates API", Version = "v1" });
+        c.AddSecurityDefinition("Bearer", new()
+        {
+            Name = "Authorization",
+            Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+            Scheme = "Bearer",
+            BearerFormat = "JWT",
+            In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+        });
+        c.AddSecurityRequirement(new()
+        {
+            {
+                new() { Reference = new() { Type = Microsoft.OpenApi.Models.ReferenceType.SecurityScheme, Id = "Bearer" } },
+                []
+            }
+        });
     });
-    builder.Services.AddMediatR(cfg =>
-        cfg.RegisterServicesFromAssemblies(AppDomain.CurrentDomain.GetAssemblies()));
 
     var app = builder.Build();
+    app.UseExceptionHandler();
     app.UseSerilogRequestLogging();
     if (app.Environment.IsDevelopment())
     {
@@ -43,3 +92,6 @@ finally
 {
     await Log.CloseAndFlushAsync();
 }
+
+// Make Program discoverable for WebApplicationFactory in integration tests
+public partial class Program { }

@@ -106,3 +106,4 @@
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.ArchitectureTests/obj/Debug/net9.0/ZadonEstates.ArchitectureTests.pdb
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.ArchitectureTests/obj/Debug/net9.0/ZadonEstates.ArchitectureTests.genruntimeconfig.cache
 /Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.ArchitectureTests/obj/Debug/net9.0/ref/ZadonEstates.ArchitectureTests.dll
+/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.ArchitectureTests/obj/Debug/net9.0/ZadonEstates.ArchitectureTests.sourcelink.json

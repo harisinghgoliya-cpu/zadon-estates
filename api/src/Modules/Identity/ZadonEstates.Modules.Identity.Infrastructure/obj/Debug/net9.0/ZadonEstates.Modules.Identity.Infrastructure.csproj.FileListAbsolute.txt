@@ -28,3 +28,6 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Infrastructure.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/obj/Debug/net9.0/ref/ZadonEstates.Modules.Identity.Infrastructure.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Infrastructure.sourcelink.json
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/bin/Debug/net9.0/ZadonEstates.Modules.Identity.Infrastructure.runtimeconfig.json
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/obj/Debug/net9.0/ZadonEstates.Modules.Identity.Infrastructure.genruntimeconfig.cache

@@ -19,3 +19,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/obj/Debug/net9.0/ZadonEstates.Shared.Infrastructure.xml
 /Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/obj/Debug/net9.0/ZadonEstates.Shared.Infrastructure.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/obj/Debug/net9.0/ref/ZadonEstates.Shared.Infrastructure.dll
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/obj/Debug/net9.0/ZadonEstates.Shared.Infrastructure.sourcelink.json

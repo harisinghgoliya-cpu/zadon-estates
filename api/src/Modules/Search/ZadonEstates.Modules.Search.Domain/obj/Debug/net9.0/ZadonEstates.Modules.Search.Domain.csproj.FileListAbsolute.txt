@@ -16,3 +16,4 @@
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/obj/Debug/net9.0/refint/ZadonEstates.Modules.Search.Domain.dll
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Search.Domain.pdb
 /Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/obj/Debug/net9.0/ref/ZadonEstates.Modules.Search.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/obj/Debug/net9.0/ZadonEstates.Modules.Search.Domain.sourcelink.json
