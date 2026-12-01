@@ -1,0 +1,21 @@
+# Global owners
+* @harisinghgoliya-cpu
+
+# Backend API
+/api/ @harisinghgoliya-cpu
+
+# Mobile
+/mobile/ @harisinghgoliya-cpu
+
+# Web
+/web/ @harisinghgoliya-cpu
+
+# Admin
+/admin/ @harisinghgoliya-cpu
+
+# Infrastructure
+/infra/ @harisinghgoliya-cpu
+
+# Security-sensitive files need explicit review
+/api/src/Modules/Identity/ @harisinghgoliya-cpu
+/api/src/Modules/Payments/ @harisinghgoliya-cpu

@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CA1707: test method names use underscores for scenario IDs (IDN_T01_...) — this is intentional per CLAUDE.md §10 -->
+    <!-- xUnit1026/IDE0060: skipped Theory stubs intentionally declare parameters to document future signatures -->
+    <!-- CS1591: XML doc comments not required on test methods -->
+    <NoWarn>$(NoWarn);CA1707;CS1591;xUnit1026;IDE0060</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="FluentAssertions" Version="6.12.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Domain\ZadonEstates.Modules.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Listings\ZadonEstates.Modules.Listings.Domain\ZadonEstates.Modules.Listings.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

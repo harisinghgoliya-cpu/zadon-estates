@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- Suppress false-positive "package doesn't support net9.0" from OTel pulling net10 extensions -->
+    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+    <!-- Required for IDE0005 (remove unnecessary usings) to run on build -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Suppress CA1716: "Shared" is a VB keyword — intentional namespace naming -->
+    <!-- Suppress CS1591: missing XML doc comments — not required for scaffold -->
+    <!-- Suppress IDE0160: namespace style handled by .editorconfig (file-scoped) -->
+    <NoWarn>$(NoWarn);CA1716;CS1591;IDE0160</NoWarn>
+  </PropertyGroup>
+</Project>

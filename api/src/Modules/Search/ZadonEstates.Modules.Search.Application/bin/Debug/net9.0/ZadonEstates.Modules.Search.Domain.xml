@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Search.Domain</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Search.Domain.Entities.SearchIndex">
+            <summary>Placeholder: denormalised search index entry for a listing.</summary>
+        </member>
+    </members>
+</doc>

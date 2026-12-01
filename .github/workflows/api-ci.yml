@@ -1,0 +1,100 @@
+name: API CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths: ['api/**']
+  pull_request:
+    branches: [main, develop]
+    paths: ['api/**']
+
+jobs:
+  build-and-test:
+    name: Build & Test (.NET 9)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: zadon_test
+          POSTGRES_USER: zadon
+          POSTGRES_PASSWORD: test_password
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore ZadonEstates.sln
+
+      - name: Check formatting
+        run: dotnet format ZadonEstates.sln --verify-no-changes
+
+      - name: Build
+        run: dotnet build ZadonEstates.sln --no-restore --configuration Release
+
+      - name: Run architecture tests
+        run: dotnet test tests/ZadonEstates.ArchitectureTests --no-build --configuration Release --logger "trx;LogFileName=arch-results.xml"
+
+      - name: Run unit tests with coverage
+        run: |
+          dotnet test tests/ZadonEstates.UnitTests \
+            --no-build \
+            --configuration Release \
+            --collect:"XPlat Code Coverage" \
+            --results-directory ./coverage \
+            --logger "trx;LogFileName=unit-results.xml"
+
+      - name: Run integration tests
+        run: |
+          dotnet test tests/ZadonEstates.IntegrationTests \
+            --no-build \
+            --configuration Release \
+            --logger "trx;LogFileName=integration-results.xml"
+        env:
+          ConnectionStrings__DefaultConnection: "Host=localhost;Database=zadon_test;Username=zadon;Password=test_password"
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: api/coverage/**
+
+      - name: Security scan (vulnerable packages)
+        run: dotnet list package --vulnerable --include-transitive 2>&1 | tee scan-results.txt && ! grep -q "has the following vulnerable packages" scan-results.txt
+
+  code-quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 9
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: csharp
+      - name: Build for CodeQL
+        run: dotnet build ZadonEstates.sln
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
