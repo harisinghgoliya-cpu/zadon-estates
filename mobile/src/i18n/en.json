@@ -158,6 +158,7 @@
     "otp_invalid": "Incorrect OTP. Try again.",
     "otp_locked": "Too many wrong attempts. Try again in 30 minutes.",
     "rate_limited": "Too many OTP requests. Try again after 15 minutes.",
+    "too_many_requests": "Too many attempts. Please try again later.",
     "generic": "Something went wrong. Please try again."
   },
   "verification": {

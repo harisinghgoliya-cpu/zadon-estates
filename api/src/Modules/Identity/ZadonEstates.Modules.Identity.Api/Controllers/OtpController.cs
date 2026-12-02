@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ZadonEstates.Modules.Identity.Application.Commands.RefreshToken;
 using ZadonEstates.Modules.Identity.Application.Commands.RequestOtp;
+using ZadonEstates.Modules.Identity.Application.Commands.SignInWithFirebase;
 using ZadonEstates.Modules.Identity.Application.Commands.VerifyOtp;
 
 namespace ZadonEstates.Modules.Identity.Api.Controllers;
@@ -54,6 +55,32 @@ public sealed class OtpController(IMediator mediator) : ControllerBase
     }
 
     /// <summary>
+    /// Sign in with a Firebase Phone Auth ID token. (IDN-R01 revised, IDN-R04, IDN-R12, IDN-R14, GEN-SEC-03)
+    /// </summary>
+    /// <remarks>
+    /// Firebase delivers + verifies the SMS OTP on the client. The client sends the resulting Firebase
+    /// ID token here; the backend verifies it (signature, audience/project id, expiry — IDN-R14),
+    /// finds-or-creates the user, and issues our own app access + refresh tokens.
+    /// </remarks>
+    [HttpPost("auth/firebase")]
+    [AllowAnonymous] // Reason: public sign-in endpoint — the Firebase ID token IS the credential
+    [ProducesResponseType(typeof(SignInWithFirebaseResponse), 200)]
+    [ProducesResponseType(400)]   // COMMON_VALIDATION_FAILED
+    [ProducesResponseType(401)]   // IDN_FIREBASE_TOKEN_INVALID (IDN-R14)
+    [ProducesResponseType(403)]   // IDN-R12: user not active
+    [ProducesResponseType(422)]   // IDN_FIREBASE_NO_PHONE
+    public async Task<IActionResult> SignInWithFirebaseAsync(
+        [FromBody] SignInWithFirebaseRequest req,
+        CancellationToken ct)
+    {
+        var result = await mediator.Send(
+            new SignInWithFirebaseCommand(req.FirebaseIdToken, req.PreferredLanguage), ct);
+
+        return Ok(new SignInWithFirebaseResponse(
+            result.AccessToken, result.RefreshToken, result.UserId, result.IsNewUser, result.Status));
+    }
+
+    /// <summary>
     /// Rotate JWT refresh token and issue new access + refresh token pair. (GEN-SEC-03)
     /// </summary>
     /// <remarks>
@@ -72,3 +99,9 @@ public sealed class OtpController(IMediator mediator) : ControllerBase
         return Ok(result);
     }
 }
+
+// GEN-API: camelCase JSON request/response for the Firebase sign-in endpoint.
+public sealed record SignInWithFirebaseRequest(string FirebaseIdToken, string? PreferredLanguage);
+
+public sealed record SignInWithFirebaseResponse(
+    string AccessToken, string RefreshToken, Guid UserId, bool IsNewUser, string Status);

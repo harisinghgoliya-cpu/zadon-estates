@@ -1,0 +1,22 @@
+{
+  "__NOTE__": "PLACEHOLDER — DO NOT USE AS-IS. Download the real google-services.json from the Firebase console (Project settings > Your apps > Android app 'com.zadontechnology.estates') and save it as mobile/google-services.json (NOT committed; it is in .gitignore). See FIREBASE_SETUP.md.",
+  "project_info": {
+    "project_number": "REPLACE_WITH_PROJECT_NUMBER",
+    "project_id": "REPLACE_WITH_PROJECT_ID",
+    "storage_bucket": "REPLACE_WITH_PROJECT_ID.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "REPLACE_WITH_ANDROID_APP_ID",
+        "android_client_info": {
+          "package_name": "com.zadontechnology.estates"
+        }
+      },
+      "api_key": [
+        { "current_key": "REPLACE_WITH_ANDROID_API_KEY" }
+      ]
+    }
+  ],
+  "configuration_version": "1"
+}

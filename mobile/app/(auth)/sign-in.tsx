@@ -1,3 +1,9 @@
+// Phone entry screen — Firebase Phone Auth.
+//
+// NOTE: @react-native-firebase requires native modules, so this screen DOES NOT
+// work in Expo Go. Run it from an EAS dev build (see mobile/FIREBASE_SETUP.md).
+// `signInWithPhoneNumber(getAuth(), phone)` triggers Firebase to send the SMS OTP
+// (RNFirebase v27 modular API).
 import React, { useState } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet,
@@ -5,37 +11,45 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { getAuth, signInWithPhoneNumber } from '@react-native-firebase/auth';
 import { Colors, Typography, Spacing, Radius } from '../../src/constants/tokens';
-import { useRequestOtp } from '../../src/api/auth';
+import { setPendingConfirmation } from '../../src/lib/firebasePhone';
 
 export default function SignInScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
-  const { mutate: requestOtp, isPending } = useRequestOtp();
+  const [isPending, setIsPending] = useState(false);
 
   const validatePhone = (p: string) =>
     /^\+91[6-9]\d{9}$/.test(p.replace(/\s/g, ''));
 
-  const handleSendOtp = () => {
+  const handleSendOtp = async () => {
     setError('');
     const cleanPhone = phone.replace(/\s/g, '');
     if (!validatePhone(cleanPhone)) {
       setError(t('errors.invalid_phone'));
       return;
     }
-    requestOtp(
-      { phone: cleanPhone },
-      {
-        onSuccess: () =>
-          router.push({ pathname: '/(auth)/verify-otp', params: { phone: cleanPhone } }),
-        onError: (err: unknown) => {
-          const code = (err as { response?: { data?: { code?: string } } })?.response?.data?.code;
-          if (code === 'COMMON_RATE_LIMITED') setError(t('errors.rate_limited'));
-          else setError(t('errors.generic'));
-        },
-      }
-    );
+    setIsPending(true);
+    try {
+      // Firebase sends the SMS and returns a confirmation we cannot serialize,
+      // so we stash it in a module-scoped holder for the verify screen.
+      const confirmation = await signInWithPhoneNumber(getAuth(), cleanPhone);
+      setPendingConfirmation(confirmation);
+      const language = i18n.language === 'hi' ? 'hi' : 'en';
+      router.push({
+        pathname: '/(auth)/verify-otp',
+        params: { phone: cleanPhone, language },
+      });
+    } catch (err: unknown) {
+      const code = (err as { code?: string })?.code;
+      if (code === 'auth/too-many-requests') setError(t('errors.too_many_requests'));
+      else if (code === 'auth/invalid-phone-number') setError(t('errors.invalid_phone'));
+      else setError(t('errors.generic'));
+    } finally {
+      setIsPending(false);
+    }
   };
 
   return (
@@ -49,7 +63,7 @@ export default function SignInScreen() {
       >
         {/* Logo / branding */}
         <View style={styles.header}>
-          <Text style={styles.appName}>ज़दोन एस्टेट्स</Text>
+          <Text style={styles.appName}>ज़ादोन एस्टेट्स</Text>
           <Text style={styles.title}>{t('auth.title')}</Text>
           <Text style={styles.subtitle}>{t('auth.subtitle')}</Text>
         </View>

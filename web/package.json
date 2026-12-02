@@ -14,6 +14,7 @@
     "autoprefixer": "^10.7.1",
     "axios": "^1.21.1",
     "clsx": "^2.1.1",
+    "firebase": "^13.4.0",
     "lucide-react": "^1.84.0",
     "next": "^15.5.29",
     "next-intl": "^4.16.2",

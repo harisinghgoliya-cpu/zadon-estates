@@ -1,4 +1,6 @@
+using FirebaseAdmin;
 using FluentValidation;
+using Google.Apis.Auth.OAuth2;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -52,6 +54,34 @@ public static class IdentityModule
         services.AddScoped<ISmsService, MockSmsService>();
         services.AddScoped<IJwtTokenService, JwtTokenService>();
         services.AddScoped<IPhoneCryptoService, PhoneCryptoService>();
+
+        // Firebase Phone Auth token verifier — provider selected from config (IDN-R14).
+        // "Admin" (production): verify tokens via the Firebase Admin SDK using service-account creds.
+        // "Dev" (default, local): accept "dev:+91XXXXXXXXXX" tokens so E2E runs without real Firebase.
+        var firebaseProvider = config["Firebase:Provider"] ?? "Dev";
+        if (string.Equals(firebaseProvider, "Admin", StringComparison.OrdinalIgnoreCase))
+        {
+            // Initialise FirebaseApp once (singleton) from service-account credentials.
+            var serviceAccountJson = config["Firebase:ServiceAccountJson"];
+            var serviceAccountPath = config["Firebase:ServiceAccountPath"];
+            var googleCredential = !string.IsNullOrWhiteSpace(serviceAccountJson)
+                ? CredentialFactory.FromJson<ServiceAccountCredential>(serviceAccountJson).ToGoogleCredential()
+                : CredentialFactory.FromFile<ServiceAccountCredential>(serviceAccountPath).ToGoogleCredential();
+
+            var firebaseApp = FirebaseApp.DefaultInstance
+                ?? FirebaseApp.Create(new AppOptions
+                {
+                    Credential = googleCredential,
+                    ProjectId = config["Firebase:ProjectId"],
+                });
+
+            services.AddSingleton(firebaseApp);
+            services.AddSingleton<IFirebaseTokenVerifier, FirebaseAdminTokenVerifier>();
+        }
+        else
+        {
+            services.AddScoped<IFirebaseTokenVerifier, DevFirebaseTokenVerifier>();
+        }
 
         // MediatR handlers from the Application layer assembly
         services.AddMediatR(cfg =>

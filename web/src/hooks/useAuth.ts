@@ -9,6 +9,24 @@ export function useRequestOtp() {
   });
 }
 
+export interface FirebaseAuthResponse {
+  accessToken: string;
+  refreshToken: string;
+  userId: string;
+  isNewUser: boolean;
+  status: string;
+}
+
+// Exchanges a Firebase ID token for our app session (JWT).
+export function useFirebaseAuth() {
+  return useMutation({
+    mutationFn: (data: { firebaseIdToken: string; preferredLanguage?: 'hi' | 'en' }) =>
+      apiClient
+        .post<FirebaseAuthResponse>('/identity/auth/firebase', data)
+        .then(r => r.data),
+  });
+}
+
 export function useVerifyOtp() {
   return useMutation({
     mutationFn: (data: { phone: string; otp: string; deviceId: string; consentVersion: string }) =>

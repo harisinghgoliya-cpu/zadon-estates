@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Firebase native config (contains project API keys — download from Firebase console).
+# Keep the .example copies committed; the real files must NOT be committed.
+google-services.json
+GoogleService-Info.plist

@@ -21,6 +21,7 @@ internal sealed class ProblemDetailsExceptionHandler(IProblemDetailsService prob
             DomainValidationException dve => (422, dve.Code),
             ConflictException ce when ce.Code.Contains("RATE_LIMITED", StringComparison.Ordinal) || ce.Code.Contains("LOCKED", StringComparison.Ordinal) => (429, ce.Code),
             ConflictException ce => (409, ce.Code),
+            UnauthorizedException ue => (401, ue.Code),
             ForbiddenException => (403, "COMMON_FORBIDDEN"),
             NotFoundException => (404, "COMMON_NOT_FOUND"),
             _ => (500, "COMMON_INTERNAL_ERROR")

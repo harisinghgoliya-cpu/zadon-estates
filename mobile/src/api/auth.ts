@@ -1,30 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { apiClient } from './client';
 
-interface RequestOtpRequest { phone: string; }
-interface VerifyOtpRequest { phone: string; otp: string; deviceId: string; consentVersion: string; }
-
-export interface VerifyOtpResponse {
-  accessToken: string;
-  refreshToken: string;
-  expiresAt: string;
-  isNewUser: boolean;
-  userId: string;
-}
-
-export function useRequestOtp() {
-  return useMutation({
-    mutationFn: (data: RequestOtpRequest) =>
-      apiClient.post('/identity/otp/request', data).then(r => r.data),
-  });
-}
-
-export function useVerifyOtp() {
-  return useMutation({
-    mutationFn: (data: VerifyOtpRequest) =>
-      apiClient.post<VerifyOtpResponse>('/identity/otp/verify', data).then(r => r.data),
-  });
-}
+// NOTE: Phone sign-in now uses Firebase Phone Auth (see app/(auth)/sign-in.tsx
+// and verify-otp.tsx). The old backend request-otp/verify-otp hooks were removed;
+// the Firebase ID token -> app JWT exchange is called directly from verify-otp.tsx
+// against POST /identity/auth/firebase.
 
 export interface UpdateProfileRequest {
   name: string;

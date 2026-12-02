@@ -1,3 +1,10 @@
+// OTP confirm screen — Firebase Phone Auth + backend token exchange.
+//
+// NOTE: @react-native-firebase requires native modules, so this screen DOES NOT
+// work in Expo Go. Run it from an EAS dev build (see mobile/FIREBASE_SETUP.md).
+// Flow: user enters the 6-digit SMS code -> Firebase `.confirm(code)` verifies it
+// -> we get a Firebase ID token -> POST it to the backend -> backend returns the
+// app JWT (accessToken / refreshToken / userId).
 import React, { useState, useEffect, useRef } from 'react';
 import {
   View, Text, TextInput, TouchableOpacity, StyleSheet,
@@ -6,21 +13,50 @@ import {
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import * as Device from 'expo-device';
+import { getAuth, signInWithPhoneNumber } from '@react-native-firebase/auth';
 import { Colors, Typography, Spacing, Radius } from '../../src/constants/tokens';
-import { useVerifyOtp, useRequestOtp } from '../../src/api/auth';
+import { apiClient } from '../../src/api/client';
 import { useAuthStore } from '../../src/store/authStore';
+import {
+  pendingConfirmation,
+  setPendingConfirmation,
+  clearPendingConfirmation,
+} from '../../src/lib/firebasePhone';
+
+interface FirebaseAuthResponse {
+  accessToken: string;
+  refreshToken: string;
+  userId: string;
+  isNewUser: boolean;
+  status: string;
+}
+
+// Maps a Firebase auth error code to a translated user-facing message key.
+function firebaseErrorKey(code: string | undefined): string {
+  switch (code) {
+    case 'auth/invalid-verification-code':
+      return 'errors.otp_invalid';
+    case 'auth/code-expired':
+    case 'auth/session-expired':
+      return 'errors.otp_expired';
+    case 'auth/too-many-requests':
+      return 'errors.too_many_requests';
+    default:
+      return 'errors.generic';
+  }
+}
 
 export default function VerifyOtpScreen() {
-  const { phone } = useLocalSearchParams<{ phone: string }>();
-  const { t } = useTranslation();
+  const { phone, language } = useLocalSearchParams<{ phone: string; language?: string }>();
+  const { t, i18n } = useTranslation();
   const [otp, setOtp] = useState('');
   const [error, setError] = useState('');
+  const [isPending, setIsPending] = useState(false);
   const [resendSeconds, setResendSeconds] = useState(30); // IDN-R03: resend after 30s
-  const { mutate: verifyOtp, isPending } = useVerifyOtp();
-  const { mutate: requestOtp } = useRequestOtp();
   const setTokens = useAuthStore(s => s.setTokens);
   const inputRef = useRef<TextInputInstance>(null);
+
+  const preferredLanguage = (language ?? i18n.language) === 'hi' ? 'hi' : 'en';
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -30,50 +66,65 @@ export default function VerifyOtpScreen() {
     return () => clearInterval(interval);
   }, []);
 
-  const handleVerify = () => {
+  const handleVerify = async () => {
     setError('');
     if (!/^\d{6}$/.test(otp)) {
       setError(t('errors.invalid_otp'));
       return;
     }
-    verifyOtp(
-      {
-        phone: phone ?? '',
-        otp,
-        deviceId: Device.modelId ?? 'unknown',
-        consentVersion: '1.0',
-      },
-      {
-        onSuccess: async (data) => {
-          await setTokens(data.accessToken, data.refreshToken, data.userId);
-          if (data.isNewUser) {
-            router.replace('/(auth)/complete-profile');
-          } else {
-            router.replace('/(tabs)');
-          }
-        },
-        onError: (err: unknown) => {
-          const code = (err as { response?: { data?: { code?: string } } })?.response?.data?.code;
-          const messages: Record<string, string> = {
-            IDN_OTP_INVALID: t('errors.otp_invalid'),
-            IDN_OTP_EXPIRED: t('errors.otp_expired'),
-            IDN_OTP_LOCKED: t('errors.otp_locked'),
-          };
-          setError(messages[code ?? ''] ?? t('errors.generic'));
-        },
+    if (!pendingConfirmation) {
+      // No confirmation in memory (e.g. app was reloaded). Send the user back.
+      setError(t('errors.otp_expired'));
+      return;
+    }
+    setIsPending(true);
+    try {
+      // 1. Firebase verifies the SMS code.
+      const cred = await pendingConfirmation.confirm(otp);
+      if (!cred?.user) {
+        setError(t('errors.otp_invalid'));
+        return;
       }
-    );
+      // 2. Exchange the Firebase ID token for the app JWT at the backend.
+      const idToken = await cred.user.getIdToken();
+      const { data } = await apiClient.post<FirebaseAuthResponse>('/identity/auth/firebase', {
+        firebaseIdToken: idToken,
+        preferredLanguage,
+      });
+      // 3. Store app tokens and route.
+      clearPendingConfirmation();
+      await setTokens(data.accessToken, data.refreshToken, data.userId);
+      if (data.isNewUser) {
+        router.replace({ pathname: '/(auth)/select-role', params: { language: preferredLanguage } });
+      } else {
+        router.replace('/(tabs)');
+      }
+    } catch (err: unknown) {
+      const fbCode = (err as { code?: string })?.code;
+      if (fbCode && typeof fbCode === 'string' && fbCode.startsWith('auth/')) {
+        setError(t(firebaseErrorKey(fbCode)));
+      } else {
+        // Backend / network error from the token exchange.
+        setError(t('errors.generic'));
+      }
+    } finally {
+      setIsPending(false);
+    }
   };
 
-  const handleResend = () => {
+  const handleResend = async () => {
     if (resendSeconds > 0) return;
+    setError('');
     setResendSeconds(30);
-    requestOtp(
-      { phone: phone ?? '' },
-      {
-        onError: () => setError(t('errors.rate_limited')),
-      }
-    );
+    try {
+      // Re-request the SMS and replace the stored confirmation.
+      const confirmation = await signInWithPhoneNumber(getAuth(), phone ?? '');
+      setPendingConfirmation(confirmation);
+    } catch (err: unknown) {
+      const code = (err as { code?: string })?.code;
+      if (code === 'auth/too-many-requests') setError(t('errors.too_many_requests'));
+      else setError(t('errors.rate_limited'));
+    }
   };
 
   const maskedPhone = phone?.replace(/(\+91)(\d{2})\d{6}(\d{2})/, '$1$2XXXXXX$3');
@@ -86,7 +137,7 @@ export default function VerifyOtpScreen() {
       <View style={styles.inner}>
         <TouchableOpacity
           style={styles.back}
-          onPress={() => router.back()}
+          onPress={() => { clearPendingConfirmation(); router.back(); }}
           accessibilityRole="button"
           accessibilityLabel="Go back"
         >
