@@ -38,7 +38,17 @@ public static class IdentityModule
         // Audit writer (AUD-01, AUD-05: hash-chained, same-transaction)
         services.AddScoped<IAuditWriter, AuditWriter>();
 
-        // Services
+        // Services — ISmsSender: provider selected from config (GEN-ARC-08, GEN-SEC-01)
+        var smsProvider = config["Sms:Provider"] ?? "Console";
+        if (smsProvider == "Msg91")
+        {
+            services.AddHttpClient<ISmsSender, Msg91SmsService>();
+        }
+        else
+        {
+            services.AddScoped<ISmsSender, ConsoleSmsService>();
+        }
+
         services.AddScoped<ISmsService, MockSmsService>();
         services.AddScoped<IJwtTokenService, JwtTokenService>();
         services.AddScoped<IPhoneCryptoService, PhoneCryptoService>();

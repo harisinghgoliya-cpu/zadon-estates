@@ -7,9 +7,11 @@ import { StatusBar } from 'expo-status-bar';
 import '../src/i18n'; // initialise i18n side-effect
 import { queryClient } from '../src/api/client';
 import { useAuthStore } from '../src/store/authStore';
+import { usePushNotifications } from '../src/hooks/usePushNotifications';
 
 export default function RootLayout() {
   const restoreSession = useAuthStore(s => s.restoreSession);
+  usePushNotifications();
 
   useEffect(() => {
     restoreSession();

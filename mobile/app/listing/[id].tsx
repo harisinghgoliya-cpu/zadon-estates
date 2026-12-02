@@ -13,17 +13,33 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, router, Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
 import { Colors, Typography, Spacing, Radius } from '../../src/constants/tokens';
 import { formatPrice } from '../../src/lib/price';
-import { useSearchListings } from '../../src/api/search';
+import { apiClient } from '../../src/api/client';
 import { useCreateLead } from '../../src/api/leads';
 import { useAuthStore } from '../../src/store/authStore';
 
-// TODO: Replace with GET /api/v1/listings/{id} when available.
+interface ListingDetail {
+  id: string;
+  title: string;
+  description: string;
+  type: string;
+  priceInPaise: number;
+  originalAreaValue: number;
+  originalAreaUnit: string;
+  localityName: string;
+  photoSignedUrls: string[];
+}
+
+// GET /api/v1/listings/{id} — dedicated listing detail endpoint
 function useListingById(id: string) {
-  const { data, isLoading, isError } = useSearchListings({}, true);
-  const item = data?.items.find(i => i.id === id) ?? null;
-  return { listing: item, isLoading, isError };
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['listing', id],
+    queryFn: () => apiClient.get<ListingDetail>(`/listings/${id}`).then(r => r.data),
+    enabled: !!id,
+  });
+  return { listing: data ?? null, isLoading, isError };
 }
 
 const MAX_MESSAGE_LENGTH = 500;

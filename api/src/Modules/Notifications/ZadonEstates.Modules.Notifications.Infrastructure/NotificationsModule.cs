@@ -8,6 +8,7 @@ using ZadonEstates.Modules.Notifications.Application.Queries.GetMyNotifications;
 using ZadonEstates.Modules.Notifications.Infrastructure.Configuration;
 using ZadonEstates.Modules.Notifications.Infrastructure.Persistence;
 using ZadonEstates.Modules.Notifications.Infrastructure.Persistence.Repositories;
+using ZadonEstates.Modules.Notifications.Infrastructure.Services;
 using ZadonEstates.Modules.Notifications.Infrastructure.Workers;
 using ZadonEstates.Shared.Application.Behaviours;
 using ZadonEstates.Shared.Infrastructure.Outbox;
@@ -44,8 +45,20 @@ public static class NotificationsModule
                 config.GetConnectionString("DefaultConnection"),
                 npg => npg.MigrationsHistoryTable("__efmigrations_outbox", "outbox")));
 
-        // Repository
+        // Repositories
         services.AddScoped<INotificationsRepository, NotificationsRepository>();
+        services.AddScoped<IDeviceTokenRepository, DeviceTokenRepository>();
+
+        // Push sender — provider selected from config (NTF-R01)
+        var pushProvider = config["Notifications:PushProvider"] ?? "Console";
+        if (pushProvider == "Expo")
+        {
+            services.AddHttpClient<IPushSender, ExpoPushSender>();
+        }
+        else
+        {
+            services.AddScoped<IPushSender, ConsolePushSender>();
+        }
 
         // MediatR handlers from Application layer assembly
         services.AddMediatR(cfg =>

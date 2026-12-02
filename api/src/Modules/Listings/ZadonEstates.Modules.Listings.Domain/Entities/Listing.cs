@@ -29,6 +29,10 @@ public sealed class Listing : BaseEntity
     // Address
     public string? AddressLine { get; private set; }
 
+    // GEN-VAL-04: PostGIS point (stored as lat/lng for now, PostGIS polygon Sprint 9)
+    public double? Latitude { get; private set; }
+    public double? Longitude { get; private set; }
+
     // Photos: count tracked here, actual files in ListingPhoto child entity
     // LST-R14: 3–20 photos required at submit time
     public int PhotoCount { get; private set; }
@@ -48,7 +52,8 @@ public sealed class Listing : BaseEntity
         Guid ownerId, Guid cityId, Guid localityId, Guid? landmarkId,
         ListingType type, string title, string description,
         long priceInPaise, decimal areaSqM, decimal origAreaValue, AreaUnit origUnit,
-        string? addressLine, string? reraNumber, DateTimeOffset now)
+        string? addressLine, string? reraNumber, DateTimeOffset now,
+        double? latitude = null, double? longitude = null)
     {
         return new Listing
         {
@@ -66,10 +71,23 @@ public sealed class Listing : BaseEntity
             OriginalAreaUnit = origUnit,
             AddressLine = addressLine,
             ReraNumber = reraNumber,
+            Latitude = latitude,
+            Longitude = longitude,
             PhotoCount = 0,
             CreatedAt = now,
             UpdatedAt = now,
         };
+    }
+
+    /// <summary>
+    /// Update geo-coordinates. Validation (boundary check) must be performed in the
+    /// command handler before calling this method. (GEN-VAL-04)
+    /// </summary>
+    public void UpdateCoordinates(double? latitude, double? longitude, DateTimeOffset now)
+    {
+        Latitude = latitude;
+        Longitude = longitude;
+        UpdatedAt = now;
     }
 
     // State machine transitions (GEN-STATE-01: unlisted transition throws)

@@ -1,14 +1,16 @@
 using System.Security.Claims;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ZadonEstates.Modules.Listings.Application.Commands.CreateListing;
 using ZadonEstates.Modules.Listings.Application.Commands.DeactivateListing;
 using ZadonEstates.Modules.Listings.Application.Commands.ReactivateListing;
 using ZadonEstates.Modules.Listings.Application.Commands.SubmitForReview;
 using ZadonEstates.Modules.Listings.Application.Commands.UpdateListing;
+using ZadonEstates.Modules.Listings.Application.Commands.UploadListingPhoto;
 using ZadonEstates.Modules.Listings.Application.DTOs;
-using ZadonEstates.Modules.Listings.Application.Queries.GetListing;
+using ZadonEstates.Modules.Listings.Application.Queries.GetListingById;
 using ZadonEstates.Modules.Listings.Application.Queries.GetMyListings;
 using ZadonEstates.Shared.Application.CQRS;
 
@@ -60,23 +62,17 @@ public sealed class ListingsController(IMediator mediator) : ControllerBase
     }
 
     /// <summary>
-    /// Get listing detail with signed photo URLs. (GEN-SEC-04)
+    /// Get listing detail with signed photo URLs. (GEN-SEC-04, GEN-API-09)
+    /// Public users can view Active listings; owners can view their own drafts/pending.
     /// </summary>
     [HttpGet("{id:guid}")]
-    [AllowAnonymous] // Reason: public listings are viewable by unauthenticated users
+    [AllowAnonymous] // Reason: public listings are viewable by unauthenticated users — auth optional for owner drafts
     [ProducesResponseType(typeof(ListingDetailDto), 200)]
     [ProducesResponseType(404)]
     public async Task<IActionResult> GetListingAsync(Guid id, CancellationToken ct)
     {
-        Guid? userId = null;
-        var isAdmin = false;
-        if (User.Identity?.IsAuthenticated == true)
-        {
-            userId = CurrentUserId;
-            isAdmin = User.IsInRole("Admin") || User.IsInRole("Moderator");
-        }
-
-        var result = await mediator.Send(new GetListingQuery(id, userId, isAdmin), ct);
+        var actorId = User.Identity?.IsAuthenticated == true ? CurrentUserId : (Guid?)null;
+        var result = await mediator.Send(new GetListingByIdQuery(id, actorId), ct);
         return Ok(result);
     }
 
@@ -114,16 +110,27 @@ public sealed class ListingsController(IMediator mediator) : ControllerBase
     }
 
     /// <summary>
-    /// Upload a photo for a listing. (LST-R14) — full implementation in Sprint 2.5.
+    /// Upload a photo for a listing. (LST-R14, LST-T05)
+    /// Owner only; listing must be in Draft or PendingReview.
     /// </summary>
     [HttpPost("{id:guid}/photos")]
-    [ProducesResponseType(201)]
-    [ProducesResponseType(400)]
-    [ProducesResponseType(404)]
-    public IActionResult UploadPhotoAsync(Guid id)
+    [Authorize]
+    [Consumes("multipart/form-data")]
+    [ProducesResponseType(typeof(UploadListingPhotoResultDto), 201)]
+    [ProducesResponseType(400)] // LST_INVALID_PHOTO_TYPE
+    [ProducesResponseType(404)] // Listing not found
+    [ProducesResponseType(422)] // LST_MAX_PHOTOS_EXCEEDED
+    public async Task<IActionResult> UploadPhotoAsync(
+        Guid id,
+        IFormFile photo,
+        [FromForm] int sortOrder = 0,
+        CancellationToken ct = default)
     {
-        // Route registered; full implementation requires a separate UploadPhotoCommand in Sprint 2.5.
-        return StatusCode(501, new { message = $"Photo upload for listing {id} — implementation in Sprint 2.5." });
+        var actorId = CurrentUserId;
+        using var stream = photo.OpenReadStream();
+        var cmd = new UploadListingPhotoCommand(id, actorId, stream, photo.FileName, photo.ContentType, sortOrder);
+        var result = await mediator.Send(cmd, ct);
+        return Created($"/api/v1/listings/{id}/photos/{result.PhotoId}", result);
     }
 
     /// <summary>

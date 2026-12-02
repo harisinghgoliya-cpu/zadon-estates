@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using ZadonEstates.Modules.Notifications.Application.Abstractions;
 using ZadonEstates.Modules.Notifications.Domain.Entities;
 using ZadonEstates.Modules.Notifications.Infrastructure.Configuration;
 using ZadonEstates.Modules.Notifications.Infrastructure.Persistence;
@@ -52,6 +53,10 @@ internal sealed partial class NotificationsWorker(
         Message = "Template not found for key {TemplateKey}. Skipping notification.")]
     private static partial void LogTemplateMissing(ILogger logger, string templateKey);
 
+    [LoggerMessage(Level = LogLevel.Information,
+        Message = "Push dispatch complete. Module=Notifications UserId={UserId} TokenCount={TokenCount}")]
+    private static partial void LogPushDispatched(ILogger logger, Guid userId, int tokenCount);
+
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         LogStarted(logger);
@@ -76,6 +81,7 @@ internal sealed partial class NotificationsWorker(
         var outboxDb = scope.ServiceProvider.GetRequiredService<OutboxDbContext>();
         var notificationsDb = scope.ServiceProvider.GetRequiredService<NotificationsDbContext>();
         var options = scope.ServiceProvider.GetRequiredService<IOptions<NotificationsOptions>>().Value;
+        var pushSender = scope.ServiceProvider.GetRequiredService<IPushSender>();
 
         var messages = await outboxDb.OutboxMessages
             .Where(m => m.ProcessedAt == null
@@ -110,6 +116,20 @@ internal sealed partial class NotificationsWorker(
                 foreach (var notification in notifications)
                 {
                     await notificationsDb.InAppNotifications.AddAsync(notification, ct);
+
+                    // Send push to all registered devices for this user (best-effort, NTF-R01)
+                    var tokens = await notificationsDb.DeviceTokens
+                        .Where(t => t.UserId == notification.UserId)
+                        .Select(t => t.Token)
+                        .ToListAsync(ct);
+
+                    foreach (var token in tokens)
+                    {
+                        await pushSender.SendAsync(token, notification.Title, notification.Body, ct);
+                    }
+
+                    // LOG-04: log count only, not token values or message content
+                    LogPushDispatched(logger, notification.UserId, tokens.Count);
                 }
 
                 msg.ProcessedAt = now;

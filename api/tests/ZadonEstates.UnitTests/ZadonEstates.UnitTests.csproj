@@ -36,6 +36,16 @@
     <ProjectReference Include="..\..\src\Modules\Listings\ZadonEstates.Modules.Listings.Domain\ZadonEstates.Modules.Listings.Domain.csproj" />
     <ProjectReference Include="..\..\src\Modules\Listings\ZadonEstates.Modules.Listings.Application\ZadonEstates.Modules.Listings.Application.csproj" />
     <ProjectReference Include="..\..\src\Modules\Search\ZadonEstates.Modules.Search.Application\ZadonEstates.Modules.Search.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Infrastructure\ZadonEstates.Modules.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Leads\ZadonEstates.Modules.Leads.Domain\ZadonEstates.Modules.Leads.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Leads\ZadonEstates.Modules.Leads.Application\ZadonEstates.Modules.Leads.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Verification\ZadonEstates.Modules.Verification.Domain\ZadonEstates.Modules.Verification.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Verification\ZadonEstates.Modules.Verification.Application\ZadonEstates.Modules.Verification.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Notifications\ZadonEstates.Modules.Notifications.Domain\ZadonEstates.Modules.Notifications.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Notifications\ZadonEstates.Modules.Notifications.Application\ZadonEstates.Modules.Notifications.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Admin\ZadonEstates.Modules.Admin.Domain\ZadonEstates.Modules.Admin.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Admin\ZadonEstates.Modules.Admin.Application\ZadonEstates.Modules.Admin.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Admin\ZadonEstates.Modules.Admin.Infrastructure\ZadonEstates.Modules.Admin.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\Shared\ZadonEstates.Shared.Infrastructure\ZadonEstates.Shared.Infrastructure.csproj" />
   </ItemGroup>
 

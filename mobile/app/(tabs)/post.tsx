@@ -9,12 +9,17 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  Image,
 } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
 import { useTranslation } from 'react-i18next';
 import { router } from 'expo-router';
 import { Colors, Typography, Spacing, Radius } from '../../src/constants/tokens';
 import { useCreateListing, useSubmitForReview } from '../../src/api/listings';
+import { apiClient } from '../../src/api/client';
 import { rupeesToPaise, formatPrice } from '../../src/lib/price';
+
+const MAX_PHOTOS = 20;
 
 type ListingType = 'Plot' | 'Flat' | 'House' | 'Land';
 type AreaUnit = 'SqMetres' | 'SqFt' | 'Gaj' | 'Bigha' | 'Biswa' | 'Acre';
@@ -50,8 +55,59 @@ export default function PostListingScreen() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [listingId, setListingId] = useState<string | null>(null);
 
+  // Step 2: photos (local URIs before upload)
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [isUploading, setIsUploading] = useState(false);
+
   const { mutate: createListing, isPending: isCreating } = useCreateListing();
   const { mutate: submitForReview, isPending: isSubmitting } = useSubmitForReview();
+
+  const pickPhotos = async () => {
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert(t('listings.permission_needed'), t('listings.photo_permission_hint'));
+      return;
+    }
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsMultipleSelection: true,
+      quality: 0.8,
+      selectionLimit: MAX_PHOTOS,
+    });
+    if (!result.canceled) {
+      setPhotos(prev => [...prev, ...result.assets.map(a => a.uri)].slice(0, MAX_PHOTOS));
+    }
+  };
+
+  const takePhoto = async () => {
+    const perm = await ImagePicker.requestCameraPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert(t('listings.permission_needed'), t('listings.camera_permission_hint'));
+      return;
+    }
+    const result = await ImagePicker.launchCameraAsync({ quality: 0.8 });
+    if (!result.canceled) {
+      setPhotos(prev => [...prev, result.assets[0].uri].slice(0, MAX_PHOTOS));
+    }
+  };
+
+  const removePhoto = (uri: string) => setPhotos(prev => prev.filter(p => p !== uri));
+
+  // Upload each local photo to the listing via multipart (GEN-SEC-04: server returns signed URLs)
+  const uploadPhotos = async (id: string) => {
+    for (let i = 0; i < photos.length; i++) {
+      const formData = new FormData();
+      formData.append('photo', {
+        uri: photos[i],
+        name: `photo_${i}.jpg`,
+        type: 'image/jpeg',
+      } as unknown as Blob);
+      formData.append('sortOrder', String(i));
+      await apiClient.post(`/listings/${id}/photos`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+    }
+  };
 
   const validateStep1 = (): boolean => {
     const e: Record<string, string> = {};
@@ -103,19 +159,32 @@ export default function PostListingScreen() {
     setStep(s => s + 1);
   };
 
-  const handleSubmitForReview = () => {
+  const handleSubmitForReview = async () => {
     if (!listingId) return;
+    if (photos.length < 3) {
+      Alert.alert(t('listings.photos_needed'), t('listings.photos_min_hint'));
+      return;
+    }
+    try {
+      setIsUploading(true);
+      await uploadPhotos(listingId);
+    } catch {
+      setIsUploading(false);
+      Alert.alert('Error', 'Could not upload photos. Please try again.');
+      return;
+    }
+    setIsUploading(false);
     submitForReview(listingId, {
       onSuccess: () => {
         Alert.alert(t('listings.submitted'), '', [
-          { text: 'OK', onPress: () => router.replace('/(tabs)') },
+          { text: 'OK', onPress: () => router.replace(`/listing/${listingId}` as never) },
         ]);
       },
       onError: (err: unknown) => {
         const axiosErr = err as { response?: { data?: { code?: string } } };
         const code = axiosErr?.response?.data?.code;
         if (code === 'LST_INSUFFICIENT_PHOTOS') {
-          Alert.alert('More photos needed', 'Upload at least 3 photos before submitting.');
+          Alert.alert(t('listings.photos_needed'), t('listings.photos_min_hint'));
         } else {
           Alert.alert('Error', 'Could not submit. Please try again.');
         }
@@ -294,25 +363,63 @@ export default function PostListingScreen() {
             <Text style={styles.sectionTitle}>{t('listings.step_photos')}</Text>
             <Text style={styles.subtitle}>{t('listings.photos_label')}</Text>
 
-            {/* Photo upload placeholder — expo-image-picker integration in next slice */}
-            <View style={styles.photoPlaceholder}>
-              <Text style={styles.photoPlaceholderIcon}>📷</Text>
-              <Text style={styles.photoPlaceholderLabel}>{t('listings.add_photo')}</Text>
-              <Text style={styles.photoNote}>
-                Photo upload requires expo-image-picker (add in next slice)
-              </Text>
+            {/* Selected photo thumbnails */}
+            {photos.length > 0 && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.thumbRow}>
+                {photos.map(uri => (
+                  <View key={uri} style={styles.thumbWrap}>
+                    <Image source={{ uri }} style={styles.thumb} accessibilityLabel="Listing photo" />
+                    <TouchableOpacity
+                      style={styles.thumbRemove}
+                      onPress={() => removePhoto(uri)}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('listings.remove_photo')}
+                    >
+                      <Text style={styles.thumbRemoveText}>✕</Text>
+                    </TouchableOpacity>
+                  </View>
+                ))}
+              </ScrollView>
+            )}
+
+            {/* Add / capture buttons */}
+            <View style={styles.photoActions}>
+              <TouchableOpacity
+                style={styles.photoActionBtn}
+                onPress={pickPhotos}
+                disabled={photos.length >= MAX_PHOTOS}
+                accessibilityRole="button"
+                accessibilityLabel={t('listings.add_photo')}
+              >
+                <Text style={styles.photoActionIcon}>🖼️</Text>
+                <Text style={styles.photoActionLabel}>{t('listings.add_photo')}</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.photoActionBtn}
+                onPress={takePhoto}
+                disabled={photos.length >= MAX_PHOTOS}
+                accessibilityRole="button"
+                accessibilityLabel={t('listings.take_photo')}
+              >
+                <Text style={styles.photoActionIcon}>📷</Text>
+                <Text style={styles.photoActionLabel}>{t('listings.take_photo')}</Text>
+              </TouchableOpacity>
             </View>
 
+            <Text style={styles.photoNote}>
+              {t('listings.photos_min_hint')} ({photos.length}/{MAX_PHOTOS})
+            </Text>
+
             <TouchableOpacity
-              style={[styles.btn, isSubmitting && styles.btnDisabled]}
+              style={[styles.btn, (isSubmitting || isUploading || photos.length < 3) && styles.btnDisabled]}
               onPress={handleSubmitForReview}
-              disabled={isSubmitting}
+              disabled={isSubmitting || isUploading || photos.length < 3}
               accessibilityRole="button"
               accessibilityLabel={t('listings.submit_review')}
-              accessibilityState={{ disabled: isSubmitting }}
+              accessibilityState={{ disabled: isSubmitting || isUploading || photos.length < 3 }}
             >
               <Text style={styles.btnText}>
-                {isSubmitting ? '…' : t('listings.submit_review')}
+                {isUploading ? t('listings.uploading') : isSubmitting ? '…' : t('listings.submit_review')}
               </Text>
             </TouchableOpacity>
           </View>
@@ -512,6 +619,61 @@ const styles = StyleSheet.create({
     fontSize: Typography.fontSize.xs,
     color: Colors.textSecondary,
     textAlign: 'center',
+    marginTop: Spacing.sm,
+    marginBottom: Spacing.md,
+  },
+  thumbRow: {
+    flexDirection: 'row',
+    marginBottom: Spacing.md,
+  },
+  thumbWrap: {
+    marginRight: Spacing.sm,
+    position: 'relative',
+  },
+  thumb: {
+    width: 80,
+    height: 80,
+    borderRadius: Radius.sm,
+    backgroundColor: 'rgba(0,0,0,0.05)',
+  },
+  thumbRemove: {
+    position: 'absolute',
+    top: -6,
+    right: -6,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: '#DC2626',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  thumbRemoveText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  photoActions: {
+    flexDirection: 'row',
+    gap: Spacing.sm,
+  },
+  photoActionBtn: {
+    flex: 1,
+    borderWidth: 2,
+    borderColor: 'rgba(0,0,0,0.12)',
+    borderStyle: 'dashed',
+    borderRadius: Radius.card,
+    padding: Spacing.lg,
+    alignItems: 'center',
+    gap: Spacing.xs,
+    minHeight: 44,
+  },
+  photoActionIcon: {
+    fontSize: 28,
+  },
+  photoActionLabel: {
+    fontSize: Typography.fontSize.sm,
+    color: Colors.primary,
+    fontWeight: '600',
   },
   navRow: {
     flexDirection: 'row',

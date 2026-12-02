@@ -77,9 +77,15 @@ namespace ZadonEstates.Modules.Listings.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("landmark_id");
 
+                    b.Property<double?>("Latitude")
+                        .HasColumnType("double precision");
+
                     b.Property<Guid>("LocalityId")
                         .HasColumnType("uuid")
                         .HasColumnName("locality_id");
+
+                    b.Property<double?>("Longitude")
+                        .HasColumnType("double precision");
 
                     b.Property<string>("OriginalAreaUnit")
                         .IsRequired()

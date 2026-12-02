@@ -10,8 +10,10 @@ using ZadonEstates.Modules.Listings.Infrastructure.Persistence.Repositories;
 using ZadonEstates.Modules.Listings.Infrastructure.Services;
 using ZadonEstates.Shared.Application.Audit;
 using ZadonEstates.Shared.Application.Behaviours;
+using ZadonEstates.Shared.Application.Coordinates;
 using ZadonEstates.Shared.Application.Outbox;
 using ZadonEstates.Shared.Infrastructure.Audit;
+using ZadonEstates.Shared.Infrastructure.Coordinates;
 using ZadonEstates.Shared.Infrastructure.Outbox;
 
 namespace ZadonEstates.Modules.Listings.Infrastructure;
@@ -25,6 +27,10 @@ public static class ListingsModule
             opt.UseNpgsql(
                 config.GetConnectionString("DefaultConnection"),
                 npg => npg.MigrationsHistoryTable("__efmigrations_listings", "listings")));
+
+        // EF Core — read-only cross-schema context for admin.cities boundary check (GEN-ARC-03)
+        services.AddDbContext<CityReadDbContext>(opt =>
+            opt.UseNpgsql(config.GetConnectionString("DefaultConnection")));
 
         // EF Core — audit schema (AUD-01, AUD-06)
         // Note: AuditDbContext may already be registered by IdentityModule;
@@ -54,6 +60,10 @@ public static class ListingsModule
 
         // Photo storage — mock for dev; replace with Azure Blob implementation in production
         services.AddScoped<IPhotoStorageService, MockPhotoStorageService>();
+
+        // Coordinate validation (GEN-VAL-04)
+        services.AddSingleton<ICoordinateValidator, HaversineCoordinateValidator>();
+        services.AddScoped<ICityBoundaryService, CityBoundaryService>();
 
         // MediatR handlers from the Application layer assembly
         services.AddMediatR(cfg =>
