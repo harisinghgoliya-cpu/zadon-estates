@@ -98,6 +98,10 @@ export default function SignInPage() {
 
       // Re-use any existing verifier; create one lazily otherwise.
       if (!verifierRef.current) {
+        // Clear any stale reCAPTCHA widget left in the container (e.g. after HMR)
+        // so the constructor doesn't throw "reCAPTCHA has already been rendered".
+        const container = document.getElementById('recaptcha-container');
+        if (container) container.innerHTML = '';
         verifierRef.current = new RecaptchaVerifier(firebaseAuth, 'recaptcha-container', {
           size: 'invisible',
         });
@@ -112,9 +116,8 @@ export default function SignInPage() {
       setStep('otp');
       setOtp('');
     } catch (err) {
-      // On failure, reset the verifier so the next attempt starts clean.
-      verifierRef.current?.clear();
-      verifierRef.current = null;
+      // Keep the existing reCAPTCHA verifier for reuse — clearing it here and
+      // recreating on the next attempt causes "reCAPTCHA has already been rendered".
       setError(mapFirebaseError(err));
     } finally {
       setSending(false);
