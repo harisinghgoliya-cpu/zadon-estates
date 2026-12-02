@@ -1,0 +1,50 @@
+# ==== .NET ====
+**/[Bb]in/
+**/[Oo]bj/
+api/**/*.user
+api/**/*.suo
+api/.vs/
+api/coverage/
+api/TestResults/
+api/**/.env
+
+# ==== Node.js (mobile, web, admin) ====
+node_modules/
+.next/
+.expo/
+dist/
+build/
+out/
+*.tsbuildinfo
+.turbo/
+
+# ==== Environment files (never commit secrets) ====
+.env
+.env.local
+.env.*.local
+!.env.local.example
+
+# ==== OS files ====
+.DS_Store
+Thumbs.db
+*.log
+
+# ==== IDE ====
+.vscode/
+.idea/
+*.swp
+
+# ==== Azure / Infra ====
+infra/**/*.tfstate
+infra/**/*.tfstate.backup
+infra/**/*.tfvars
+!infra/**/*.tfvars.example
+
+# ==== Test artifacts ====
+**/coverage/
+**/playwright-report/
+**/test-results/
+
+# Firebase / service-account secrets
+**/.secrets/
+*firebase-adminsdk*.json

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>zadon-estates-api</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.4.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.0" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.3.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Identity\ZadonEstates.Modules.Identity.Api\ZadonEstates.Modules.Identity.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Identity\ZadonEstates.Modules.Identity.Infrastructure\ZadonEstates.Modules.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Listings\ZadonEstates.Modules.Listings.Api\ZadonEstates.Modules.Listings.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Listings\ZadonEstates.Modules.Listings.Infrastructure\ZadonEstates.Modules.Listings.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Search\ZadonEstates.Modules.Search.Api\ZadonEstates.Modules.Search.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Search\ZadonEstates.Modules.Search.Infrastructure\ZadonEstates.Modules.Search.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Leads\ZadonEstates.Modules.Leads.Api\ZadonEstates.Modules.Leads.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Leads\ZadonEstates.Modules.Leads.Infrastructure\ZadonEstates.Modules.Leads.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Verification\ZadonEstates.Modules.Verification.Api\ZadonEstates.Modules.Verification.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Verification\ZadonEstates.Modules.Verification.Infrastructure\ZadonEstates.Modules.Verification.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Notifications\ZadonEstates.Modules.Notifications.Api\ZadonEstates.Modules.Notifications.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Notifications\ZadonEstates.Modules.Notifications.Infrastructure\ZadonEstates.Modules.Notifications.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Admin\ZadonEstates.Modules.Admin.Api\ZadonEstates.Modules.Admin.Api.csproj" />
+    <ProjectReference Include="..\..\Modules\Admin\ZadonEstates.Modules.Admin.Infrastructure\ZadonEstates.Modules.Admin.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

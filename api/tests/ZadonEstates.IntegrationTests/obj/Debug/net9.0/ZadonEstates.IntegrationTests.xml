@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.IntegrationTests</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.IntegrationTests.Infrastructure.ITestSmsCapture">
+            <summary>
+            Test double for ISmsService that captures OTPs in memory.
+            Used by ZadonEstatesWebFactory to allow integration tests to retrieve the OTP.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.IntegrationTests.Infrastructure.ZadonEstatesWebFactory">
+            <summary>
+            WebApplicationFactory for integration tests.
+            - Uses Testcontainers for a real Postgres instance
+            - Swaps TimeProvider with FakeTimeProvider (TST-05: deterministic clock)
+            - Swaps ISmsService with TestSmsCaptureService (captures OTPs for assertion)
+            - Runs EF Core migrations on start
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.IntegrationTests.Modules.Identity.OtpFlowTests">
+            <summary>
+            Integration tests for the phone OTP sign-in flow.
+            Each test runs against a real Postgres container and the full ASP.NET pipeline.
+            Rules: IDN-R01 to IDN-R04, IDN-R10 to IDN-R12, GEN-SEC-03, GEN-VAL-02
+            Scenarios: IDN-T01, IDN-T02, IDN-T03, IDN-T04, IDN-T05, IDN-T06, IDN-T07, IDN-T08
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.IntegrationTests.Modules.Identity.OtpFlowTests.#ctor(ZadonEstates.IntegrationTests.Infrastructure.ZadonEstatesWebFactory)">
+            <summary>
+            Integration tests for the phone OTP sign-in flow.
+            Each test runs against a real Postgres container and the full ASP.NET pipeline.
+            Rules: IDN-R01 to IDN-R04, IDN-R10 to IDN-R12, GEN-SEC-03, GEN-VAL-02
+            Scenarios: IDN-T01, IDN-T02, IDN-T03, IDN-T04, IDN-T05, IDN-T06, IDN-T07, IDN-T08
+            </summary>
+        </member>
+    </members>
+</doc>

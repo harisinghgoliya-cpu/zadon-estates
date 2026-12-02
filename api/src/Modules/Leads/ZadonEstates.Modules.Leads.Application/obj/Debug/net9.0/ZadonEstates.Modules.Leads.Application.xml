@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Leads.Application</name>
+    </assembly>
+    <members>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Abstractions.ILeadRepository.FindActiveBuyerLeadAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            Returns the active (non-expired, non-closed) lead for a given buyer + listing pair.
+            Used for LDS-R03 duplicate prevention.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Abstractions.ILeadsUnitOfWork">
+            <summary>
+            Unit of work that commits Leads, Audit, and Outbox writes in one DB transaction.
+            AUD-06: audit row and data change must share the same transaction.
+            GEN-ARC-07: outbox message committed in same transaction as domain change.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Abstractions.ILeadsUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves changes on leads, audit and outbox contexts atomically.
+            Implementations must translate DbUpdateConcurrencyException
+            into ConflictException("COMMON_CONFLICT_VERSION", ...).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Abstractions.ListingInfo">
+            <summary>
+            Minimal listing projection needed to validate lead creation.
+            LDS-R08: does not expose seller phone or email.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Abstractions.ListingInfo.#ctor(System.Guid,System.Guid,System.Nullable{System.Guid},System.Guid,System.String,System.String)">
+            <summary>
+            Minimal listing projection needed to validate lead creation.
+            LDS-R08: does not expose seller phone or email.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Commands.CreateLead.CreateLeadCommand">
+            <summary>LDS-R01: Any authenticated user can create a lead on an Active listing.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Commands.CreateLead.CreateLeadCommand.#ctor(System.Guid,System.Guid,System.String)">
+            <summary>LDS-R01: Any authenticated user can create a lead on an Active listing.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Commands.CreateLead.CreateLeadCommandHandler">
+            <summary>
+            LDS-R01: Any authenticated user can create a lead on an Active listing.
+            LDS-R02: User cannot create a lead on their own listing.
+            LDS-R03: Max 1 active lead per buyer per listing — returns existing if found.
+            LDS-R06: Expiry days from configuration (never hardcoded).
+            LDS-R07: Audited via IAuditWriter in same transaction.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Commands.CreateLead.CreateLeadCommandHandler.#ctor(ZadonEstates.Modules.Leads.Application.Abstractions.ILeadRepository,ZadonEstates.Modules.Leads.Application.Abstractions.IListingsReadFacade,ZadonEstates.Modules.Leads.Application.Abstractions.ILeadsUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,ZadonEstates.Shared.Application.Outbox.IOutboxWriter,Microsoft.Extensions.Configuration.IConfiguration,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Leads.Application.Commands.CreateLead.CreateLeadCommandHandler})">
+            <summary>
+            LDS-R01: Any authenticated user can create a lead on an Active listing.
+            LDS-R02: User cannot create a lead on their own listing.
+            LDS-R03: Max 1 active lead per buyer per listing — returns existing if found.
+            LDS-R06: Expiry days from configuration (never hardcoded).
+            LDS-R07: Audited via IAuditWriter in same transaction.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Commands.CreateLead.CreateLeadCommandValidator">
+            <summary>Validates CreateLeadCommand. LDS-R03 (message max 500).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Commands.UpdateLeadStatus.UpdateLeadStatusCommand">
+            <summary>
+            LDS-R05: Only listing owner/agent can update lead status.
+            LDS-R04: Allowed transitions — New→Contacted, Contacted→Qualified, any→Closed.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Commands.UpdateLeadStatus.UpdateLeadStatusCommand.#ctor(System.Guid,System.Guid,ZadonEstates.Modules.Leads.Application.Commands.UpdateLeadStatus.LeadStatusAction,System.String)">
+            <summary>
+            LDS-R05: Only listing owner/agent can update lead status.
+            LDS-R04: Allowed transitions — New→Contacted, Contacted→Qualified, any→Closed.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Commands.UpdateLeadStatus.UpdateLeadStatusCommandHandler">
+            <summary>
+            LDS-R05: Only the listing owner/agent can update lead status.
+            LDS-R04: Domain methods enforce valid transitions; throws LDS_INVALID_STATE_TRANSITION.
+            LDS-R07: Audited in same transaction.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Commands.UpdateLeadStatus.UpdateLeadStatusCommandHandler.#ctor(ZadonEstates.Modules.Leads.Application.Abstractions.ILeadRepository,ZadonEstates.Modules.Leads.Application.Abstractions.ILeadsUnitOfWork,ZadonEstates.Shared.Application.Audit.IAuditWriter,ZadonEstates.Shared.Application.Outbox.IOutboxWriter,System.TimeProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Leads.Application.Commands.UpdateLeadStatus.UpdateLeadStatusCommandHandler})">
+            <summary>
+            LDS-R05: Only the listing owner/agent can update lead status.
+            LDS-R04: Domain methods enforce valid transitions; throws LDS_INVALID_STATE_TRANSITION.
+            LDS-R07: Audited in same transaction.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.DTOs.LeadDto">
+            <summary>
+            Lead response DTO.
+            LDS-R08: never exposes seller/buyer phone or email — only IDs are returned.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.DTOs.LeadDto.#ctor(System.Guid,System.Guid,System.String,System.Guid,System.String,System.String,System.String,System.DateTimeOffset,System.DateTimeOffset)">
+            <summary>
+            Lead response DTO.
+            LDS-R08: never exposes seller/buyer phone or email — only IDs are returned.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Queries.GetListingLeads.GetListingLeadsQuery">
+            <summary>
+            Returns all leads for a given listing — seller/agent view.
+            LDS-R05: ActorId is checked in the handler (must be owner or agent).
+            LDS-R09: Cursor-based pagination default 20 max 50.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Queries.GetListingLeads.GetListingLeadsQuery.#ctor(System.Guid,System.Guid,System.Nullable{System.Guid},System.Int32)">
+            <summary>
+            Returns all leads for a given listing — seller/agent view.
+            LDS-R05: ActorId is checked in the handler (must be owner or agent).
+            LDS-R09: Cursor-based pagination default 20 max 50.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Application.Queries.GetMyLeads.GetMyLeadsQuery">
+            <summary>
+            Returns the authenticated buyer's own leads.
+            LDS-R09: Cursor-based pagination default 20 max 50.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Application.Queries.GetMyLeads.GetMyLeadsQuery.#ctor(System.Guid,System.Nullable{System.Guid},System.Int32)">
+            <summary>
+            Returns the authenticated buyer's own leads.
+            LDS-R09: Cursor-based pagination default 20 max 50.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Identity.Application</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Identity.Application.Abstractions.IIdentityUnitOfWork">
+            <summary>
+            Unit of work that commits both Identity and Audit writes in one DB transaction.
+            AUD-06: audit row and data change must share the same transaction.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Application.Abstractions.IIdentityUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves changes on identity and audit contexts.
+            Implementations must translate DbUpdateConcurrencyException
+            into ConflictException("COMMON_CONFLICT_VERSION", ...) — IDN-T23.
+            </summary>
+        </member>
+    </members>
+</doc>

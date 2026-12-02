@@ -1,0 +1,82 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Leads.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Leads.Infrastructure.Persistence.LeadsUnitOfWork">
+            <summary>
+            Coordinates a single Postgres transaction spanning LeadsDbContext, AuditDbContext, and OutboxDbContext.
+            AUD-06: lead data change and audit row are committed atomically.
+            GEN-ARC-07: outbox message committed in same transaction as domain change.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Persistence.LeadsUnitOfWork.#ctor(ZadonEstates.Modules.Leads.Infrastructure.Persistence.LeadsDbContext,ZadonEstates.Shared.Infrastructure.Audit.AuditDbContext,ZadonEstates.Shared.Infrastructure.Outbox.OutboxDbContext)">
+            <summary>
+            Coordinates a single Postgres transaction spanning LeadsDbContext, AuditDbContext, and OutboxDbContext.
+            AUD-06: lead data change and audit row are committed atomically.
+            GEN-ARC-07: outbox message committed in same transaction as domain change.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Infrastructure.Persistence.Migrations.Sprint4_Leads">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Persistence.Migrations.Sprint4_Leads.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Persistence.Migrations.Sprint4_Leads.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Persistence.Repositories.LeadRepository.FindActiveBuyerLeadAsync(System.Guid,System.Guid,System.Threading.CancellationToken)">
+            <summary>
+            LDS-R03: Returns an active (non-expired, non-closed) lead for a buyer+listing pair.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Persistence.Repositories.LeadRepository.GetByBuyerAsync(System.Guid,System.Nullable{System.Guid},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            LDS-R09: Cursor-based pagination ordered by CreatedAt desc + Id.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Persistence.Repositories.LeadRepository.GetByListingAsync(System.Guid,System.Nullable{System.Guid},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            LDS-R09: Cursor-based pagination for seller/agent view.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Infrastructure.Services.ListingsReadDbContext">
+            <summary>
+            Read-only DB context for querying the listings.listings table from the Leads module.
+            GEN-ARC-05 exception: same physical DB, read-only cross-schema select only.
+            No migrations here — the listings schema is owned by ListingsModule.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Services.ListingsReadDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{ZadonEstates.Modules.Leads.Infrastructure.Services.ListingsReadDbContext})">
+            <summary>
+            Read-only DB context for querying the listings.listings table from the Leads module.
+            GEN-ARC-05 exception: same physical DB, read-only cross-schema select only.
+            No migrations here — the listings schema is owned by ListingsModule.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Infrastructure.Services.ListingReadRow">
+            <summary>
+            Minimal projection of a Listing row — read-only, no domain methods.
+            LDS-R08: does not expose phone or email.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Infrastructure.Services.ListingsReadFacade">
+            <summary>
+            Internal read-only cross-schema facade for listing data.
+            GEN-ARC-05 exception: same DB, read-only query against listings.listings schema.
+            This avoids the full module-to-module coupling; only minimal denormalized fields are read.
+            A proper event-sourced read model is the long-term replacement.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Infrastructure.Services.ListingsReadFacade.#ctor(Microsoft.EntityFrameworkCore.IDbContextFactory{ZadonEstates.Modules.Leads.Infrastructure.Services.ListingsReadDbContext})">
+            <summary>
+            Internal read-only cross-schema facade for listing data.
+            GEN-ARC-05 exception: same DB, read-only query against listings.listings schema.
+            This avoids the full module-to-module coupling; only minimal denormalized fields are read.
+            A proper event-sourced read model is the long-term replacement.
+            </summary>
+        </member>
+    </members>
+</doc>

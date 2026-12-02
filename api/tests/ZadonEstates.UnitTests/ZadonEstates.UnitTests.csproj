@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CA1707: test method names use underscores for scenario IDs (IDN_T01_...) — this is intentional per CLAUDE.md §10 -->
+    <!-- xUnit1026/IDE0060: skipped Theory stubs intentionally declare parameters to document future signatures -->
+    <!-- CS1591: XML doc comments not required on test methods -->
+    <NoWarn>$(NoWarn);CA1707;CS1591;xUnit1026;IDE0060</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="9.0.0" />
+    <PackageReference Include="FluentAssertions" Version="6.12.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NSubstitute" Version="5.3.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Domain\ZadonEstates.Modules.Identity.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Application\ZadonEstates.Modules.Identity.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Listings\ZadonEstates.Modules.Listings.Domain\ZadonEstates.Modules.Listings.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Listings\ZadonEstates.Modules.Listings.Application\ZadonEstates.Modules.Listings.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Search\ZadonEstates.Modules.Search.Application\ZadonEstates.Modules.Search.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identity\ZadonEstates.Modules.Identity.Infrastructure\ZadonEstates.Modules.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Leads\ZadonEstates.Modules.Leads.Domain\ZadonEstates.Modules.Leads.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Leads\ZadonEstates.Modules.Leads.Application\ZadonEstates.Modules.Leads.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Verification\ZadonEstates.Modules.Verification.Domain\ZadonEstates.Modules.Verification.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Verification\ZadonEstates.Modules.Verification.Application\ZadonEstates.Modules.Verification.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Notifications\ZadonEstates.Modules.Notifications.Domain\ZadonEstates.Modules.Notifications.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Notifications\ZadonEstates.Modules.Notifications.Application\ZadonEstates.Modules.Notifications.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Admin\ZadonEstates.Modules.Admin.Domain\ZadonEstates.Modules.Admin.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Admin\ZadonEstates.Modules.Admin.Application\ZadonEstates.Modules.Admin.Application.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Admin\ZadonEstates.Modules.Admin.Infrastructure\ZadonEstates.Modules.Admin.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Shared\ZadonEstates.Shared.Infrastructure\ZadonEstates.Shared.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

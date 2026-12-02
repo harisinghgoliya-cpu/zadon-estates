@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Leads.Domain</name>
+    </assembly>
+    <members>
+        <member name="M:ZadonEstates.Modules.Leads.Domain.Entities.Lead.MarkContacted(System.String,System.DateTimeOffset)">
+            <summary>New → Contacted (LDS-R04).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Domain.Entities.Lead.Qualify(System.String,System.DateTimeOffset)">
+            <summary>Contacted → Qualified (LDS-R04).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Domain.Entities.Lead.Close(System.String,System.DateTimeOffset)">
+            <summary>New|Contacted|Qualified → Closed (LDS-R04).</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Domain.Entities.Lead.Expire(System.DateTimeOffset)">
+            <summary>Any non-Closed → Expired (LDS-R04).</summary>
+        </member>
+    </members>
+</doc>

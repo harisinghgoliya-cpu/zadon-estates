@@ -1,0 +1,86 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: zadon-postgres
+    environment:
+      POSTGRES_DB: zadon_estates
+      POSTGRES_USER: zadon
+      POSTGRES_PASSWORD: dev_password_local
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zadon -d zadon_estates"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: zadon-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass dev_redis_pass
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "dev_redis_pass", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.11
+    container_name: zadon-meilisearch
+    environment:
+      MEILI_ENV: development
+      MEILI_MASTER_KEY: dev_meili_master_key
+    ports:
+      - "7700:7700"
+    volumes:
+      - meilisearch_data:/meili_data
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    container_name: zadon-azurite
+    ports:
+      - "10000:10000"  # Blob
+      - "10001:10001"  # Queue
+      - "10002:10002"  # Table
+    volumes:
+      - azurite_data:/data
+    command: azurite --loose --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+      target: development
+    container_name: zadon-api
+    ports:
+      - "5001:5001"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: "http://+:5001"
+      ConnectionStrings__DefaultConnection: "Host=postgres;Database=zadon_estates;Username=zadon;Password=dev_password_local"
+      Redis__ConnectionString: "redis:6379,password=dev_redis_pass"
+      Meilisearch__Url: "http://meilisearch:7700"
+      Meilisearch__ApiKey: "dev_meili_master_key"
+      AzureStorage__ConnectionString: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UKvz68CKQdFJTOkJYQQ==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    volumes:
+      - ./api:/app
+    develop:
+      watch:
+        - action: sync
+          path: ./api/src
+          target: /app/src
+
+volumes:
+  postgres_data:
+  meilisearch_data:
+  azurite_data:

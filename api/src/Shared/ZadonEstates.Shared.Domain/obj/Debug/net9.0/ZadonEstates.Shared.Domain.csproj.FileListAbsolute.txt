@@ -1,0 +1,15 @@
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.csproj.AssemblyReference.cache
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.AssemblyInfoInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.AssemblyInfo.cs
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.csproj.CoreCompileInputs.cache
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.xml
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.deps.json
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.pdb
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/bin/Debug/net9.0/ZadonEstates.Shared.Domain.xml
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/refint/ZadonEstates.Shared.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.pdb
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ref/ZadonEstates.Shared.Domain.dll
+/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/Debug/net9.0/ZadonEstates.Shared.Domain.sourcelink.json

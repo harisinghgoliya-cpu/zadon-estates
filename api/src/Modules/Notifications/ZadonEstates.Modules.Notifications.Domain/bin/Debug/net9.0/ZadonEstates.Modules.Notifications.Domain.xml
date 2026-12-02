@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Notifications.Domain</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification">
+            <summary>
+            An in-app notification for a user.
+            NTF-R01: created by background worker, never directly in a request handler.
+            NTF-R04: InApp channel cannot be opted out.
+            NTF-R05: expires after RetentionDays from config.
+            NTF-R08: title/body rendered from templates — no PII in payload.
+            </summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification.EventType">
+            <summary>e.g. "lead.created"</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification.TemplateKey">
+            <summary>e.g. "lead.created.owner"</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification.Title">
+            <summary>Rendered title from template (NTF-R03). No PII (NTF-R08).</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification.Body">
+            <summary>Rendered body from template (NTF-R03). No PII (NTF-R08).</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification.ExpiresAt">
+            <summary>NTF-R05: set from Notifications:RetentionDays config.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification.Create(System.Guid,System.Nullable{System.Guid},System.String,System.String,System.String,System.String,System.Int32,System.DateTimeOffset)">
+            <summary>Factory — NTF-R05: ExpiresAt = now + retentionDays.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Domain.Entities.InAppNotification.MarkRead(System.DateTimeOffset)">
+            <summary>Mark as read — idempotent (NTF-R07: invalidate Redis cache on caller side).</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Domain.Entities.NotificationTemplate">
+            <summary>
+            Template stored in DB — NTF-R03: NEVER hardcode message text.
+            </summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.NotificationTemplate.Key">
+            <summary>"lead.created.owner"</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.NotificationTemplate.EventType">
+            <summary>e.g. "lead.created"</summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Domain.Entities.NotificationTemplate.Recipient">
+            <summary>"owner" | "buyer" | "lister" | "user" | "admin"</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Verification.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Verification.Infrastructure.Persistence.Migrations.Sprint5_Verification">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Infrastructure.Persistence.Migrations.Sprint5_Verification.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Infrastructure.Persistence.Migrations.Sprint5_Verification.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Infrastructure.Persistence.Migrations.Sprint5_Verification.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Infrastructure.Persistence.VerificationUnitOfWork">
+            <summary>
+            Coordinates a single Postgres transaction spanning VerificationDbContext, AuditDbContext, and OutboxDbContext.
+            AUD-06: data change and audit row are committed atomically.
+            GEN-ARC-07: outbox message committed in same transaction as domain change.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Infrastructure.Persistence.VerificationUnitOfWork.#ctor(ZadonEstates.Modules.Verification.Infrastructure.Persistence.VerificationDbContext,ZadonEstates.Shared.Infrastructure.Audit.AuditDbContext,ZadonEstates.Shared.Infrastructure.Outbox.OutboxDbContext)">
+            <summary>
+            Coordinates a single Postgres transaction spanning VerificationDbContext, AuditDbContext, and OutboxDbContext.
+            AUD-06: data change and audit row are committed atomically.
+            GEN-ARC-07: outbox message committed in same transaction as domain change.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Infrastructure.Persistence.VerificationUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves all three contexts; translates DbUpdateConcurrencyException → ConflictException.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Infrastructure.Services.MockDocumentStorageService">
+            <summary>
+            Development-only document storage that writes to a local temp path and returns a fake blob key.
+            Replace with Azure Blob Storage implementation for production.
+            VER-R07: returns blob key (not URL); signed URL generation is simulated.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Verification.Infrastructure.Services.VerificationFacade">
+            <summary>
+            VER-R04, VER-R05: facade used by Listings/Leads modules to check KYC and RERA status
+            without crossing into Verification module internals (GEN-ARC-03).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Infrastructure.Services.VerificationFacade.#ctor(ZadonEstates.Modules.Verification.Infrastructure.Persistence.VerificationDbContext)">
+            <summary>
+            VER-R04, VER-R05: facade used by Listings/Leads modules to check KYC and RERA status
+            without crossing into Verification module internals (GEN-ARC-03).
+            </summary>
+        </member>
+    </members>
+</doc>

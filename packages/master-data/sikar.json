@@ -1,0 +1,34 @@
+{
+  "city": {
+    "id": "sikar",
+    "nameEn": "Sikar",
+    "nameHi": "सीकर",
+    "state": "Rajasthan",
+    "center": { "lat": 27.6094, "lng": 75.1399 }
+  },
+  "unitFactors": {
+    "note": "District-specific factors per GEN-VAL-04. Source: Rajasthan revenue department.",
+    "BIGHA_TO_SQM": 2529.2853,
+    "BISWA_TO_SQM": 126.4643,
+    "GAJ_TO_SQM": 0.83612736,
+    "SQFT_TO_SQM": 0.09290304,
+    "ACRE_TO_SQM": 4046.8564224
+  },
+  "localities": [
+    { "slug": "piprali-road", "nameEn": "Piprali Road", "nameHi": "पिपराली रोड", "synonyms": ["piprali", "piparali", "पिपराली"], "lat": 27.6200, "lng": 75.1500 },
+    { "slug": "nawalgarh-road", "nameEn": "Nawalgarh Road", "nameHi": "नवलगढ़ रोड", "synonyms": ["nawalgarh", "नवलगढ़"], "lat": 27.6150, "lng": 75.1450 },
+    { "slug": "jaipur-road", "nameEn": "Jaipur Road", "nameHi": "जयपुर रोड", "synonyms": ["jaipur road", "जयपुर रोड"], "lat": 27.5950, "lng": 75.1300 },
+    { "slug": "fatehpur-road", "nameEn": "Fatehpur Road", "nameHi": "फतेहपुर रोड", "synonyms": ["fatehpur", "फतेहपुर"], "lat": 27.6050, "lng": 75.1550 },
+    { "slug": "station-road", "nameEn": "Station Road", "nameHi": "स्टेशन रोड", "synonyms": ["station road", "railway station"], "lat": 27.6050, "lng": 75.1360 },
+    { "slug": "court-road", "nameEn": "Court Road", "nameHi": "कोर्ट रोड", "synonyms": ["court road"], "lat": 27.6100, "lng": 75.1399 },
+    { "slug": "riico-industrial-area", "nameEn": "RIICO Industrial Area", "nameHi": "रीको औद्योगिक क्षेत्र", "synonyms": ["riico"], "lat": 27.6300, "lng": 75.1600 }
+  ],
+  "landmarks": [
+    { "slug": "sikar-bus-stand", "nameEn": "Sikar Bus Stand", "nameHi": "सीकर बस स्टैंड", "category": "Transport", "lat": 27.6085, "lng": 75.1400 },
+    { "slug": "sikar-railway-station", "nameEn": "Sikar Railway Station", "nameHi": "सीकर रेलवे स्टेशन", "category": "Transport", "lat": 27.6050, "lng": 75.1360 },
+    { "slug": "allen-coaching", "nameEn": "Allen Career Institute", "nameHi": "एलन कॉचिंग", "category": "Education", "lat": 27.6150, "lng": 75.1450 },
+    { "slug": "resonance-coaching", "nameEn": "Resonance Coaching", "nameHi": "रेसोनेंस कॉचिंग", "category": "Education", "lat": 27.6155, "lng": 75.1455 }
+  ],
+  "tehsils": ["Sikar", "Fatehpur", "Laxmangarh", "Ramgarh Shekhawati", "Neem Ka Thana", "Piprali"],
+  "plotApprovalAuthorities": ["Nagar Parishad Sikar", "UIT Sikar", "JDA", "Gram Panchayat", "RIICO", "Not Approved"]
+}

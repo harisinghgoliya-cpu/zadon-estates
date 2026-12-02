@@ -1,0 +1,122 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Notifications.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Notifications.Infrastructure.Configuration.NotificationsOptions">
+            <summary>
+            Bound from appsettings "Notifications" section.
+            Required keys (documented here per sprint instructions):
+              "Notifications:RetentionDays" (int, default 90) — NTF-R05: notifications expire after this many days.
+              "ConnectionStrings:DefaultConnection" — Postgres connection string for NotificationsDbContext.
+            </summary>
+        </member>
+        <member name="P:ZadonEstates.Modules.Notifications.Infrastructure.Configuration.NotificationsOptions.RetentionDays">
+            <summary>NTF-R05: in-app notifications expire after this many days. Default: 90.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Infrastructure.NotificationsModule">
+             <summary>
+             Registers all Notifications module services.
+             Do NOT modify Program.cs; call services.AddNotificationsModule(config) from the host startup.
+            
+             Required appsettings keys:
+               "Notifications:RetentionDays" (int, default 90) — NTF-R05
+               "ConnectionStrings:DefaultConnection"            — Postgres connection string
+             </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Infrastructure.Persistence.Migrations.Sprint7_Notifications">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Persistence.Migrations.Sprint7_Notifications.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Persistence.Migrations.Sprint7_Notifications.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Infrastructure.Persistence.NotificationsDbContext">
+            <summary>
+            EF Core DbContext for the notifications schema.
+            GEN-ARC-03: one schema per module ("notifications").
+            NTF-R03: templates stored in notification_templates table.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Persistence.NotificationsDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{ZadonEstates.Modules.Notifications.Infrastructure.Persistence.NotificationsDbContext})">
+            <summary>
+            EF Core DbContext for the notifications schema.
+            GEN-ARC-03: one schema per module ("notifications").
+            NTF-R03: templates stored in notification_templates table.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Infrastructure.Persistence.Repositories.NotificationsRepository">
+            <summary>
+            EF Core implementation of INotificationsRepository.
+            NTF-R05: queries exclude expired notifications.
+            NTF-R07: Redis cache invalidation is handled by NotificationsModule decorator (future Sprint).
+                     This repository provides the DB-backed source of truth.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Persistence.Repositories.NotificationsRepository.#ctor(ZadonEstates.Modules.Notifications.Infrastructure.Persistence.NotificationsDbContext)">
+            <summary>
+            EF Core implementation of INotificationsRepository.
+            NTF-R05: queries exclude expired notifications.
+            NTF-R07: Redis cache invalidation is handled by NotificationsModule decorator (future Sprint).
+                     This repository provides the DB-backed source of truth.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker">
+            <summary>
+            Background worker that polls outbox every 10s and creates in-app notifications.
+            NTF-R01: notifications go through outbox — never sent in a request handler (GEN-ARC-07).
+            NTF-R06: processes outbox events to trigger notification creation.
+            NTF-R03: templates loaded from DB — no hardcoded text.
+            NTF-R08: no PII in payloads; only IDs and event types.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker.#ctor(System.IServiceProvider,Microsoft.Extensions.Logging.ILogger{ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker})">
+            <summary>
+            Background worker that polls outbox every 10s and creates in-app notifications.
+            NTF-R01: notifications go through outbox — never sent in a request handler (GEN-ARC-07).
+            NTF-R06: processes outbox events to trigger notification creation.
+            NTF-R03: templates loaded from DB — no hardcoded text.
+            NTF-R08: no PII in payloads; only IDs and event types.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker.LogStarted(Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            <para><b>Message:</b> NotificationsWorker started.</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker.LogBatchFailed(Microsoft.Extensions.Logging.ILogger,System.Exception)">
+            <summary>
+            <para><b>Message:</b> NotificationsWorker batch failed.</para>
+            <para><b>Level:</b> Error</para>
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker.LogProcessing(Microsoft.Extensions.Logging.ILogger,System.Int32)">
+            <summary>
+            <para><b>Message:</b> NotificationsWorker processing {Count} outbox messages.</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker.LogMessageFailed(Microsoft.Extensions.Logging.ILogger,System.String,System.Int32)">
+            <summary>
+            <para><b>Message:</b> Outbox message processing failed. EventType={EventType} RetryCount={Retry}</para>
+            <para><b>Level:</b> Warning</para>
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker.LogTemplateMissing(Microsoft.Extensions.Logging.ILogger,System.String)">
+            <summary>
+            <para><b>Message:</b> Template not found for key {TemplateKey}. Skipping notification.</para>
+            <para><b>Level:</b> Warning</para>
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Notifications.Infrastructure.Workers.NotificationsWorker.BuildNotifications(System.String,System.String,System.Collections.Generic.Dictionary{System.String,ZadonEstates.Modules.Notifications.Domain.Entities.NotificationTemplate},System.Int32,System.DateTimeOffset)">
+            <summary>
+            Maps an outbox event to one or more InAppNotification instances.
+            NTF-R08: payload accessed only for recipient user IDs — no PII extracted.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Verification.Api</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Verification.Api.Controllers.VerificationController">
+            <summary>
+            KYC document submission and status endpoints.
+            Rules: VER-R02, VER-R03, VER-R04, VER-R05, VER-R06, VER-R07, VER-R08, VER-R09, VER-R10
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Api.Controllers.VerificationController.#ctor(MediatR.IMediator)">
+            <summary>
+            KYC document submission and status endpoints.
+            Rules: VER-R02, VER-R03, VER-R04, VER-R05, VER-R06, VER-R07, VER-R08, VER-R09, VER-R10
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Api.Controllers.VerificationController.SubmitKycAsync(ZadonEstates.Modules.Verification.Api.Controllers.SubmitKycRequest,System.Threading.CancellationToken)">
+            <summary>
+            Submit KYC documents for review. Accepts multipart/form-data for document uploads.
+            Rules: VER-R02, VER-R03, VER-R06
+            VER-R10: request is logged at handler level with IDs only (never PAN/Aadhaar).
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Api.Controllers.VerificationController.GetKycStatusAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get current user's KYC status.
+            VER-R10: never exposes PAN or Aadhaar values; shows only last-4 and booleans.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Verification.Api.Controllers.VerificationController.GetDocumentUrlAsync(System.Guid,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Get a 5-minute signed URL for a KYC document on a specific record.
+            VER-R07: documents served only via short-lived signed URLs.
+            VER-R08: every access is audited.
+            VER-R10: URL is never logged.
+            </summary>
+            <param name="recordId">KycRecord ID (from kyc/status response)</param>
+            <param name="docType">"aadhaar" or "pan"</param>
+            <param name="ct"></param>
+        </member>
+    </members>
+</doc>

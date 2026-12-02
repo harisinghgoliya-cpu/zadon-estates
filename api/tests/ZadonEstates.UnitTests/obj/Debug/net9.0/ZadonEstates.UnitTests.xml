@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.UnitTests</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Commands.UpdateProfileCommandHandlerTests">
+            <summary>
+            Unit tests for UpdateProfileCommandHandler.
+            Rules: IDN-R05, IDN-T23
+            Scenarios: IDN-T23 (concurrent update), IDN-R05 (name validation)
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Commands.UpdateProfileCommandValidatorTests">
+            <summary>
+            Validator tests for UpdateProfileCommand (IDN-R05).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Handlers.RequestOtpHandlerTests">
+            <summary>
+            Unit tests for RequestOtpCommandHandler.
+            Rules: IDN-R01, IDN-R02, IDN-R03, GEN-VAL-02
+            Scenarios: IDN-T01, IDN-T03
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Handlers.VerifyOtpHandlerTests">
+            <summary>
+            Unit tests for VerifyOtpCommandHandler.
+            Rules: IDN-R01, IDN-R02, IDN-R03, IDN-R04, IDN-R10, IDN-R11, IDN-R12, GEN-SEC-03
+            Scenarios: IDN-T04, IDN-T05, IDN-T06, IDN-T07, IDN-T09
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.OtpTests">
+            <summary>
+            Unit tests for OTP domain logic.
+            Rules covered: IDN-R02, IDN-R03
+            Scenarios covered: IDN-T05, IDN-T06, IDN-T07
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.UserEntityTests">
+            <summary>
+            Unit tests for User domain entity.
+            Rules: IDN-R01, IDN-R04, IDN-R05, IDN-R10, IDN-R11, IDN-R12
+            Scenarios: IDN-T10, IDN-T18
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Identity.Validators.RequestOtpValidatorTests">
+            <summary>
+            Unit tests for RequestOtpCommandValidator.
+            Rules: GEN-VAL-02
+            Scenarios: IDN-T01, IDN-T02
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Listings.Handlers.CreateListingHandlerTests">
+            <summary>
+            Handler tests for CreateListingCommandHandler.
+            LST-T01: valid create → Draft, LISTING_CREATED audit written.
+            LST-R09: owner exceeds max active count → exception.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Listings.ListingStateMachineTests">
+            <summary>
+            State machine tests for Listing entity.
+            GEN-STATE-01: transitions in domain methods; unlisted transitions throw.
+            LST-T23: all allowed transitions succeed.
+            LST-T24: all disallowed transitions throw LST_INVALID_STATE_TRANSITION.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Modules.Listings.Validators.CreateListingValidatorTests">
+            <summary>
+            Validator tests for CreateListingCommand.
+            LST-T02: price 0 → validation fail
+            LST-T03: title 9 chars → validation fail
+            LST-T04: title 101 chars → validation fail
+            LST-R08: description 49 chars → validation fail
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.UnitTests.Shared.AuditWriterTests">
+            <summary>
+            Unit tests for AuditWriter.
+            Rules: AUD-01, AUD-02, AUD-05
+            </summary>
+        </member>
+    </members>
+</doc>

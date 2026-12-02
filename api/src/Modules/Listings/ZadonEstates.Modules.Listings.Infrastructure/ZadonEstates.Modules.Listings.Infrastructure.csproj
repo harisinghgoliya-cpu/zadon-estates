@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ZadonEstates.Modules.Listings.Application\ZadonEstates.Modules.Listings.Application.csproj" />
+    <ProjectReference Include="..\..\..\Shared\ZadonEstates.Shared.Infrastructure\ZadonEstates.Shared.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.1" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Suppress errors from EF Core generated migration files (CA1707 underscore in auto-generated name, IDE0005 unused using, IDE0161 namespace style) -->
+    <NoWarn>$(NoWarn);CA1707;IDE0005;IDE0161</NoWarn>
+  </PropertyGroup>
+
+</Project>

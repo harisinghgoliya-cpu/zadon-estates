@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Admin.Domain</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Admin.Domain.Entities.City">
+            <summary>
+            City master data entity. ADM-R05, ZE-002.
+            Cities are managed by Admin only.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Domain.Entities.City.Create(System.String,System.String,System.Double,System.Double,System.String,System.DateTimeOffset)">
+            <summary>Factory method — creates and returns a new City. ADM-R05.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Domain.Entities.Locality">
+            <summary>
+            Locality master data entity. ADM-R05, ADM-R06, ZE-002, SRC-R09.
+            Localities belong to a City and are managed by Admin only.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Domain.Entities.Locality.Create(System.Guid,System.String,System.String,System.Double,System.Double,System.DateTimeOffset)">
+            <summary>Factory method — creates and returns a new Locality. ADM-R05.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Domain.Entities.MasterDataItem">
+            <summary>Base class for all configurable master-data entities (cities, area units, templates, etc.).</summary>
+        </member>
+    </members>
+</doc>

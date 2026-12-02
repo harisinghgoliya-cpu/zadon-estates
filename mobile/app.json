@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Zadon Estates",
+    "slug": "zadon-estates",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#F3ECE2"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.zadontechnology.estates",
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F3ECE2"
+      },
+      "package": "com.zadontechnology.estates",
+      "minSdkVersion": 28,
+      "googleServicesFile": "./google-services.json"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      [
+        "expo-build-properties",
+        {
+          "ios": { "useFrameworks": "static" }
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "zadon-estates"
+      }
+    }
+  }
+}

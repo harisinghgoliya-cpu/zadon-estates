@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "JSpobHJbBhfZnilxijBEuGdGrz8v0yLfUrAPATqjoNM=",
+  "Source": "ZadonEstates.Api",
+  "BasePath": "_content/ZadonEstates.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

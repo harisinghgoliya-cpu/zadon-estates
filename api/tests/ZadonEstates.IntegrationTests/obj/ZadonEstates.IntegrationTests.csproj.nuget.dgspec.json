@@ -1,0 +1,2257 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/ZadonEstates.IntegrationTests.csproj": {}
+  },
+  "projects": {
+    "/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/ZadonEstates.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/ZadonEstates.Api.csproj",
+        "projectName": "ZadonEstates.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/ZadonEstates.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Api/ZadonEstates.Modules.Admin.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Api/ZadonEstates.Modules.Admin.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/ZadonEstates.Modules.Identity.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/ZadonEstates.Modules.Identity.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/ZadonEstates.Modules.Leads.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/ZadonEstates.Modules.Leads.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/ZadonEstates.Modules.Listings.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/ZadonEstates.Modules.Listings.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Api/ZadonEstates.Modules.Payments.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Api/ZadonEstates.Modules.Payments.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Api/ZadonEstates.Modules.Search.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Api/ZadonEstates.Modules.Search.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Api/ZadonEstates.Modules.Verification.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Api/ZadonEstates.Modules.Verification.Api.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.AspNetCore.OpenApi": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "Serilog.AspNetCore": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Swashbuckle.AspNetCore": {
+              "target": "Package",
+              "version": "[7.3.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Api/ZadonEstates.Modules.Admin.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Api/ZadonEstates.Modules.Admin.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Admin.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Api/ZadonEstates.Modules.Admin.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Application/ZadonEstates.Modules.Admin.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Application/ZadonEstates.Modules.Admin.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Application/ZadonEstates.Modules.Admin.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Application/ZadonEstates.Modules.Admin.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Admin.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Application/ZadonEstates.Modules.Admin.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Domain/ZadonEstates.Modules.Admin.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Domain/ZadonEstates.Modules.Admin.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Domain/ZadonEstates.Modules.Admin.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Domain/ZadonEstates.Modules.Admin.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Admin.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Domain/ZadonEstates.Modules.Admin.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Admin/ZadonEstates.Modules.Admin.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/ZadonEstates.Modules.Identity.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/ZadonEstates.Modules.Identity.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Identity.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/ZadonEstates.Modules.Identity.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Identity.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/ZadonEstates.Modules.Identity.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/ZadonEstates.Modules.Identity.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/ZadonEstates.Modules.Identity.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/ZadonEstates.Modules.Identity.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Identity.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/ZadonEstates.Modules.Identity.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj",
+        "projectName": "ZadonEstates.Modules.Identity.Infrastructure",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.1, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "target": "Package",
+              "version": "[9.0.1, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/ZadonEstates.Modules.Leads.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/ZadonEstates.Modules.Leads.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Leads.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/ZadonEstates.Modules.Leads.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Application/ZadonEstates.Modules.Leads.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Application/ZadonEstates.Modules.Leads.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Application/ZadonEstates.Modules.Leads.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Application/ZadonEstates.Modules.Leads.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Leads.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Application/ZadonEstates.Modules.Leads.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/ZadonEstates.Modules.Leads.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/ZadonEstates.Modules.Leads.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/ZadonEstates.Modules.Leads.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/ZadonEstates.Modules.Leads.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Leads.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/ZadonEstates.Modules.Leads.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Leads/ZadonEstates.Modules.Leads.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/ZadonEstates.Modules.Listings.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/ZadonEstates.Modules.Listings.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Listings.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/ZadonEstates.Modules.Listings.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Listings.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.Extensions.Configuration.Binder": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Listings.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Domain/ZadonEstates.Modules.Listings.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj",
+        "projectName": "ZadonEstates.Modules.Listings.Infrastructure",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/ZadonEstates.Modules.Listings.Infrastructure.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Listings/ZadonEstates.Modules.Listings.Application/ZadonEstates.Modules.Listings.Application.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.1, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Notifications.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/ZadonEstates.Modules.Notifications.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/ZadonEstates.Modules.Notifications.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/ZadonEstates.Modules.Notifications.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/ZadonEstates.Modules.Notifications.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/ZadonEstates.Modules.Notifications.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Notifications.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/ZadonEstates.Modules.Notifications.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Domain/ZadonEstates.Modules.Notifications.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Domain/ZadonEstates.Modules.Notifications.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Domain/ZadonEstates.Modules.Notifications.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Domain/ZadonEstates.Modules.Notifications.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Notifications.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Domain/ZadonEstates.Modules.Notifications.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Notifications/ZadonEstates.Modules.Notifications.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Api/ZadonEstates.Modules.Payments.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Api/ZadonEstates.Modules.Payments.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Payments.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Api/ZadonEstates.Modules.Payments.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Application/ZadonEstates.Modules.Payments.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Application/ZadonEstates.Modules.Payments.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Application/ZadonEstates.Modules.Payments.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Application/ZadonEstates.Modules.Payments.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Payments.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Application/ZadonEstates.Modules.Payments.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Domain/ZadonEstates.Modules.Payments.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Domain/ZadonEstates.Modules.Payments.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Domain/ZadonEstates.Modules.Payments.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Domain/ZadonEstates.Modules.Payments.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Payments.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Domain/ZadonEstates.Modules.Payments.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Payments/ZadonEstates.Modules.Payments.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Api/ZadonEstates.Modules.Search.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Api/ZadonEstates.Modules.Search.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Search.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Api/ZadonEstates.Modules.Search.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Application/ZadonEstates.Modules.Search.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Application/ZadonEstates.Modules.Search.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Application/ZadonEstates.Modules.Search.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Application/ZadonEstates.Modules.Search.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Search.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Application/ZadonEstates.Modules.Search.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/ZadonEstates.Modules.Search.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/ZadonEstates.Modules.Search.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/ZadonEstates.Modules.Search.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/ZadonEstates.Modules.Search.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Search.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/ZadonEstates.Modules.Search.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Search/ZadonEstates.Modules.Search.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Api/ZadonEstates.Modules.Verification.Api.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Api/ZadonEstates.Modules.Verification.Api.csproj",
+        "projectName": "ZadonEstates.Modules.Verification.Api",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Api/ZadonEstates.Modules.Verification.Api.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Api/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Application/ZadonEstates.Modules.Verification.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Application/ZadonEstates.Modules.Verification.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Application/ZadonEstates.Modules.Verification.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Application/ZadonEstates.Modules.Verification.Application.csproj",
+        "projectName": "ZadonEstates.Modules.Verification.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Application/ZadonEstates.Modules.Verification.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/ZadonEstates.Modules.Verification.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/ZadonEstates.Modules.Verification.Domain.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/ZadonEstates.Modules.Verification.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/ZadonEstates.Modules.Verification.Domain.csproj",
+        "projectName": "ZadonEstates.Modules.Verification.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/ZadonEstates.Modules.Verification.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Verification/ZadonEstates.Modules.Verification.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj",
+        "projectName": "ZadonEstates.Shared.Application",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[11.11.0, )"
+            },
+            "FluentValidation.DependencyInjectionExtensions": {
+              "target": "Package",
+              "version": "[11.11.0, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj",
+        "projectName": "ZadonEstates.Shared.Domain",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/ZadonEstates.Shared.Domain.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[11.11.0, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.4.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj",
+        "projectName": "ZadonEstates.Shared.Infrastructure",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/ZadonEstates.Shared.Infrastructure.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Shared/ZadonEstates.Shared.Application/ZadonEstates.Shared.Application.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.1, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "OpenTelemetry.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[1.21.0, )"
+            },
+            "Serilog.AspNetCore": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/ZadonEstates.IntegrationTests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/ZadonEstates.IntegrationTests.csproj",
+        "projectName": "ZadonEstates.IntegrationTests",
+        "projectPath": "/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/ZadonEstates.IntegrationTests.csproj",
+        "packagesPath": "/Users/hsgoliya/.nuget/packages/",
+        "outputPath": "/Users/hsgoliya/ZadonEstates/api/tests/ZadonEstates.IntegrationTests/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/hsgoliya/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "/usr/local/share/dotnet/library-packs": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/ZadonEstates.Api.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Host/ZadonEstates.Api/ZadonEstates.Api.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Application/ZadonEstates.Modules.Identity.Application.csproj"
+              },
+              "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj": {
+                "projectPath": "/Users/hsgoliya/ZadonEstates/api/src/Modules/Identity/ZadonEstates.Modules.Identity.Infrastructure/ZadonEstates.Modules.Identity.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "allWarningsAsErrors": true,
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "all"
+        },
+        "SdkAnalysisLevel": "9.0.100"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "FluentAssertions": {
+              "target": "Package",
+              "version": "[7.0.0, )"
+            },
+            "Microsoft.AspNetCore.Mvc.Testing": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.Extensions.TimeProvider.Testing": {
+              "target": "Package",
+              "version": "[9.0.0, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.11.1, )"
+            },
+            "SSH.NET": {
+              "target": "Package",
+              "version": "[2026.0.1, )"
+            },
+            "Testcontainers.PostgreSql": {
+              "target": "Package",
+              "version": "[4.3.0, )"
+            },
+            "coverlet.collector": {
+              "target": "Package",
+              "version": "[6.0.2, )"
+            },
+            "xunit": {
+              "target": "Package",
+              "version": "[2.9.2, )"
+            },
+            "xunit.runner.visualstudio": {
+              "target": "Package",
+              "version": "[2.8.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.100/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

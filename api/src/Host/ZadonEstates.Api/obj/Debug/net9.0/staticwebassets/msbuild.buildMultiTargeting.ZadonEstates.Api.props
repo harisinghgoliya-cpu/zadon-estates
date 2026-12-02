@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/ZadonEstates.Api.props" />
+</Project>

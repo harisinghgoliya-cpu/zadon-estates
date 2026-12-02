@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Listings.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Listings.Infrastructure.Persistence.ListingsUnitOfWork">
+            <summary>
+            Coordinates a single Postgres transaction spanning ListingsDbContext and AuditDbContext.
+            AUD-06: listing data change and audit row are committed atomically.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Infrastructure.Persistence.ListingsUnitOfWork.#ctor(ZadonEstates.Modules.Listings.Infrastructure.Persistence.ListingsDbContext,ZadonEstates.Shared.Infrastructure.Audit.AuditDbContext)">
+            <summary>
+            Coordinates a single Postgres transaction spanning ListingsDbContext and AuditDbContext.
+            AUD-06: listing data change and audit row are committed atomically.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Listings.Infrastructure.Persistence.ListingsUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves both contexts; translates DbUpdateConcurrencyException → ConflictException.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Listings.Infrastructure.Services.MockPhotoStorageService">
+            <summary>
+            Development-only photo storage that writes to /tmp/zadon-photos/.
+            Replace with Azure Blob Storage implementation for production.
+            GEN-SEC-04: signed URLs — here we return a fake URL that expiry is simulated.
+            </summary>
+        </member>
+    </members>
+</doc>

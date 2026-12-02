@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Admin.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Admin.Infrastructure.Persistence.AdminDbContext">
+            <summary>
+            EF Core context for the Admin module. Schema: admin.
+            Tables: admin.cities, admin.localities.
+            GEN-ARC-03: only Admin module reads/writes these tables.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Infrastructure.Persistence.AdminDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{ZadonEstates.Modules.Admin.Infrastructure.Persistence.AdminDbContext})">
+            <summary>
+            EF Core context for the Admin module. Schema: admin.
+            Tables: admin.cities, admin.localities.
+            GEN-ARC-03: only Admin module reads/writes these tables.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Infrastructure.Persistence.Migrations.Sprint8Admin">
+            <summary>
+            Sprint 8 Admin migration: creates admin.cities and admin.localities tables.
+            Seeds Sikar city (UUID 00000000-0000-0000-0000-000000000001) and 10 key localities.
+            Fixed UUIDs resolve ZE-002: locality references in listings can be validated.
+            ADM-R05, ADM-R06, SRC-R09.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Infrastructure.Services.AdminReadStore">
+            <summary>
+            Read-only cross-schema aggregate queries for the Admin module.
+            ADM-R07, ADM-R03. GEN-ARC-03 exception: admin read-only cross-schema SQL only.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Infrastructure.Services.AdminReadStore.#ctor(ZadonEstates.Modules.Admin.Infrastructure.Persistence.AdminDbContext)">
+            <summary>
+            Read-only cross-schema aggregate queries for the Admin module.
+            ADM-R07, ADM-R03. GEN-ARC-03 exception: admin read-only cross-schema SQL only.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Admin.Infrastructure.Services.LocalityFacadeImpl">
+            <summary>
+            Implements ILocalityFacade. ADM-R06, SRC-R09.
+            Resolves locality names from admin.localities for outbox payload hydration
+            and search suggest — without exposing AdminDbContext outside this module.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Admin.Infrastructure.Services.LocalityFacadeImpl.#ctor(ZadonEstates.Modules.Admin.Infrastructure.Persistence.AdminDbContext)">
+            <summary>
+            Implements ILocalityFacade. ADM-R06, SRC-R09.
+            Resolves locality names from admin.localities for outbox payload hydration
+            and search suggest — without exposing AdminDbContext outside this module.
+            </summary>
+        </member>
+    </members>
+</doc>

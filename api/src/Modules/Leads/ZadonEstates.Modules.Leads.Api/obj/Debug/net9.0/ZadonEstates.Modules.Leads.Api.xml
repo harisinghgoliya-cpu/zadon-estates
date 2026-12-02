@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Leads.Api</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Leads.Api.Controllers.LeadsController">
+            <summary>
+            Leads endpoints.
+            Rules: LDS-R01 to LDS-R09, GEN-API-05, GEN-API-07, GEN-API-09, GEN-SEC.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Api.Controllers.LeadsController.#ctor(MediatR.IMediator)">
+            <summary>
+            Leads endpoints.
+            Rules: LDS-R01 to LDS-R09, GEN-API-05, GEN-API-07, GEN-API-09, GEN-SEC.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Api.Controllers.LeadsController.CreateAsync(ZadonEstates.Modules.Leads.Api.Controllers.CreateLeadRequest,System.Threading.CancellationToken)">
+            <summary>
+            Create a lead on an Active listing. (LDS-R01)
+            Returns the existing lead if one is already active for this buyer+listing pair (LDS-R03).
+            </summary>
+            <returns>201 Created with LeadDto, or 200 OK with existing LeadDto.</returns>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Api.Controllers.LeadsController.MyLeadsAsync(System.Nullable{System.Guid},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Get the authenticated buyer's own leads. (LDS-R09: cursor pagination)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Api.Controllers.LeadsController.ListingLeadsAsync(System.Guid,System.Nullable{System.Guid},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Get all leads for a listing — seller/agent view. (LDS-R05, LDS-R09)
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Api.Controllers.LeadsController.UpdateStatusAsync(System.Guid,ZadonEstates.Modules.Leads.Api.Controllers.UpdateLeadStatusRequest,System.Threading.CancellationToken)">
+            <summary>
+            Update lead status (MarkContacted / Qualify / Close). (LDS-R04, LDS-R05)
+            Only the listing owner or assigned agent can call this.
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Api.Controllers.CreateLeadRequest">
+            <summary>Request body for POST /api/v1/leads.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Api.Controllers.CreateLeadRequest.#ctor(System.Guid,System.String)">
+            <summary>Request body for POST /api/v1/leads.</summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Leads.Api.Controllers.UpdateLeadStatusRequest">
+            <summary>Request body for PATCH /api/v1/leads/{id}/status.</summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Leads.Api.Controllers.UpdateLeadStatusRequest.#ctor(ZadonEstates.Modules.Leads.Application.Commands.UpdateLeadStatus.LeadStatusAction,System.String)">
+            <summary>Request body for PATCH /api/v1/leads/{id}/status.</summary>
+        </member>
+    </members>
+</doc>

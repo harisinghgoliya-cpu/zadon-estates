@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>ZadonEstates.Modules.Identity.Infrastructure</name>
+    </assembly>
+    <members>
+        <member name="T:ZadonEstates.Modules.Identity.Infrastructure.Persistence.IdentityUnitOfWork">
+            <summary>
+            Coordinates a single Postgres transaction spanning IdentityDbContext and AuditDbContext.
+            AUD-06: identity data change and audit row are committed atomically.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Infrastructure.Persistence.IdentityUnitOfWork.#ctor(ZadonEstates.Modules.Identity.Infrastructure.Persistence.IdentityDbContext,ZadonEstates.Shared.Infrastructure.Audit.AuditDbContext)">
+            <summary>
+            Coordinates a single Postgres transaction spanning IdentityDbContext and AuditDbContext.
+            AUD-06: identity data change and audit row are committed atomically.
+            </summary>
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Infrastructure.Persistence.IdentityUnitOfWork.SaveChangesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Saves both contexts; translates DbUpdateConcurrencyException → ConflictException (IDN-T23).
+            </summary>
+        </member>
+        <member name="T:ZadonEstates.Modules.Identity.Infrastructure.Persistence.Migrations.Sprint1_Identity">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Infrastructure.Persistence.Migrations.Sprint1_Identity.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Infrastructure.Persistence.Migrations.Sprint1_Identity.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Infrastructure.Persistence.Migrations.Sprint1_Identity.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:ZadonEstates.Modules.Identity.Infrastructure.Services.MockSmsService.LogOtpQueued(Microsoft.Extensions.Logging.ILogger)">
+            <summary>
+            <para><b>Message:</b> OTP queued. Provider=Mock Operation=SendOtp Outcome=Queued</para>
+            <para><b>Level:</b> Information</para>
+            </summary>
+        </member>
+    </members>
+</doc>
