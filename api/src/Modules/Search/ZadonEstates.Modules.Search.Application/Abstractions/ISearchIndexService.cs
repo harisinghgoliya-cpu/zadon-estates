@@ -31,5 +31,7 @@ public sealed record ListingSearchDocument(
     string LocalityId,
     string LocalityName,    // for full-text
     string Status,          // always "Active" when indexed
-    DateTimeOffset ApprovedAt
+    DateTimeOffset ApprovedAt,
+    double? Latitude = null,   // for map pins (GEN-VAL-04) — null if no pin dropped
+    double? Longitude = null
 );

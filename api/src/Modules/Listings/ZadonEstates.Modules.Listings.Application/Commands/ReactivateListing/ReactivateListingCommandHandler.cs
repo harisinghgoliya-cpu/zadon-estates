@@ -59,6 +59,8 @@ internal sealed partial class ReactivateListingCommandHandler(
             localityName = listing.LocalityId.ToString(), // TODO Sprint 4: resolve from master data facade
             status = "Active",
             approvedAt = listing.ApprovedAt ?? now,
+            latitude = listing.Latitude,
+            longitude = listing.Longitude,
         });
 
         await uow.SaveChangesAsync(ct);
