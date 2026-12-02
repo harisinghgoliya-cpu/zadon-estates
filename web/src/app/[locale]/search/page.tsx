@@ -1,9 +1,17 @@
 'use client';
 import { useState, useCallback, useRef } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useSearchListings, SearchFilters } from '@/hooks/useSearch';
 import { formatPrice, rupeesToPaise } from '@/lib/price';
+
+// Leaflet touches window/document, so it must never run during SSR.
+// Dynamic import with ssr:false keeps it out of static generation entirely.
+const ListingsMap = dynamic(() => import('@/components/search/ListingsMap'), {
+  ssr: false,
+  loading: () => <div className="h-[28rem] rounded-2xl bg-primary/5 animate-pulse" />,
+});
 
 const LISTING_TYPES = ['Plot', 'Flat', 'House', 'Land'] as const;
 const SORT_OPTIONS = [
@@ -15,6 +23,7 @@ const SORT_OPTIONS = [
 
 export default function SearchPage() {
   const t = useTranslations();
+  const locale = useLocale();
   const [searchText, setSearchText] = useState('');
   const [appliedFilters, setAppliedFilters] = useState<SearchFilters>({ pageSize: 20 });
   const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
@@ -232,14 +241,11 @@ export default function SearchPage() {
           )}
         </div>
 
-        {/* Map placeholder — desktop only */}
-        <aside className="w-72 flex-shrink-0 hidden xl:block">
-          <div className="glass-card-solid h-96 sticky top-6 flex items-center justify-center rounded-2xl overflow-hidden bg-primary/5">
-            <div className="text-center p-6">
-              <span className="text-4xl block mb-2">🗺️</span>
-              <p className="text-ze-secondary text-sm font-medium">Map view</p>
-              <p className="text-ze-secondary text-xs mt-1">Coming in Sprint 4</p>
-            </div>
+        {/* Interactive map — desktop only */}
+        <aside className="w-80 flex-shrink-0 hidden xl:block">
+          <div className="sticky top-6">
+            <h2 className="sr-only">{t('search.map_title')}</h2>
+            <ListingsMap items={data?.items ?? []} locale={locale} />
           </div>
         </aside>
       </div>

@@ -15,6 +15,7 @@
     "axios": "^1.21.1",
     "clsx": "^2.1.1",
     "firebase": "^13.4.0",
+    "leaflet": "^1.9.4",
     "lucide-react": "^1.84.0",
     "next": "^15.5.29",
     "next-intl": "^4.16.2",
@@ -22,10 +23,12 @@
     "postcss": "^8.5.34",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
     "tailwind-merge": "^3.7.2"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

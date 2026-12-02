@@ -22,6 +22,8 @@ export interface ListingSearchResult {
   originalAreaUnit: string;
   localityName: string;
   approvedAt: string;
+  latitude?: number | null;
+  longitude?: number | null;
 }
 
 export function useSearchListings(filters: SearchFilters, enabled = true) {

@@ -45,7 +45,10 @@
     "price_min": "Min",
     "price_max": "Max",
     "searching": "Searching...",
-    "sort": "Sort by"
+    "sort": "Sort by",
+    "map_title": "Map",
+    "no_mapped_listings": "No mapped listings yet",
+    "view_details": "View details"
   },
   "post": {
     "title": "Post Your Property",
