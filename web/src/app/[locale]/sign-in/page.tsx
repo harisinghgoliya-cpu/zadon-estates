@@ -47,7 +47,8 @@ export default function SignInPage() {
 
   const { mutateAsync: exchangeFirebaseToken, isPending: isExchanging } = useFirebaseAuth();
 
-  const validatePhone = (p: string) => /^\+91[6-9]\d{9}$/.test(p.replace(/\s/g, ''));
+  // `phone` holds only the 10 local digits; +91 is a fixed prefix in the UI.
+  const validatePhone = (tenDigits: string) => /^[6-9]\d{9}$/.test(tenDigits);
 
   // Clean up the reCAPTCHA verifier on unmount to avoid dangling widgets.
   useEffect(() => {
@@ -63,6 +64,8 @@ export default function SignInPage() {
       typeof err === 'object' && err !== null && 'code' in err
         ? String((err as { code: unknown }).code)
         : '';
+    // Surface the raw Firebase code in the browser console for diagnosis.
+    if (typeof window !== 'undefined') console.error('[sign-in] firebase error:', code, err);
     switch (code) {
       case 'auth/invalid-phone-number':
         return t('invalid_phone');
@@ -73,18 +76,19 @@ export default function SignInPage() {
       case 'auth/too-many-requests':
         return t('too_many_requests');
       default:
-        return t('generic_error');
+        // Append the code so unmapped failures are diagnosable from the UI.
+        return code ? `${t('generic_error')} [${code}]` : t('generic_error');
     }
   };
 
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    const phoneE164 = phone.replace(/\s/g, '');
-    if (!validatePhone(phoneE164)) {
+    if (!validatePhone(phone)) {
       setError(t('invalid_phone'));
       return;
     }
+    const phoneE164 = `+91${phone}`;
 
     setSending(true);
     try {
@@ -179,8 +183,8 @@ export default function SignInPage() {
       <div className="relative w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link href={`/${locale}`} className="text-3xl font-bold text-primary font-hindi">
-            ज़ादोन एस्टेट्स
+          <Link href={`/${locale}`} className={`text-3xl font-bold text-primary ${locale === 'hi' ? 'font-hindi' : ''}`}>
+            {locale === 'hi' ? 'ज़ादोन एस्टेट्स' : 'Zadon Estates'}
           </Link>
           <p className="text-ze-text font-semibold text-xl mt-2">{t('signin_title')}</p>
           <p className="text-ze-secondary mt-1 text-sm">
@@ -194,22 +198,29 @@ export default function SignInPage() {
               <label htmlFor="phone" className="block text-sm font-semibold text-ze-secondary mb-1">
                 {t('phone_label')}
               </label>
-              <input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={e => { setPhone(e.target.value); setError(''); }}
-                placeholder={t('phone_placeholder')}
-                className={`w-full px-4 py-3 rounded-xl border bg-white/80 text-ze-text placeholder-ze-secondary/60 outline-none focus:ring-2 focus:ring-primary/30 transition-all ${
-                  error ? 'border-red-400' : 'border-gray-200 focus:border-primary'
+              <div
+                className={`flex items-center rounded-xl border bg-white/80 overflow-hidden focus-within:ring-2 focus-within:ring-primary/30 transition-all ${
+                  error ? 'border-red-400' : 'border-gray-200 focus-within:border-primary'
                 }`}
-                autoComplete="tel"
-                inputMode="tel"
-                maxLength={16}
-                aria-label={t('phone_label')}
-                aria-invalid={!!error}
-                aria-describedby={error ? 'phone-error' : undefined}
-              />
+              >
+                <span className="pl-4 pr-2 py-3 text-ze-text font-semibold select-none border-r border-gray-200 bg-gray-50/60">
+                  +91
+                </span>
+                <input
+                  id="phone"
+                  type="tel"
+                  value={phone}
+                  onChange={e => { setPhone(e.target.value.replace(/\D/g, '').slice(0, 10)); setError(''); }}
+                  placeholder="98XXXXXXXX"
+                  className="flex-1 px-3 py-3 bg-transparent text-ze-text placeholder-ze-secondary/60 outline-none tracking-wide"
+                  autoComplete="tel-national"
+                  inputMode="numeric"
+                  maxLength={10}
+                  aria-label={t('phone_label')}
+                  aria-invalid={!!error}
+                  aria-describedby={error ? 'phone-error' : undefined}
+                />
+              </div>
               {error && (
                 <p id="phone-error" className="text-red-500 text-sm mt-1" role="alert">
                   {error}
@@ -219,7 +230,7 @@ export default function SignInPage() {
 
             <button
               type="submit"
-              disabled={sending || !phone}
+              disabled={sending || phone.length !== 10}
               className="w-full btn-primary disabled:opacity-40 disabled:cursor-not-allowed"
               aria-busy={sending}
             >
@@ -247,7 +258,7 @@ export default function SignInPage() {
             </button>
 
             <p className="text-ze-secondary text-sm">
-              {t('otp_subtitle', { phone: phone.replace(/\s/g, '') })}
+              {t('otp_subtitle', { phone: `+91 ${phone}` })}
             </p>
 
             <div>

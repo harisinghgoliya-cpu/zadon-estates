@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useCreateListing } from '@/hooks/useListings';
 import { getApiError } from '@/lib/api';
@@ -16,6 +16,7 @@ const SIKAR_DEFAULT_LOCALITY = '00000000-0000-0000-0000-000000000002';
 export default function PostListingPage() {
   const t = useTranslations('listings');
   const router = useRouter();
+  const locale = useLocale();
   const [isAuthenticated] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return !!sessionStorage.getItem('access_token');
@@ -35,7 +36,7 @@ export default function PostListingPage() {
       <div className="min-h-screen bg-ze-bg flex items-center justify-center px-4">
         <div className="text-center">
           <p className="text-ze-text text-lg mb-4">Sign in to post a listing</p>
-          <button onClick={() => router.push('/sign-in')} className="btn-primary">Sign In</button>
+          <button onClick={() => router.push(`/${locale}/sign-in`)} className="btn-primary">Sign In</button>
         </div>
       </div>
     );

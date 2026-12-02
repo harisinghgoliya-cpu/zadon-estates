@@ -2,13 +2,22 @@
 
 import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
+import { usePathname } from 'next/navigation';
 import { Home, Search, PlusSquare, LogIn, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 export function Navbar() {
   const t = useTranslations('nav');
   const locale = useLocale();
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // Switch locale but stay on the SAME page (swap the leading /hi or /en segment).
+  const otherLocale = locale === 'hi' ? 'en' : 'hi';
+  const switchLocaleHref = (() => {
+    const rest = (pathname ?? `/${locale}`).replace(/^\/(hi|en)(?=\/|$)/, '');
+    return `/${otherLocale}${rest}` || `/${otherLocale}`;
+  })();
 
   const links = [
     { href: `/${locale}`, label: t('home'), icon: Home },
@@ -44,7 +53,7 @@ export function Navbar() {
         <div className="hidden md:flex items-center gap-3">
           {/* Language toggle */}
           <Link
-            href={locale === 'hi' ? '/en' : '/hi'}
+            href={switchLocaleHref}
             className="text-xs font-semibold text-ze-secondary hover:text-primary border border-ze-secondary/30 px-3 py-1.5 rounded-full transition-colors"
           >
             {locale === 'hi' ? 'English' : 'हिंदी'}
@@ -81,7 +90,7 @@ export function Navbar() {
             ))}
             <div className="flex items-center gap-3 px-4 mt-2">
               <Link
-                href={locale === 'hi' ? '/en' : '/hi'}
+                href={switchLocaleHref}
                 className="text-xs font-semibold text-ze-secondary border border-ze-secondary/30 px-3 py-1.5 rounded-full"
                 onClick={() => setMobileOpen(false)}
               >
