@@ -44,3 +44,7 @@ infra/**/*.tfvars
 **/coverage/
 **/playwright-report/
 **/test-results/
+
+# Firebase / service-account secrets
+**/.secrets/
+*firebase-adminsdk*.json
